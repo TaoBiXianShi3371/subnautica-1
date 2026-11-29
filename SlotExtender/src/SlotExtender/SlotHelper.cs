@@ -20,6 +20,7 @@ namespace SlotExtender
         internal SlotTemplate Template;
         internal bool Clone;           // false = vanilla node that only needs repositioning
         internal int LabelIndex = -1;  // module index whose hotkey is drawn above the icon
+        internal string Label;         // explicit hotkey text (arm sockets), null = none
     }
 
     /// <summary>
@@ -149,11 +150,11 @@ namespace SlotExtender
 
             BuildVehicleSlots(SeamothPrefix, SlotConfig.VanillaModuleSlots);
             BuildVehicleSlots(ExosuitPrefix, SlotConfig.VanillaModuleSlots);
-            BuildArmSlots("ExosuitArmLeft", "ExosuitArmRight");
+            BuildArmSlots("ExosuitArmLeft", "ExosuitArmRight", false);
 
             if (SlotConfig.SeamothArmSlots)
             {
-                BuildArmSlots("SeamothArmLeft", "SeamothArmRight");
+                BuildArmSlots("SeamothArmLeft", "SeamothArmRight", true);
             }
 
             if (SlotConfig.CyclopsExtraSlots)
@@ -182,18 +183,20 @@ namespace SlotExtender
             }
         }
 
-        private static void BuildArmSlots(string left, string right)
+        private static void BuildArmSlots(string left, string right, bool labelled)
         {
             var arms = SlotLayouts.Arms;
             UiSlots.Add(new UiSlot
             {
                 NodeName = left, SlotName = left, Position = arms[0],
-                Template = SlotTemplate.ArmLeft, Clone = !ExistsVanilla(left)
+                Template = SlotTemplate.ArmLeft, Clone = !ExistsVanilla(left),
+                Label = labelled ? SlotConfig.QuickSlotLabel(false, SlotConfig.MaxModuleSlots) : null
             });
             UiSlots.Add(new UiSlot
             {
                 NodeName = right, SlotName = right, Position = arms[1],
-                Template = SlotTemplate.ArmRight, Clone = !ExistsVanilla(right)
+                Template = SlotTemplate.ArmRight, Clone = !ExistsVanilla(right),
+                Label = labelled ? SlotConfig.QuickSlotLabel(false, SlotConfig.MaxModuleSlots + 1) : null
             });
         }
 

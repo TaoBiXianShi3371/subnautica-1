@@ -74,8 +74,20 @@ namespace SlotExtender
             {
                 if (Input.GetKeyDown(SlotConfig.ExtraSlotKeys[i]))
                 {
-                    UseModuleSlot(5 + i);
+                    UseModuleSlot(SlotConfig.VanillaSlotButtons + i);
                     return;
+                }
+            }
+
+            if (SlotConfig.SeamothArmSlots && _vehicle is SeaMoth)
+            {
+                for (int arm = 0; arm < SlotConfig.ArmKeys.Length; arm++)
+                {
+                    if (Input.GetKeyDown(SlotConfig.ArmKeys[arm]))
+                    {
+                        UseModuleSlot(SlotConfig.MaxModuleSlots + arm);
+                        return;
+                    }
                 }
             }
         }
@@ -120,7 +132,13 @@ namespace SlotExtender
                 return false;
             }
 
-            if (module >= 0 && seamoth.GetSlotBinding(module) != TechType.VehicleStorageModule)
+            if (module < 0 || seamoth.GetSlotBinding(module) != TechType.VehicleStorageModule)
+            {
+                return false;
+            }
+
+            ItemsContainer container = seamoth.GetStorageInSlot(module, TechType.VehicleStorageModule);
+            if (container == null)
             {
                 return false;
             }
@@ -130,27 +148,11 @@ namespace SlotExtender
                 return true;
             }
 
-            int hatch = HatchFor(module);
-            if (hatch >= 0 && hatch < seamoth.storageInputs.Length)
-            {
-                seamoth.storageInputs[hatch].OpenFromExternal();
-            }
-
+            // Open the container of *this* slot directly. Going through the hatch would
+            // resolve to slot 1-4 first when both it and its mirrored extra slot hold storage.
+            Inventory.main.SetUsedStorage(container);
+            _pda.Open(PDATab.Inventory);
             return true;
-        }
-
-        /// <summary>Storage modules live in slots 1-4 and, when the offset allows it, 5-8.</summary>
-        private static int HatchFor(int module)
-        {
-            int offset = SlotConfig.SeamothStorageOffset;
-            if (module < SlotConfig.VanillaModuleSlots)
-            {
-                return module;
-            }
-
-            return offset > 0 && module < SlotConfig.VanillaModuleSlots + offset
-                ? module - SlotConfig.VanillaModuleSlots
-                : -1;
         }
 
         /// <summary>module is the zero based module index (0 = slot 1).</summary>

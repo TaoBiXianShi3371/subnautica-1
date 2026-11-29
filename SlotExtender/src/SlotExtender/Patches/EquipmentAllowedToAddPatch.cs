@@ -58,34 +58,49 @@ namespace SlotExtender.Patches
             }
 
             var seamoth = owner.GetComponent<SeaMoth>();
-            if (seamoth == null || seamothIndex < 0 || seamothIndex < SlotConfig.VanillaModuleSlots)
+            if (seamoth == null || seamothIndex < 0)
             {
                 return true;
             }
 
             int offset = SlotConfig.SeamothStorageOffset;
-            if (offset <= 0 || seamothIndex >= SlotConfig.VanillaModuleSlots + offset)
+            bool vanilla = seamothIndex < SlotConfig.VanillaModuleSlots;
+            bool extra = offset > 0
+                         && seamothIndex >= SlotConfig.VanillaModuleSlots
+                         && seamothIndex < SlotConfig.VanillaModuleSlots + offset;
+
+            if (!vanilla && !extra)
             {
                 __result = false;
                 Notify(verbose, "Slot Extender:\nStorage module not allowed for this slot!");
                 return false;
             }
 
-            if (seamoth.GetSlotItem(seamothIndex) != null)
+            InventoryItem current = seamoth.GetSlotItem(seamothIndex);
+            if (current != null && current.item.GetTechType() == TechType.VehicleStorageModule)
             {
                 __result = false;
                 return false;
             }
 
-            int hatch = seamothIndex % offset;
-            if (seamoth.storageInputs != null
-                && hatch < seamoth.storageInputs.Length
-                && IsHatchEnabled(seamoth.storageInputs[hatch]))
+            // Each of the four hatches serves slot N or slot N+4, never both. The rule is
+            // symmetric: a storage module in an extra slot blocks the vanilla slot it mirrors,
+            // exactly like the vanilla slot blocks the extra one.
+            int hatch = vanilla ? seamothIndex : seamothIndex - SlotConfig.VanillaModuleSlots;
+            int pair = vanilla ? seamothIndex + offset : hatch;
+
+            InventoryItem paired = seamoth.GetSlotItem(pair);
+            bool pairHasStorage = paired != null && paired.item.GetTechType() == TechType.VehicleStorageModule;
+            bool hatchBusy = seamoth.storageInputs != null
+                             && hatch >= 0 && hatch < seamoth.storageInputs.Length
+                             && IsHatchEnabled(seamoth.storageInputs[hatch]);
+
+            if (pairHasStorage || hatchBusy)
             {
                 __result = false;
                 if (verbose)
                 {
-                    int other = seamothIndex >= offset ? seamothIndex - offset : seamothIndex + offset;
+                    int other = pairHasStorage ? pair : (vanilla ? seamothIndex + offset : hatch);
                     ErrorMessage.AddMessage(string.Format(
                         Localization.Get("Slot Extender:\nStorage module is already in the slot {0}"), other + 1));
                 }

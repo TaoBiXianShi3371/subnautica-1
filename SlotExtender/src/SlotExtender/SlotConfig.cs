@@ -28,7 +28,7 @@ namespace SlotExtender
         /// Two extra Seamoth "arm" slots exist for arm-style mods. Vanilla has no such
         /// equipment type, so they stay off unless a modded arm module is installed.
         /// </summary>
-        internal static readonly bool SeamothArmSlots = false;
+        internal static readonly bool SeamothArmSlots = true;
 
         /// <summary>Grid layout (4 rows x 3 columns) instead of the radial layout.</summary>
         internal static readonly bool UseGridLayout = true;
@@ -62,16 +62,55 @@ namespace SlotExtender
             KeyCode.Equals
         };
 
+        /// <summary>Hotkeys for the two Seamoth arm sockets (left, right), like upstream.</summary>
+        internal static readonly KeyCode[] ArmKeys = { KeyCode.O, KeyCode.P };
+
+        /// <summary>Vanilla quickslot buttons handled by uGUI_QuickSlots.</summary>
+        internal static int VanillaSlotButtons => 5;
+
+        /// <summary>
+        /// Label for a quickslot index in the vehicle's slot order. Seamoth: modules first,
+        /// then arms. Exosuit: arms first (no label, vanilla shows none), then modules.
+        /// </summary>
+        internal static string QuickSlotLabel(bool exosuit, int index)
+        {
+            int modules = MaxModuleSlots;
+            int arms = SeamothArmSlots ? 2 : 0;
+
+            int module;
+            if (exosuit)
+            {
+                if (index < 2)
+                {
+                    return null;
+                }
+
+                module = index - 2;
+            }
+            else
+            {
+                module = index;
+            }
+
+            if (module < modules)
+            {
+                return KeyLabel(module);
+            }
+
+            int arm = exosuit ? index - 2 - modules : index - modules;
+            return arm >= 0 && arm < ArmKeys.Length ? KeyName(ArmKeys[arm]) : null;
+        }
+
         /// <summary>Human readable label drawn above a slot for the given module index (0 based).</summary>
         internal static string KeyLabel(int moduleIndex)
         {
-            if (moduleIndex < 5)
+            if (moduleIndex < VanillaSlotButtons)
             {
                 var button = (GameInput.Button)((int)GameInput.Button.Slot1 + moduleIndex);
                 return GameInput.FormatButton(button, false);
             }
 
-            int key = moduleIndex - 5;
+            int key = moduleIndex - VanillaSlotButtons;
             if (key >= ExtraSlotKeys.Length)
             {
                 return string.Empty;

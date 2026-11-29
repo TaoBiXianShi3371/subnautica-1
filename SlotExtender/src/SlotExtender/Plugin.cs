@@ -3,6 +3,7 @@ using System.Reflection;
 using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
+using UnityEngine.SceneManagement;
 
 namespace SlotExtender
 {
@@ -24,6 +25,10 @@ namespace SlotExtender
             SlotHelper.Initialize();
 
             ApplyPatches();
+
+            // Back to the main menu: the dev console object is destroyed with the scene, so its
+            // "is open" flag would otherwise stick and swallow every hotkey after the next load.
+            SceneManager.sceneLoaded += (scene, mode) => DevConsoleState.Active = false;
 
             Log.LogInfo($"{PluginName} {PluginVersion} ready - " +
                          $"chips {SlotHelper.ChipExtraSlotIds.Length}, " +
