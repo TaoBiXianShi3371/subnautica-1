@@ -28,6 +28,9 @@ namespace SlotExtender.Patches
                 }
             }
 
+            int found = existing.Count;
+            int cloned = 0;
+
             foreach (UiSlot definition in SlotHelper.UiSlots)
             {
                 uGUI_EquipmentSlot component;
@@ -57,10 +60,14 @@ namespace SlotExtender.Patches
 
                     component.slot = definition.SlotName;
                     existing.Add(definition.SlotName, component);
+                    cloned++;
                 }
 
                 component.rectTransform.anchoredPosition = definition.Position;
             }
+
+            SlotExtenderPlugin.Log.LogInfo(
+                $"[SlotExtender] equipment panel '{root.name}': {found} vanilla sockets, {cloned} cloned");
 
             MoveVehicleImage(root, "SeamothModule1/Seamoth");
             MoveVehicleImage(root, "ExosuitModule1/Exosuit");

@@ -3,13 +3,17 @@ using UnityEngine;
 namespace SlotExtender
 {
     /// <summary>
-    /// Seated-vehicle hotkeys: T opens the upgrade console, R opens Prawn storage and
-    /// 6 7 8 9 0 / = fire the extra module slots (1-5 keep the vanilla buttons).
+    /// Seated-vehicle hotkeys: T opens the upgrade console, R opens Prawn storage, the vanilla
+    /// slot keys 1-5 open a Seamoth storage module like a hatch, and 6 7 8 9 0 / = fire the
+    /// extra module slots.
     /// </summary>
     internal sealed class VehicleControl : MonoBehaviour
     {
+        private const int VanillaSlotButtons = 5;
+
         private Vehicle _vehicle;
         private PDA _pda;
+        private bool _mounted;
 
         private void Awake()
         {
@@ -23,12 +27,17 @@ namespace SlotExtender
                 return;
             }
 
-            if (Player.main.currentMountedVehicle != _vehicle)
+            bool mounted = Player.main.currentMountedVehicle == _vehicle;
+            if (mounted != _mounted)
             {
-                return;
+                _mounted = mounted;
+                if (mounted)
+                {
+                    SlotExtenderPlugin.Log.LogInfo($"[SlotExtender] hotkeys active for {_vehicle.GetName()}");
+                }
             }
 
-            if (DevConsoleState.Active || IsTextInputOpen())
+            if (!mounted || DevConsoleState.Active || IsTextInputOpen())
             {
                 return;
             }
@@ -48,6 +57,17 @@ namespace SlotExtender
             {
                 TogglePrawnStorage();
                 return;
+            }
+
+            for (int i = 0; i < VanillaSlotButtons; i++)
+            {
+                if (GameInput.GetButtonDown((GameInput.Button)((int)GameInput.Button.Slot1 + i)))
+                {
+                    if (TryOpenSeamothStorage(i))
+                    {
+                        return;
+                    }
+                }
             }
 
             for (int i = 0; i < SlotConfig.ExtraSlotKeys.Length; i++)
@@ -87,6 +107,52 @@ namespace SlotExtender
             }
         }
 
+        /// <summary>
+        /// Vanilla ignores the slot key when a Seamoth slot holds a storage module; the hatch
+        /// model has to be clicked from outside. Treat the key as "open that hatch" instead.
+        /// Returns true when the key was consumed.
+        /// </summary>
+        private bool TryOpenSeamothStorage(int module)
+        {
+            var seamoth = _vehicle as SeaMoth;
+            if (seamoth == null || seamoth.storageInputs == null)
+            {
+                return false;
+            }
+
+            if (module >= 0 && seamoth.GetSlotBinding(module) != TechType.VehicleStorageModule)
+            {
+                return false;
+            }
+
+            if (ClosePdaIfOpen())
+            {
+                return true;
+            }
+
+            int hatch = HatchFor(module);
+            if (hatch >= 0 && hatch < seamoth.storageInputs.Length)
+            {
+                seamoth.storageInputs[hatch].OpenFromExternal();
+            }
+
+            return true;
+        }
+
+        /// <summary>Storage modules live in slots 1-4 and, when the offset allows it, 5-8.</summary>
+        private static int HatchFor(int module)
+        {
+            int offset = SlotConfig.SeamothStorageOffset;
+            if (module < SlotConfig.VanillaModuleSlots)
+            {
+                return module;
+            }
+
+            return offset > 0 && module < SlotConfig.VanillaModuleSlots + offset
+                ? module - SlotConfig.VanillaModuleSlots
+                : -1;
+        }
+
         /// <summary>module is the zero based module index (0 = slot 1).</summary>
         private void UseModuleSlot(int module)
         {
@@ -95,17 +161,9 @@ namespace SlotExtender
                 return;
             }
 
-            var seamoth = _vehicle as SeaMoth;
-            if (seamoth != null
-                && SlotConfig.SeamothStorageOffset > 0
-                && seamoth.GetSlotBinding(module) == TechType.VehicleStorageModule)
+            if (TryOpenSeamothStorage(module))
             {
-                int hatch = module % SlotConfig.SeamothStorageOffset;
-                if (hatch >= 0 && hatch < seamoth.storageInputs.Length)
-                {
-                    seamoth.storageInputs[hatch].OpenFromExternal();
-                    return;
-                }
+                return;
             }
 
             // SeaMoth indexes slotIDs directly, Exosuit adds its two arm slots internally.
@@ -123,11 +181,19 @@ namespace SlotExtender
             return false;
         }
 
+        /// <summary>
+        /// uGUI_UserInput hides itself through a CanvasGroup, so its GameObject is always
+        /// active in the hierarchy; interactable is the real "is the text box open" flag.
+        /// </summary>
         private static bool IsTextInputOpen()
         {
-            return uGUI.main != null
-                   && uGUI.main.userInput != null
-                   && uGUI.main.userInput.gameObject.activeInHierarchy;
+            if (uGUI.main == null || uGUI.main.userInput == null)
+            {
+                return false;
+            }
+
+            var group = uGUI.main.userInput.GetComponent<CanvasGroup>();
+            return group != null && group.interactable;
         }
     }
 

@@ -9,8 +9,32 @@ namespace SlotExtender
     /// </summary>
     internal sealed class SlotLabelOverlay : MonoBehaviour
     {
+        private bool _built;
+
         private void Awake()
         {
+            Build();
+        }
+
+        private void OnEnable()
+        {
+            // Awake is deferred while the panel is inactive; make sure the labels also appear
+            // if the component was added to an already-awake object.
+            Build();
+        }
+
+        private void Build()
+        {
+            if (_built)
+            {
+                return;
+            }
+
+            _built = true;
+
+            int created = 0;
+            string sample = "none";
+
             foreach (UiSlot slot in SlotHelper.UiSlots)
             {
                 if (slot.LabelIndex < 0)
@@ -19,11 +43,28 @@ namespace SlotExtender
                 }
 
                 Transform node = FindSlot(slot.SlotName);
-                if (node != null)
+                if (node == null)
                 {
-                    AddLabel(node, SlotConfig.KeyLabel(slot.LabelIndex));
+                    continue;
+                }
+
+                TextMeshProUGUI label = AddLabel(node, SlotConfig.KeyLabel(slot.LabelIndex));
+                if (label == null)
+                {
+                    continue;
+                }
+
+                created++;
+                if (created == 1)
+                {
+                    RectTransform rect = label.rectTransform;
+                    sample = $"{node.name}/{label.text} size={rect.rect.size} scale={label.transform.lossyScale} " +
+                             $"font={(label.font != null ? label.font.name : "null")} alpha={label.alpha} " +
+                             $"pos={rect.anchoredPosition} parentActive={node.gameObject.activeSelf}";
                 }
             }
+
+            SlotExtenderPlugin.Log.LogInfo($"[SlotExtender] slot labels created: {created}; first: {sample}");
         }
 
         private Transform FindSlot(string slotName)
@@ -39,21 +80,33 @@ namespace SlotExtender
             return null;
         }
 
-        private static void AddLabel(Transform parent, string text)
+        private static TextMeshProUGUI AddLabel(Transform parent, string text)
         {
-            TextMeshProUGUI label = CreateLabel();
+            TextMeshProUGUI label = CreateLabel(parent);
             if (label == null)
             {
-                return;
+                return null;
             }
 
             label.gameObject.layer = parent.gameObject.layer;
             label.gameObject.name = "SlotKeyLabel";
             label.transform.SetParent(parent, false);
             label.transform.localScale = Vector3.one;
+            label.transform.SetAsLastSibling();
             label.text = text;
             label.fontSize = 17f;
+            label.enableAutoSizing = false;
             label.color = SlotConfig.SlotTextColor;
+
+            // The hand reticle fades its text through the alpha property; a clone made while
+            // nothing is hovered inherits alpha 0 and would never show up.
+            label.alpha = 1f;
+
+            if (label.font != null)
+            {
+                label.fontSharedMaterial = label.font.material;
+            }
+
             label.alignment = TextAlignmentOptions.Center;
             label.raycastTarget = false;
 
@@ -66,23 +119,30 @@ namespace SlotExtender
 
             label.gameObject.SetActive(true);
             label.enabled = true;
+            return label;
         }
 
-        private static TextMeshProUGUI CreateLabel()
+        private static TextMeshProUGUI CreateLabel(Transform parent)
         {
+            TextMeshProUGUI label;
+
             if (HandReticle.main != null && HandReticle.main.compTextHand != null)
             {
-                return Object.Instantiate(HandReticle.main.compTextHand);
+                label = Object.Instantiate(HandReticle.main.compTextHand);
+            }
+            else
+            {
+                var go = new GameObject("SlotKeyLabel");
+                go.layer = parent.gameObject.layer;
+                label = go.AddComponent<TextMeshProUGUI>();
             }
 
-            var go = new GameObject("SlotKeyLabel");
-            var label = go.AddComponent<TextMeshProUGUI>();
-            if (TMP_Settings.defaultFontAsset != null)
+            if (label.font == null)
             {
                 label.font = TMP_Settings.defaultFontAsset;
             }
 
-            return label;
+            return label.font != null ? label : null;
         }
     }
 }
