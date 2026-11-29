@@ -4,10 +4,10 @@
 out/
 
 # 大型参考资源（体积过大，不入库）
-work/fcs_bundles_all.bin
-work/fcs_release/
-work/pylibs/
-work/fcs_github/
+**/fcs_bundles_all.bin
+**/fcs_release/
+**/pylibs/
+**/fcs_github/
 
 # IDE / 系统
 .vs/
@@ -23,7 +23,7 @@ desktop.ini
 *.tmp
 
 # 反编译参考代码（第三方版权，不入库）
-decompiled/
+**/decompiled/
 
 # 本地项目配置与记忆
 .workbuddy/

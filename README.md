@@ -1,69 +1,36 @@
-# FCS 系列模组（Nautilus 版）
+# Subnautica Mods
 
-Subnautica 大型模组合集，围绕「Alterra 科技生态」展开，共六个插件，
-共享统一的 FCS PDA 商店、全球基地网络与电量体系。
+个人 Subnautica 模组集合，按**系列并列**组织。每个系列独立维护自己的源码、
+构建脚本与打包流程，互不干扰。
 
-已从旧版 SMLHelper 迁移到 **Nautilus**，并完成中文本地化。
-
-## 项目结构
+## 目录约定
 
 ```
-src/
-  FCS_AlterraHub/              核心框架（其余五个依赖它）
-  FCS_HomeSolutions/           家居与装饰（27 件）
-  FCS_EnergySolutions/         能源设备（7 个）
-  FCS_LifeSupportSolutions/    生命维持（4 个）
-  FCS_StorageSolutions/        存储与网络（C48 终端、服务器机架等）
-  FCS_ProductionSolutions/     生产设备（深钻井、水培、复制机等）
-work/
-  *.py                         构建、移植、打包脚本
-  inject/                      关键改动的独立备份副本
-  fcs_translations.py          中英词条源（生成 language/*.json）
-  gen_fcs_language.py          词典生成器
-  package_fcs.py               打包脚本
+仓库根/
+├── LICENSE                     全局许可（MIT）
+├── README.md                   本文件
+├── <系列名>/                   一个模组系列一个目录
+│   ├── README.md               该系列的说明
+│   ├── src/                    系列内各插件，一插件一目录
+│   │   └── <插件名>/
+│   └── work/                   构建、本地化、打包脚本
+└── out/                        打包输出（不入库）
 ```
 
-## 环境要求
+**新增一个系列**：在仓库根建 `系列名/`，内部按 `src/` + `work/` 组织，
+在下方表格登记一行即可。各系列之间不共享代码，可以有不同的构建方式。
 
-| 项目 | 版本 |
-|---|---|
-| 游戏 | Subnautica 当前正式版 |
-| 加载器 | BepInEx 5.4.23.5 |
-| 模组框架 | Nautilus 1.0.0-pre.56 |
-| .NET SDK | 随环境而定（见 `DOTNET_ROOT`） |
+## 系列列表
 
-## 构建
+| 系列 | 说明 | 状态 |
+|---|---|---|
+| [FCS](FCS/) | Alterra 科技生态，6 个插件（核心 / 家居 / 能源 / 生命维持 / 存储 / 生产）。已迁移到 Nautilus 并完成简中本地化 | 开发中 |
+| CyclopsNuclearReactor | 独眼巨人号核反应堆 | 待加入 |
 
-```bash
-export DOTNET_ROOT="D:/TOOL/.NET"
-export DOTNET_ROLL_FORWARD=Major
+## 构建设置
 
-dotnet build src/FCS_AlterraHub/FCS_AlterraHub.csproj -c Release
-```
-
-产物位于 `src/<项目>/bin/Build/<项目>.dll`。
-
-## 打包
-
-```bash
-python work/gen_fcs_language.py     # 生成 language/*.json
-python work/package_fcs.py          # 输出到 out/FCS_Nautilus_Pilot/
-```
-
-## 汉化
-
-全部界面文本走外置词典 `language/Chinese (Simplified).json`，
-源码中无中文硬编码。词条源在 `work/fcs_translations.py`，
-随词典生成脚本合并，共 1100+ 条。
-
-## 已知限制
-
-- **风力涡轮机平台**：因稳定性问题停用（`IsWindSurferEnabled = false`）
-- **点唱机三件套**：移植后建造流程无法完成（`Constructable.constructed` 不置真），
-  已从建造菜单与商店隐藏；老存档中已放置的实例建议拆除
-- **PDA「载具方案」页为空**：该分类从未有商品，属设计遗留入口
-- **远处基地设备不加载**：游戏本身的流式加载机制
+各系列的构建方式不同，请查看对应目录下的 `README.md`。
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。
+MIT，见 [LICENSE](LICENSE)。各系列内若另有许可声明，以该系列为准。

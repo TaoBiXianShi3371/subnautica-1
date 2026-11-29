@@ -1,7 +1,7 @@
 """Final targeted rewrites for game API changes that reflection alone cannot express."""
 from pathlib import Path
 
-ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/FCS/src")
+ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/FCS/FCS/src")
 
 # (project, relative path, old, new)
 RULES = [

@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 
-ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/FCS/src/FCS_HomeSolutions")
+ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/FCS/FCS/src/FCS_HomeSolutions")
 
 
 def edit(rel, fn):

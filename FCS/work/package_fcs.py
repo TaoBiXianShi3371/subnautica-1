@@ -5,10 +5,11 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/FCS")
+SERIES = ROOT / "FCS"   # 本系列目录（仓库根下按系列划分）
 OUT = ROOT / "out" / "FCS_Nautilus_Pilot"
-RELEASE = ROOT / "work" / "fcs_release"
-SRC = ROOT / "src"
-UP = ROOT / "work" / "fcs_github" / "FCStudios_SubnauticaMods-master"
+RELEASE = SERIES / "work" / "fcs_release"
+SRC = SERIES / "src"
+UP = SERIES / "work" / "fcs_github" / "FCStudios_SubnauticaMods-master"
 LICENSE = UP / "LICENSE.txt"
 
 MODS = [
@@ -28,7 +29,7 @@ def clean_language(project):
     English.json is the complete key list (identity values). gen_fcs_language.py
     is the single source of truth; do not shrink either file here.
     """
-    for folder in (SRC / project / "language", ROOT / "work" / "inject" / project / "language"):
+    for folder in (SRC / project / "language", SERIES / "work" / "inject" / project / "language"):
         zh_path = folder / "Chinese (Simplified).json"
         en_path = folder / "English.json"
         if not zh_path.exists():
@@ -95,7 +96,7 @@ def source_zip():
                 if not f.is_file() or any(p in ("bin", "obj") for p in f.relative_to(base).parts):
                     continue
                 z.write(f, Path("src") / project / f.relative_to(base))
-        for script in sorted((ROOT / "work").glob("*.py")):
+        for script in sorted((SERIES / "work").glob("*.py")):
             z.write(script, Path("scripts") / script.name)
         z.write(LICENSE, "LICENSE.txt")
     return zip_path

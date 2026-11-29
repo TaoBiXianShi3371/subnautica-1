@@ -7,7 +7,7 @@
 """
 from pathlib import Path
 
-ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/FCS/src/FCS_AlterraHub")
+ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/FCS/FCS/src/FCS_AlterraHub")
 
 
 def patch(path, pairs, label):
