@@ -30,8 +30,8 @@ namespace SlotExtender
         /// </summary>
         internal static readonly bool SeamothArmSlots = true;
 
-        /// <summary>Grid layout (4 rows x 3 columns) instead of the radial layout.</summary>
-        internal static readonly bool UseGridLayout = true;
+        /// <summary>Radial layout (upstream default); true switches to the 4 rows x 3 columns grid.</summary>
+        internal static readonly bool UseGridLayout = false;
 
         /// <summary>
         /// A Seamoth has four physical storage hatches. A storage module placed in slot

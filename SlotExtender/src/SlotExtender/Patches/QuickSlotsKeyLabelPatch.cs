@@ -14,7 +14,22 @@ namespace SlotExtender.Patches
     internal static class QuickSlotsKeyLabelPatch
     {
         private const string LabelName = "SlotExtenderQuickKey";
-        private const float LabelOffsetY = -52f;
+
+        /// <summary>Vanilla uGUI_QuickSlots.iconStep: distance between two slot centres.</summary>
+        private const float IconStepY = 58f;
+
+        /// <summary>
+        /// Where the key glyph sits below the ring: glyph centre = ring bottom + this value.
+        /// 6 keeps a 17pt glyph just clear of the ring while staying above the screen edge.
+        /// </summary>
+        private const float GlyphCentreBelowRing = 6f;
+
+        private const float LabelHeight = 24f;
+
+        /// <summary>Keep at least this many screen pixels between the glyph and the screen bottom.</summary>
+        private const float BottomMarginPx = 4f;
+
+        private static float LabelOffsetY => -(IconStepY * 0.5f + GlyphCentreBelowRing);
 
         [HarmonyPostfix]
         private static void Postfix(uGUI_QuickSlots __instance, IQuickSlots newTarget)
@@ -46,8 +61,10 @@ namespace SlotExtender.Patches
                 return;
             }
 
+            Canvas canvas = quickSlots.GetComponentInParent<Canvas>();
             bool exosuit = vehicle is Exosuit;
             int created = 0;
+            float shift = 0f;
 
             for (int i = 0; i < count; i++)
             {
@@ -72,16 +89,49 @@ namespace SlotExtender.Patches
                 label.color = UiTextLabel.HudColor;
 
                 RectTransform rect = label.rectTransform;
-                rect.sizeDelta = new Vector2(70f, 30f);
+                rect.sizeDelta = new Vector2(70f, LabelHeight);
                 Vector2 position = icon.rectTransform.anchoredPosition;
                 rect.anchoredPosition = new Vector2(position.x, LabelOffsetY);
+                shift = Mathf.Max(shift, KeepOnScreen(rect, canvas));
                 created++;
             }
 
             if (created > 0)
             {
-                SlotExtenderPlugin.Log.LogInfo($"[SlotExtender] quickslot captions: {created} under {vehicle.GetName()}");
+                SlotExtenderPlugin.Log.LogInfo(
+                    $"[SlotExtender] quickslot captions: {created} under {vehicle.GetName()}, " +
+                    $"offset y={LabelOffsetY:F0}, screen-edge shift {shift:F0} canvas units");
             }
+        }
+
+        /// <summary>
+        /// Everything here is in canvas units, which the CanvasScaler already stretches with
+        /// the resolution, so the base offset needs no percentage maths. The only thing that
+        /// depends on the actual window is the screen bottom edge: on short / wide viewports
+        /// the glyph can still poke below it, so measure it in screen pixels and lift the
+        /// label just enough. Returns the applied lift.
+        /// </summary>
+        private static float KeepOnScreen(RectTransform rect, Canvas canvas)
+        {
+            if (canvas == null || canvas.scaleFactor <= 0f)
+            {
+                return 0f;
+            }
+
+            Vector3[] corners = new Vector3[4];
+            rect.GetWorldCorners(corners);
+            Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            Vector2 bottom = RectTransformUtility.WorldToScreenPoint(camera, corners[0]);
+            float overflow = BottomMarginPx - bottom.y;
+
+            if (overflow <= 0f)
+            {
+                return 0f;
+            }
+
+            float lift = overflow / canvas.scaleFactor;
+            rect.anchoredPosition += new Vector2(0f, lift);
+            return lift;
         }
 
         private static void Clear(Transform root)
