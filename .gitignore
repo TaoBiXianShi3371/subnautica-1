@@ -51,3 +51,6 @@ release/
 **/work/ghsrc/
 __pycache__/
 *.pyc
+**/work/gamecls/
+**/work/gh_*.cs
+**/work/gh_*.csproj
