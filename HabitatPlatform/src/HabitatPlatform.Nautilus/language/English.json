@@ -1,0 +1,15 @@
+{
+  "HabitatPlatform": "Habitat Platform",
+  "Tooltip_HabitatPlatform": "Floating platform that can be used for building habitats.",
+  "Platforms": "Platforms",
+  "PanelTitle": "Habitat Platform Control",
+  "PanelPos": "Position",
+  "PanelRot": "Rotation",
+  "PanelStep": "Step",
+  "PanelAlign": "Align base to deck",
+  "PanelRemove": "Remove platform",
+  "PanelRemoveWarning": "Everything built on the platform will be destroyed!",
+  "PanelRemoveConfirm": "Confirm removal",
+  "PanelCancel": "Cancel",
+  "PanelClose": "Close"
+}

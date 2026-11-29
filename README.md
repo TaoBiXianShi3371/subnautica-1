@@ -26,6 +26,7 @@
 |---|---|---|
 | [FCS](FCS/) | Alterra 科技生态，6 个插件（核心 / 家居 / 能源 / 生命维持 / 存储 / 生产）。已迁移到 Nautilus 并完成简中本地化 | 开发中 |
 | [CyclopsNuclearReactor](CyclopsNuclearReactor/) | 独眼巨人号核反应堆 | 开发中 |
+| [HabitatPlatform](HabitatPlatform/) | 基地平台，扩展基地外围的建造空间（Nautilus 版 v2.1.0） | 开发中 |
 
 ## 构建设置
 

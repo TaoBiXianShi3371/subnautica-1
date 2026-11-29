@@ -1,0 +1,15 @@
+{
+  "HabitatPlatform": "Платформа для базы",
+  "Tooltip_HabitatPlatform": "Плавающая платформа, на которой можно строить базу.",
+  "Platforms": "Платформы",
+  "PanelTitle": "Управление платформой",
+  "PanelPos": "Позиция",
+  "PanelRot": "Поворот",
+  "PanelStep": "Шаг",
+  "PanelAlign": "Выровнять базу по палубе",
+  "PanelRemove": "Удалить платформу",
+  "PanelRemoveWarning": "Всё построенное на платформе будет уничтожено!",
+  "PanelRemoveConfirm": "Подтвердить удаление",
+  "PanelCancel": "Отмена",
+  "PanelClose": "Закрыть"
+}

@@ -1,0 +1,15 @@
+{
+  "HabitatPlatform": "栖息平台",
+  "Tooltip_HabitatPlatform": "可用于建造栖息基地的浮动平台。",
+  "Platforms": "平台",
+  "PanelTitle": "栖息平台控制",
+  "PanelPos": "位置",
+  "PanelRot": "朝向",
+  "PanelStep": "步长",
+  "PanelAlign": "基地对齐甲板",
+  "PanelRemove": "移除平台",
+  "PanelRemoveWarning": "平台上建造的所有内容都会被摧毁！",
+  "PanelRemoveConfirm": "确认移除",
+  "PanelCancel": "取消",
+  "PanelClose": "关闭"
+}
