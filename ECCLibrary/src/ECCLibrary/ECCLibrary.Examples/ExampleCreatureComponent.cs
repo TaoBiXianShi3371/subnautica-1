@@ -4,7 +4,7 @@ internal class ExampleCreatureComponent : Creature
 {
 	public override void Start()
 	{
-		((Creature)this).Start();
+		base.Start();
 		ErrorMessage.AddMessage("I'm an example creature!");
 	}
 }
