@@ -1,0 +1,11 @@
+{
+  "RadialTabs": "环形制作页",
+  "RootIconSize": "首层图标大小",
+  "Size of the icons on the first (outermost) ring.": "最外层图标的尺寸。",
+  "MinIconSize": "最小图标大小",
+  "Icons never shrink below this size.": "图标最小缩到这个尺寸。",
+  "IconSizeShrinkPercent": "每层缩小比例 (%)",
+  "Percentage every ring below the first shrinks by. Larger values shrink deeper rings faster so more mods' recipes fit.": "往里每层图标缩小的百分比。数值越大深层图标缩得越快，能装下更多模组的配方。",
+  "AnimationSpeedMult": "动画速度倍数",
+  "How fast icons fly into place when a tab opens.": "打开标签时图标飞入位置的速度。"
+}

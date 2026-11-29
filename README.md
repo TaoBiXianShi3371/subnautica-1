@@ -13,8 +13,9 @@
 | [ECCLibrary](ECCLibrary/) | 自定义生物框架（库），示例生物可整体关闭 |
 | [QuickSlotsPlus](QuickSlotsPlus/) | 玩家快捷栏扩展到 20 个，独立键位与标签 |
 | [MoreChipSlots](MoreChipSlots/) | PDA 芯片槽扩到 8 个，可加身体 / 头 / 手套 / 脚槽位 |
+| [RadialTabs](RadialTabs/) | 制作配方页从网格改为环形展示，每层缩小比例可调 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
@@ -129,6 +130,19 @@
 **说明**：本目录是按上游 1.0.0.0 成品 DLL 反编译后重新编译的版本。上游功能逻辑无 bug，
 本版只删了 `Player.Update` 上的空补丁、两个空转的 PDA 补丁、启动时的全场景扫描和一堆
 调试用死代码，并给 `PatchAll` 加了保护、选项菜单加了汉化。
+
+---
+
+## RadialTabs
+
+把制作界面的配方页从原版网格改成**环形**展示：第一层围成外圈，子配方在里一圈展开，带飞入动画。
+
+**使用方式**：装上即生效。选项 → Mods → 环形制作页可调首层 / 最小图标大小、**每层缩小比例（1~50，默认 1）**、
+动画速度。缩小比例越大深层图标缩得越快，装了很多模组时调到 20~30 能放下更多配方。
+
+**说明**：本目录是按上游 2.0.0.1 成品 DLL 反编译后重新编译的版本。上游配置系统因 `static` 属性
+不被 Newtonsoft 序列化而**完全失效**（配置文件永远是 `{}`），本版改为 BepInEx cfg + Mods 选项页；
+私有嵌套类 `Node` 改为反射访问，并删了 8 个从未被引用的公共库类。
 
 ---
 
