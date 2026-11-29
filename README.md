@@ -16,9 +16,10 @@
 | [RadialTabs](RadialTabs/) | 制作配方页从网格改为环形展示，每层缩小比例可调 |
 | [DeExtinction](DeExtinction/) | 19 种灭绝生物（依赖 ECCLibrary），含简体中文语言包 |
 | [SnapBuilder](SnapBuilder/) | 网格吸附建造，建造距离可调（不依赖 Nautilus） |
+| [ResourceMonitor](ResourceMonitor/) | 室内资源监视器屏幕，汇总并取用基地储物柜物品 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
@@ -182,6 +183,18 @@ Press 模式的开关快捷键翻转两次等于没按。另外把 `plugins/Tobe
 csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 
 **不含任何账号、令牌、代理地址**——远程仓库与本地代理在 skill 里只放占位，由使用者自行补充。
+
+---
+
+## ResourceMonitor
+
+可建造的**室内资源监视器**（大 / 小两尺寸）：汇总基地或独眼巨人号里所有储物柜的物品数量，并可直接取用。
+
+**使用方式**：建造菜单 → 室内模块 → 资源监视器屏幕。需要同目录的 `OdinSerializer.dll`。
+
+**说明**：上游 `Awake` 里因引用旧版程序集成员抛 `MissingMethodException`，导致两个屏幕都没注册——
+这就是评论区「找不到蓝图」的原因。本版按当前程序集重编译并给 `Awake` 每步加容错；另外修正了
+**写错的蓝图分类**（原本落在杂项里）、`logger` 未赋值、`DontTrackList.txt` 路径，并补了中文名与提示。
 
 ---
 
