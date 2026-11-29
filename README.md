@@ -11,8 +11,9 @@
 | [SubnauticaMap](SubnauticaMap/) | PDA 世界地图、迷雾、资源与信标图标 |
 | [EasyCraft](EasyCraft/) | 直接用附近储物柜的材料合成，缺的自动先做 |
 | [ECCLibrary](ECCLibrary/) | 自定义生物框架（库），示例生物可整体关闭 |
+| [QuickSlotsPlus](QuickSlotsPlus/) | 玩家快捷栏扩展到 20 个，独立键位与标签 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
@@ -100,6 +101,20 @@
 
 **说明**：本目录是按上游 2.2.5 成品 DLL 反编译后重新编译的版本，public API 不变。
 上游用 publicized 程序集编译，本版改用 Harmony `AccessTools.FieldRef` 访问游戏的私有字段。
+
+---
+
+## QuickSlotsPlus
+
+把玩家快捷栏从 5 个扩展到最多 **20 个**，每个槽位独立键位（默认 `6 7 8 9 0 - =`），
+图标上可显示快捷键标签，`allowItems.json` 可把指定物品固定到指定槽位。
+
+**使用方式**：装上即生效。选项 → Mods → QuickSlots+ 调槽位数量、标签显示与位置。
+
+**说明**：本目录是按上游 3.2.0 成品 DLL 反编译后重新编译的版本。评论区反馈的
+"滚轮能到所有槽、快捷键只到 5" 是原版 `quickSlotButtons` 固定 5 项导致的结构性问题；
+本版给 6+ 号键加了无绑定时的默认键兜底与启动诊断日志，并修了 `allowItems.json`
+每次调用都读文件的问题。与 SlotExtender 同装时驾驶载具的标签可能重叠，需实测。
 
 ---
 
