@@ -4,7 +4,7 @@ import shutil
 import zipfile
 from pathlib import Path
 
-ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/FCS")
+ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/subnautica-1")
 SERIES = ROOT / "FCS"   # 本系列目录（仓库根下按系列划分）
 OUT = ROOT / "out" / "FCS_Nautilus_Pilot"
 RELEASE = SERIES / "work" / "fcs_release"

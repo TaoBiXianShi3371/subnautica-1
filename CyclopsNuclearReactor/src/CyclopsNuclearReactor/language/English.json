@@ -1,0 +1,17 @@
+{
+  "CyNukReactor": "Cyclops Nuclear Reactor",
+  "CyNukeEnergyFormat": "{0}",
+  "CyNukeHoverUnpowered": "Cyclops Nuclear Reactor\nNo Power",
+  "CyNukeInactiveRod": "Inactive",
+  "CyNukeNoPower": "No Power",
+  "CyNukeOnHover": "Cyclops Nuclear Reactor\n {0} ({1}/{2})",
+  "CyNukeRodDepleted": "A nuclear reactor rod has depleted in the Cyclops",
+  "CyNukeRodsLabel": "Cyclops Nuclear Reactor Rods",
+  "CyNukeUpgrade1": "Cyclops Nuclear Enhancer Mk1",
+  "CyNukeUpgrade2": "Cyclops Nuclear Enhancer Mk2",
+  "CyNukeUpgradedKey": "Cyclops nuclear reactor has been enhanced",
+  "CyclopsNuclearReactor": "Cyclops Nuclear Reactor",
+  "Tooltip_CyNukReactor": "A nuclear reactor re-designed to fit and function inside the Cyclops.",
+  "Tooltip_CyNukeUpgrade1": "Increases the capacity of all nuclear reactors aboard the cyclops.\nDoes not stack with other similar upgrades.",
+  "Tooltip_CyNukeUpgrade2": "Greatly increases the capacity of all nuclear reactors aboard the cyclops.\nDoes not stack with other similar upgrades."
+}

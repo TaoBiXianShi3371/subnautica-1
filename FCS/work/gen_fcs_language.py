@@ -22,7 +22,7 @@ import struct
 import sys
 from pathlib import Path
 
-ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/FCS")
+ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/subnautica-1")
 sys.path.insert(0, str(ROOT / "work"))
 from fcs_translations import EXTRA  # noqa: E402
 

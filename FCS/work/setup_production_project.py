@@ -18,7 +18,7 @@ import re
 import shutil
 from pathlib import Path
 
-ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/FCS")
+ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/subnautica-1")
 UP = ROOT / "work/fcs_github/FCStudios_SubnauticaMods-master"
 SRC = ROOT / "src"
 DEST = SRC / "FCS_ProductionSolutions"

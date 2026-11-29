@@ -1,0 +1,17 @@
+{
+  "CyNukReactor": "独眼巨人号核反应堆",
+  "CyNukeEnergyFormat": "{0}",
+  "CyNukeHoverUnpowered": "独眼巨人号核反应堆\n无电力",
+  "CyNukeInactiveRod": "未启用",
+  "CyNukeNoPower": "无电力",
+  "CyNukeOnHover": "独眼巨人号核反应堆\n{0}（{1}/{2}）",
+  "CyNukeRodDepleted": "独眼巨人号内有一根核燃料棒已耗尽",
+  "CyNukeRodsLabel": "独眼巨人号核反应堆燃料棒",
+  "CyNukeUpgrade1": "核能增幅器 Mk1",
+  "CyNukeUpgrade2": "核能增幅器 Mk2",
+  "CyNukeUpgradedKey": "独眼巨人号核反应堆已完成增幅",
+  "CyclopsNuclearReactor": "独眼巨人号核反应堆",
+  "Tooltip_CyNukReactor": "经过重新设计、可安装在独眼巨人号内部的核反应堆。",
+  "Tooltip_CyNukeUpgrade1": "提升独眼巨人号上所有核反应堆的燃料棒容量。\n不与其他同类升级叠加。",
+  "Tooltip_CyNukeUpgrade2": "大幅提升独眼巨人号上所有核反应堆的燃料棒容量。\n不与其他同类升级叠加。"
+}
