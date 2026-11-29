@@ -21,9 +21,18 @@ namespace ECCLibrary
             logger = base.Logger;
             logger.LogInfo($"Patching ECC Library ({PluginInfo.GUID}) v{PluginInfo.Version}...");
 
-            // Options screen localisation only; the library itself patches nothing else.
+            // Options screen localisation only; the library itself patches nothing else. A failure
+            // here must never stop the content registration below, so it is kept separate.
             Localization.Load();
-            new Harmony(PluginInfo.GUID).PatchAll(Assembly.GetExecutingAssembly());
+            try
+            {
+                new Harmony(PluginInfo.GUID).PatchAll(Assembly.GetExecutingAssembly());
+            }
+            catch (Exception ex)
+            {
+                logger.LogError("Options localisation could not be applied; the options screen will stay in English.");
+                logger.LogError(ex);
+            }
 
             // The library only exposes API for other mods to build creatures with. The example
             // creatures are developer samples and are registered only when the player asks.
