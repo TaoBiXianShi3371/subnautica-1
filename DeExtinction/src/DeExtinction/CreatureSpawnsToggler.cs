@@ -78,6 +78,13 @@ public static class CreatureSpawnsToggler
             if (prefabInfo.TechType == TechType.None || string.IsNullOrEmpty(prefabInfo.ClassID))
                 continue;
 
+            // SnowThalassacean is an unfinished creature: registered for spawning by console only, with
+            // no egg, no loot distribution and no coordinated spawn, so a toggle for it would do
+            // nothing. Upstream shipped it with "???" as its name, which showed up as such on the
+            // options screen.
+            if (prefabInfo.ClassID == "SnowThalassacean")
+                continue;
+
             _itemsByTechType.Add(prefabInfo.TechType, new SpawnableItem());
         }
     }

@@ -10,7 +10,7 @@ OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 ORIGINAL = SERIES / "work" / "original" / "plugins" / "DeExtinction"
 
-VERSION = "2.3.1"
+VERSION = "2.3.2"
 PLUGIN = "DeExtinction"
 LICENSE = ROOT / "LICENSE"
 

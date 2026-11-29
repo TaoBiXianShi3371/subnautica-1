@@ -5,6 +5,6 @@ namespace DeExtinction
     {
         public const string PLUGIN_GUID = "com.lee23.deextinction";
         public const string PLUGIN_NAME = "De-Extinction";
-        public const string PLUGIN_VERSION = "2.3.1";
+        public const string PLUGIN_VERSION = "2.3.2";
     }
 }
