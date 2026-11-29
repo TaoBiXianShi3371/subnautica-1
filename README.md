@@ -15,6 +15,7 @@
 | [MoreChipSlots](MoreChipSlots/) | PDA 芯片槽扩到 8 个，可加身体 / 头 / 手套 / 脚槽位 |
 | [RadialTabs](RadialTabs/) | 制作配方页从网格改为环形展示，每层缩小比例可调 |
 | [DeExtinction](DeExtinction/) | 19 种灭绝生物（依赖 ECCLibrary），含简体中文语言包 |
+| [SnapBuilder](SnapBuilder/) | 网格吸附建造，建造距离可调（不依赖 Nautilus） |
 
 > FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
@@ -156,6 +157,18 @@
 **说明**：源码取自作者仓库（csproj 版本 2.3.0，与发布的 DLL 同版本），按真实程序集重新编译。
 修复了**吞咽者利维坦抓取载具**的 NRE（原版每次抓取必崩且让潜艇永久无法移动，与 ECC 重构无关）；
 补了完整**简体中文语言包**（146 条）；新增蛋生成速率选项并汉化选项界面。
+
+---
+
+## SnapBuilder
+
+**网格吸附建造**：所有可建造物对齐网格，瞄准墙面自动吸附，建造距离可放大，键位可用 Configuration Manager 调。
+
+**使用方式**：装上即生效（不需要 Nautilus）。建造时屏幕会显示当前按键提示。
+
+**说明**：源码取自作者仓库 v2.4。修了两个 bug：①`uGUI.GetDisplayTextForBinding` 在新版游戏已移除，
+导致建造提示全部失效（日志里 30 条 `MissingMethodException`）；②`Toggle.IsEnabled` 同一帧被读两次，
+Press 模式的开关快捷键翻转两次等于没按。另外把 `plugins/Tobey/SnapBuilder/` 拉平到 `plugins/SnapBuilder/`。
 
 ---
 
