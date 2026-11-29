@@ -8,9 +8,10 @@
 | [CyclopsNuclearReactor](CyclopsNuclearReactor/) | 独眼巨人号核反应堆 |
 | [HabitatPlatform](HabitatPlatform/) | 基地平台，扩展建造空间 |
 | [SlotExtender](SlotExtender/) | 芯片/升级模块槽位扩展 |
+| [SubnauticaMap](SubnauticaMap/) | PDA 世界地图、迷雾、资源与信标图标 |
 
 > FCS / CyclopsNuclearReactor / HabitatPlatform 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
-> SlotExtender 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
+> SlotExtender / SubnauticaMap 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
 
@@ -57,6 +58,19 @@
 
 **说明**：上游 3.0 在当前 Nautilus 上会因 `Nautilus.Options.ModKeybindOption` 被删除而
 在 `Awake` 阶段抛 `TypeLoadException`，全部功能失效；本目录是按成品 DLL 反编译后重写的版本。
+
+---
+
+## SubnauticaMap
+
+在 PDA 的「标记」标签页里加一张可缩放的**世界地图**：地表层、蛇菇洞、熔岩层 I/II、失落之河之间切换，
+带战争迷雾、资源 / 信标 / 扫描室 / 载具图标、鼠标处坐标、地图笔记和设置面板。
+
+**使用方式**：`M` 开地图、`N` 开标记列表、`H` 隐藏标记、鼠标中键扫描资源；滚轮缩放，方向键平移，
+`PgUp` / `PgDn` 切换地图。地图包放 `maps/<包名>/`，格式见该目录 README。
+
+**说明**：本目录是按上游 1.5.12 成品 DLL 反编译整理的源码，并修复了 `Controller.Update()`
+里每帧抛出的 `NullReferenceException`（`LargeWorld.GetBiome` 返回 null 未判空）。
 
 ---
 

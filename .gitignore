@@ -45,3 +45,5 @@ release/
 **/work/nautilus_src/
 **/work/out/
 **/work/self_src/
+**/work/*.il
+**/work/*.txt
