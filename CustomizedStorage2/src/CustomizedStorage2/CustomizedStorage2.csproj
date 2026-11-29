@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>CustomizedStorage2</AssemblyName>
     <RootNamespace>CustomizedStorage2</RootNamespace>
-    <Version>2.0.0</Version>
+    <Version>2.0.1</Version>
     <OutputPath>bin\Build\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>

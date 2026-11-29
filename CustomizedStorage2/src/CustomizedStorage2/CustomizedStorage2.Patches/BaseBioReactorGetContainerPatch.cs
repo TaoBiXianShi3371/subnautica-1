@@ -2,7 +2,7 @@ using HarmonyLib;
 
 namespace CustomizedStorage2.Patches;
 
-[HarmonyPatch(/*Could not decode attribute arguments.*/)]
+[HarmonyPatch(typeof(BaseBioReactor), "container", MethodType.Getter)]
 internal static class BaseBioReactorGetContainerPatch
 {
 	[HarmonyPostfix]

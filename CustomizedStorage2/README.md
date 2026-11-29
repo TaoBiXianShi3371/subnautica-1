@@ -22,15 +22,15 @@ BepInEx/plugins/CustomizedStorage2/
 
 ## 选项
 
-**选项 → Mods → 自定义储物 2**（中文界面下显示中文；26 个滑块 1~12，部分 0~12 / 0~6）：
+**选项 → Mods → 自定义储物 2**（中文界面下显示中文）。尺寸滑块 **1~22**（原来上限 12），默认值在上游基础上 **+2**：
 
-| 分组 | 项 |
+| 分组 | 项（默认值） |
 |---|---|
-| 背包 | 背包列数、背包行数（默认 8×10） |
-| 储物柜 | 小型储物柜、储物柜、逃生舱储物柜、独眼巨人号储物柜、防水储物柜、搬运袋（各有列数 / 行数） |
-| 载具 | 海蛾号储物列数 / 行数；海虾号储物列数、基础行数、每个储物模块增加行数 |
-| 设备 | 生物反应器列数 / 行数；海水过滤机列数 / 行数、最大储盐量、最大储水量 |
-| **滚动界面**（原 Advanced Inventory） | **最多可见行数**（4~12，默认 8）、**启用滚动界面**（默认开） |
+| 背包 | 背包列数 **10**、背包行数 **12** |
+| 储物柜 | 小型储物柜 8×10、储物柜 10×12、逃生舱储物柜 8×10、独眼巨人号储物柜 6×10、防水储物柜 7×7、搬运袋 6×6 |
+| 载具 | 海蛾号储物 7×7；海虾号储物列数 **9**、基础行数 **7**、每个储物模块增加行数 **4**（0~16） |
+| 设备 | 生物反应器 7×7；海水过滤机 6×6、最大储盐量 **6**、最大储水量 **6** |
+| **滚动界面**（原 Advanced Inventory） | **最多可见行数**（4~22，默认 **10**）、**启用滚动界面**（默认开） |
 
 尺寸改动在**打开容器时**生效；`最多可见行数` 对下一次打开的容器生效。
 俄语玩家保留上游的俄语标签（合并版的汉化层只替换中文）。
@@ -57,6 +57,27 @@ BepInEx/plugins/CustomizedStorage2/
 
 **没动的**：滚动视图的创建与尺寸计算、批量转移（Shift / Ctrl + 点击）、全部尺寸计算、
 `LiveResize`、俄语本地化、`OnResize` 的位置逻辑。
+
+## 修掉的 bug：一个补丁目标丢失，拖垮全部补丁
+
+2.0.0 装上后**完全没有效果**，日志只有一行：
+
+```
+[Error :Customized Storage 2] harmony failed: HarmonyException: Patching exception in method null
+  ---> ArgumentException: Undefined target method for patch method
+       static void CustomizedStorage2.Patches.BaseBioReactorGetContainerPatch::Postfix(BaseBioReactor)
+```
+
+`BaseBioReactorGetContainerPatch` 的目标是 `BaseBioReactor` 的**私有属性 getter**，用的是三参数特性
+`[HarmonyPatch(typeof(BaseBioReactor), "container", MethodType.Getter)]`。ILSpy 8.2 解不出这个重载，
+反编译成 `[HarmonyPatch(/*Could not decode attribute arguments.*/)]` —— 一个没有目标的补丁。
+`Harmony.CreateAndPatchAll` 遇到它就抛异常，而它是**第一个**被处理的类，于是后面十个补丁一个都没打上。
+
+两处修复：
+
+1. 用 `dnfile` 读 `CustomAttribute` 的 blob 还原出 `("container", MethodType.Getter)`，补回特性。
+2. 打补丁改成**逐个类 `CreateClassProcessor(type).Patch()` 并各自 try/catch**——以后再有一个目标失效，
+   只丢它自己，其余照常。启动日志会打印 `applied N patch classes`。
 
 ## 已知限制（上游遗留，本版未改）
 

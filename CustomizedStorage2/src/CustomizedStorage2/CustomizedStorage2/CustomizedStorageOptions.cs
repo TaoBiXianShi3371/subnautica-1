@@ -9,33 +9,33 @@ internal sealed class CustomizedStorageOptions : ModOptions
 		: base(Localization.MenuTitle)
 	{
 		((ModOptions)this).OnChanged += OptionsChanged;
-		AddSlider("InventoryWidth", Localization.InventoryWidth, 1f, 12f, Plugin.Settings.InventoryWidth, 6f);
-		AddSlider("InventoryHeight", Localization.InventoryHeight, 1f, 12f, Plugin.Settings.InventoryHeight, 8f);
-		AddSlider("SmallLockerWidth", Localization.SmallLockerWidth, 1f, 12f, Plugin.Settings.SmallLockerWidth, 5f);
-		AddSlider("SmallLockerHeight", Localization.SmallLockerHeight, 1f, 12f, Plugin.Settings.SmallLockerHeight, 6f);
-		AddSlider("LockerWidth", Localization.LockerWidth, 1f, 12f, Plugin.Settings.LockerWidth, 6f);
-		AddSlider("LockerHeight", Localization.LockerHeight, 1f, 12f, Plugin.Settings.LockerHeight, 8f);
-		AddSlider("EscapePodLockerWidth", Localization.EscapePodLockerWidth, 1f, 12f, Plugin.Settings.EscapePodLockerWidth, 4f);
-		AddSlider("EscapePodLockerHeight", Localization.EscapePodLockerHeight, 1f, 12f, Plugin.Settings.EscapePodLockerHeight, 8f);
-		AddSlider("CyclopsLockerWidth", Localization.CyclopsLockerWidth, 1f, 12f, Plugin.Settings.CyclopsLockerWidth, 3f);
-		AddSlider("CyclopsLockerHeight", Localization.CyclopsLockerHeight, 1f, 12f, Plugin.Settings.CyclopsLockerHeight, 6f);
-		AddSlider("WaterproofLockerWidth", Localization.WaterproofLockerWidth, 1f, 12f, Plugin.Settings.WaterproofLockerWidth, 4f);
-		AddSlider("WaterproofLockerHeight", Localization.WaterproofLockerHeight, 1f, 12f, Plugin.Settings.WaterproofLockerHeight, 4f);
-		AddSlider("CarryAllWidth", Localization.CarryAllWidth, 1f, 12f, Plugin.Settings.CarryAllWidth, 3f);
-		AddSlider("CarryAllHeight", Localization.CarryAllHeight, 1f, 12f, Plugin.Settings.CarryAllHeight, 3f);
-		AddSlider("SeamothStorageWidth", Localization.SeamothStorageWidth, 1f, 12f, Plugin.Settings.SeamothStorageWidth, 4f);
-		AddSlider("SeamothStorageHeight", Localization.SeamothStorageHeight, 1f, 12f, Plugin.Settings.SeamothStorageHeight, 4f);
-		AddSlider("ExosuitWidth", Localization.PrawnStorageWidth, 1f, 12f, Plugin.Settings.ExosuitWidth, 6f);
-		AddSlider("ExosuitBaseHeight", Localization.PrawnBaseHeight, 1f, 12f, Plugin.Settings.ExosuitBaseHeight, 4f);
-		AddSlider("ExosuitHeightPerStorageModule", Localization.PrawnHeightPerModule, 0f, 6f, Plugin.Settings.ExosuitHeightPerStorageModule, 1f);
-		AddSlider("BioReactorWidth", Localization.BioReactorWidth, 1f, 12f, Plugin.Settings.BioReactorWidth, 4f);
-		AddSlider("BioReactorHeight", Localization.BioReactorHeight, 1f, 12f, Plugin.Settings.BioReactorHeight, 4f);
-		AddSlider("FiltrationMachineWidth", Localization.FiltrationMachineWidth, 1f, 12f, Plugin.Settings.FiltrationMachineWidth, 2f);
-		AddSlider("FiltrationMachineHeight", Localization.FiltrationMachineHeight, 1f, 12f, Plugin.Settings.FiltrationMachineHeight, 2f);
-		AddSlider("FiltrationMachineMaxSalt", Localization.MaximumSalt, 0f, 12f, Plugin.Settings.FiltrationMachineMaxSalt, 2f);
-		AddSlider("FiltrationMachineMaxWater", Localization.MaximumWater, 0f, 12f, Plugin.Settings.FiltrationMachineMaxWater, 2f);
+		AddSlider("InventoryWidth", Localization.InventoryWidth, 1f, 22f, Plugin.Settings.InventoryWidth, 8f);
+		AddSlider("InventoryHeight", Localization.InventoryHeight, 1f, 22f, Plugin.Settings.InventoryHeight, 10f);
+		AddSlider("SmallLockerWidth", Localization.SmallLockerWidth, 1f, 22f, Plugin.Settings.SmallLockerWidth, 7f);
+		AddSlider("SmallLockerHeight", Localization.SmallLockerHeight, 1f, 22f, Plugin.Settings.SmallLockerHeight, 8f);
+		AddSlider("LockerWidth", Localization.LockerWidth, 1f, 22f, Plugin.Settings.LockerWidth, 8f);
+		AddSlider("LockerHeight", Localization.LockerHeight, 1f, 22f, Plugin.Settings.LockerHeight, 10f);
+		AddSlider("EscapePodLockerWidth", Localization.EscapePodLockerWidth, 1f, 22f, Plugin.Settings.EscapePodLockerWidth, 6f);
+		AddSlider("EscapePodLockerHeight", Localization.EscapePodLockerHeight, 1f, 22f, Plugin.Settings.EscapePodLockerHeight, 10f);
+		AddSlider("CyclopsLockerWidth", Localization.CyclopsLockerWidth, 1f, 22f, Plugin.Settings.CyclopsLockerWidth, 5f);
+		AddSlider("CyclopsLockerHeight", Localization.CyclopsLockerHeight, 1f, 22f, Plugin.Settings.CyclopsLockerHeight, 8f);
+		AddSlider("WaterproofLockerWidth", Localization.WaterproofLockerWidth, 1f, 22f, Plugin.Settings.WaterproofLockerWidth, 6f);
+		AddSlider("WaterproofLockerHeight", Localization.WaterproofLockerHeight, 1f, 22f, Plugin.Settings.WaterproofLockerHeight, 6f);
+		AddSlider("CarryAllWidth", Localization.CarryAllWidth, 1f, 22f, Plugin.Settings.CarryAllWidth, 5f);
+		AddSlider("CarryAllHeight", Localization.CarryAllHeight, 1f, 22f, Plugin.Settings.CarryAllHeight, 5f);
+		AddSlider("SeamothStorageWidth", Localization.SeamothStorageWidth, 1f, 22f, Plugin.Settings.SeamothStorageWidth, 6f);
+		AddSlider("SeamothStorageHeight", Localization.SeamothStorageHeight, 1f, 22f, Plugin.Settings.SeamothStorageHeight, 6f);
+		AddSlider("ExosuitWidth", Localization.PrawnStorageWidth, 1f, 22f, Plugin.Settings.ExosuitWidth, 8f);
+		AddSlider("ExosuitBaseHeight", Localization.PrawnBaseHeight, 1f, 22f, Plugin.Settings.ExosuitBaseHeight, 6f);
+		AddSlider("ExosuitHeightPerStorageModule", Localization.PrawnHeightPerModule, 0f, 16f, Plugin.Settings.ExosuitHeightPerStorageModule, 3f);
+		AddSlider("BioReactorWidth", Localization.BioReactorWidth, 1f, 22f, Plugin.Settings.BioReactorWidth, 6f);
+		AddSlider("BioReactorHeight", Localization.BioReactorHeight, 1f, 22f, Plugin.Settings.BioReactorHeight, 6f);
+		AddSlider("FiltrationMachineWidth", Localization.FiltrationMachineWidth, 1f, 22f, Plugin.Settings.FiltrationMachineWidth, 4f);
+		AddSlider("FiltrationMachineHeight", Localization.FiltrationMachineHeight, 1f, 22f, Plugin.Settings.FiltrationMachineHeight, 4f);
+		AddSlider("FiltrationMachineMaxSalt", Localization.MaximumSalt, 0f, 22f, Plugin.Settings.FiltrationMachineMaxSalt, 4f);
+		AddSlider("FiltrationMachineMaxWater", Localization.MaximumWater, 0f, 22f, Plugin.Settings.FiltrationMachineMaxWater, 4f);
 		// scrolling (from Advanced Inventory 2)
-		AddSlider("MaxRows", Localization.MaxRows, 4f, 12f, Plugin.Settings.MaxRows, 8f);
+		AddSlider("MaxRows", Localization.MaxRows, 4f, 22f, Plugin.Settings.MaxRows, 10f);
 		AddItem((OptionItem)ModToggleOption.Create("EnableScrolling", Localization.EnableScrolling, Plugin.Settings.EnableScrolling, (string)null));
 	}
 
