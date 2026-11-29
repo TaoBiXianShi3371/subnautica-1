@@ -9,81 +9,106 @@ public static class Config
 
     public static class Localisation
     {
-        public static void Initialise() { }
+        /// <summary>
+        /// Chinese defaults plus a one-time migration: a value still equal to the old English default
+        /// means the player never edited it, so it is replaced; anything customised is left alone.
+        /// </summary>
+        public static void Initialise()
+        {
+            Migrate(ToggleSnapping, "Snapping", "吸附");
+            Migrate(ToggleFineSnapping, "Fine snapping", "精细吸附");
+            Migrate(ToggleRotation, "Rotation", "旋转");
+            Migrate(ToggleFineRotation, "Fine rotation", "精细旋转");
+            Migrate(PlaceItem, "Place item", "放置物品");
+            Migrate(HolsterItem, "Holster item", "收起物品");
+            Migrate(DetailedCollider, "Detailed collider", "精细碰撞体");
+            Migrate(OriginalCollider, "Original collider", "原始碰撞体");
+            Migrate(ToggleExtendedBuildRange, "Extended build range", "扩展建造距离");
+            Migrate(AdjustBuildRange, "Adjust build range", "调整建造距离");
+            Migrate(ResetBuildRange, "Reset build range", "重置建造距离");
+        }
+
+        private static void Migrate(ConfigEntry<string> entry, string englishDefault, string chinese)
+        {
+            if (entry.Value == englishDefault)
+            {
+                entry.Value = chinese;
+            }
+        }
 
         public static ConfigEntry<string> ToggleSnapping { get; } =
                 Cfg.Bind(
                     section: nameof(Localisation),
                     key: nameof(ToggleSnapping),
-                    defaultValue: "Snapping"
+                    defaultValue: "吸附"
                 );
 
         public static ConfigEntry<string> ToggleFineSnapping { get; } =
             Cfg.Bind(
                 section: nameof(Localisation),
                 key: nameof(ToggleFineSnapping),
-                defaultValue: "Fine snapping"
+                defaultValue: "精细吸附"
             );
 
         public static ConfigEntry<string> ToggleRotation { get; } =
             Cfg.Bind(
                 section: nameof(Localisation),
                 key: nameof(ToggleRotation),
-                defaultValue: "Rotation"
+                defaultValue: "旋转"
             );
 
         public static ConfigEntry<string> ToggleFineRotation { get; } =
             Cfg.Bind(
                 section: nameof(Localisation),
                 key: nameof(ToggleFineRotation),
-                defaultValue: "Fine rotation"
+                defaultValue: "精细旋转"
             );
 
         public static ConfigEntry<string> PlaceItem { get; } =
             Cfg.Bind(
                 section: nameof(Localisation),
                 key: nameof(PlaceItem),
-                defaultValue: "Place item"
+                defaultValue: "放置物品"
             );
 
         public static ConfigEntry<string> HolsterItem { get; } =
             Cfg.Bind(
                 section: nameof(Localisation),
                 key: nameof(HolsterItem),
-                defaultValue: "Holster item"
+                defaultValue: "收起物品"
             );
 
         public static ConfigEntry<string> DetailedCollider { get; } =
             Cfg.Bind(
                 section: nameof(Localisation),
                 key: nameof(DetailedCollider),
-                defaultValue: "Detailed collider"
+                defaultValue: "精细碰撞体"
             );
 
         public static ConfigEntry<string> OriginalCollider { get; } =
             Cfg.Bind(
                 section: nameof(Localisation),
                 key: nameof(OriginalCollider),
-                defaultValue: "Original collider"
+                defaultValue: "原始碰撞体"
             );
 
         public static ConfigEntry<string> ToggleExtendedBuildRange { get; } =
             Cfg.Bind(
                 section: nameof(Localisation),
                 key: nameof(ToggleExtendedBuildRange),
-                defaultValue: "Extended build range");
+                defaultValue: "扩展建造距离");
 
         public static ConfigEntry<string> AdjustBuildRange { get; } =
             Cfg.Bind(
                 section: nameof(Localisation),
                 key: nameof(AdjustBuildRange),
-                defaultValue: "Adjust build range");
+                defaultValue: "调整建造距离");
 
         public static ConfigEntry<string> ResetBuildRange { get; } =
             Cfg.Bind(
                 section: nameof(Localisation),
                 key: nameof(ResetBuildRange),
-                defaultValue: "Reset build range");
+                defaultValue: "重置建造距离");
     }
 
     public static class General

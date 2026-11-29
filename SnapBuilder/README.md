@@ -21,6 +21,31 @@ BepInEx/plugins/SnapBuilder/
 
 **从旧版升级**：删掉 `plugins/Tobey/SnapBuilder/` 整个目录，否则两个 DLL 同时存在会**重复加载同一插件**。
 
+## 建造提示汉化
+
+建造时左上角的按键提示来自 `[Localisation]` 段（作者设计成让玩家自己在 cfg 里改文案）。中文重构版把
+11 条默认值全部改成中文：
+
+| 配置项 | 显示 |
+|---|---|
+| ToggleSnapping | 吸附 |
+| ToggleFineSnapping | 精细吸附 |
+| ToggleRotation | 旋转 |
+| ToggleFineRotation | 精细旋转 |
+| PlaceItem | 放置物品 |
+| HolsterItem | 收起物品 |
+| DetailedCollider | 精细碰撞体 |
+| OriginalCollider | 原始碰撞体 |
+| ToggleExtendedBuildRange | 扩展建造距离 |
+| AdjustBuildRange | 调整建造距离 |
+| ResetBuildRange | 重置建造距离 |
+
+已存在英文 cfg 的玩家不用手动改：启动时如果某项**仍等于旧的英文默认值**（说明没自定义过），会自动换成
+中文；改过的保持原样。想改回英文或自定义文案，直接编辑
+`BepInEx/config/Tobey.SnapBuilder.cfg` 的 `[Localisation]` 段即可。
+
+按键名（`Q`、`B`、`Mouse4`、`左Ctrl`）来自游戏自己的 `GameInput.GetDisplayText`，游戏是中文就会显示中文。
+
 ## 修掉的 bug
 
 ### 1. 建造提示全部失效（日志里 30 条异常）

@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>Tobey.SnapBuilder</AssemblyName>
     <RootNamespace>Tobey.SnapBuilder</RootNamespace>
-    <Version>2.4.1</Version>
+    <Version>2.4.2</Version>
     <OutputPath>bin\Build\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>

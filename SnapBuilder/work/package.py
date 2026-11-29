@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "SnapBuilder"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "2.4.1"
+VERSION = "2.4.2"
 PLUGIN = "SnapBuilder"
 DLL = "Tobey.SnapBuilder.dll"
 LICENSE = ROOT / "LICENSE"
