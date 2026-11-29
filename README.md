@@ -9,9 +9,10 @@
 | [HabitatPlatform](HabitatPlatform/) | 基地平台，扩展建造空间 |
 | [SlotExtender](SlotExtender/) | 芯片/升级模块槽位扩展 |
 | [SubnauticaMap](SubnauticaMap/) | PDA 世界地图、迷雾、资源与信标图标 |
+| [EasyCraft](EasyCraft/) | 直接用附近储物柜的材料合成，缺的自动先做 |
 
 > FCS / CyclopsNuclearReactor / HabitatPlatform 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
-> SlotExtender / SubnauticaMap 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
+> SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
 
@@ -71,6 +72,19 @@
 
 **说明**：本目录是按上游 1.5.12 成品 DLL 反编译整理的源码，并修复了 `Controller.Update()`
 里每帧抛出的 `NullReferenceException`（`LargeWorld.GetBiome` 返回 null 未判空）。
+
+---
+
+## EasyCraft
+
+让制造机、工作台和建造器**直接用附近储物柜里的材料**，缺的材料自动在附近制造机上先合成；
+鼠标停在配方上时，材料提示显示储物柜里的数量。
+
+**使用方式**：装上即生效。选项 → Mods → EasyCraft 可调自动合成开关、储物柜范围（关 / 同基地 / 100 米）、
+多余材料放回背包还是柜子。
+
+**说明**：本目录是按上游 1.1.6 成品 DLL 反编译后重写的版本，算法与原版一致；清理了每帧反射、
+魔法数字和死代码，并给所有 Harmony 补丁加了失败就让原版接手的兜底。
 
 ---
 
