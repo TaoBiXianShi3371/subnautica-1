@@ -1,33 +1,57 @@
-# CyclopsNuclearReactor · 独立工作目录
+# CyclopsNuclearReactor（独眼巨人号核反应堆）
 
-本目录于 **2026-11-22** 从 FCS 工作目录迁出。
+为《深海迷航》独眼巨人号添加核反应堆的模组。
 
-## 原因
+## 功能
 
-`D:\CODE\deepseek workspace\subnautica\FCS` 现在**只处理 FCS 系列模组**
-（AlterraHub / HomeSolutions / EnergySolutions / LifeSupportSolutions / StorageSolutions）。
-CyclopsNuclearReactor 及其相关的独眼巨人模组不属于 FCS 系列，因此独立成目录。
+- 在独眼巨人号上建造**核反应堆**，为潜艇持续供电
+- 使用**燃料棒**作为燃料，消耗后更换
+- 燃料棒充能管理（`CyNukeChargeManager` / `CyNukeReactorSaveData`）
+- 反应堆与燃料棒状态随存档保存与恢复
 
-## 目录内容
+## 安装
 
-| 路径 | 说明 |
-|---|---|
-| `src/CyclopsNuclearReactor/` | CNR 模组源码（32 个文件，含自己的 `language/`） |
-| `decompiled/cnr_old/` | CNR 旧版反编译参考 |
-| `decompiled/cnu_purple/` | CyclopsNuclearUpgrades 反编译参考 |
-| `decompiled/mcu_purple/` | MoreCyclopsUpgrades 反编译参考 |
-| `decompiled/habitat/` | HabitatPlatform 反编译参考 |
-| `work/gen_language.py` | CNR 词典生成脚本（FCS 用 `gen_fcs_language.py`，互不相干） |
-| `work/package.py` | CNR 打包脚本（FCS 用 `package_fcs.py`） |
-| `work/fetch_github.py` | 从 PrimeSonic 仓库抓取 CNR 源码 |
-| `work/archive/fix_round42.py` | 历史脚本：让非 FCS 模组各自拥有 `language/` 文件夹 |
-| `work/archive/sync_round42.py` | 同上，配套同步脚本 |
+```
+BepInEx/plugins/CyclopsNuclearReactor/
+├── CyclopsNuclearReactor.dll
+└── language/
+    ├── English.json
+    └── Chinese (Simplified).json
+```
 
-## 注意
+需要 **BepInEx 5.4.23.5** 与 **Nautilus 1.0.0-pre.56**。
 
-- 这些脚本里的 `ROOT` 仍指向 `.../FCS`，**若要重跑需先改路径**为
-  `D:/CODE/deepseek workspace/subnautica/CyclopsNuclearReactor`。
-- CNR 的游戏端语言文件由它自己的 DLL 读取（`CyclopsNuclearReactor/language/`），
-  FCS 的词典**不包含** CNR 词条，两者互不交叉。
-- MCU / CyclopsNuclearUpgrades 的 DLL 不读 language 文件夹，其词条由 CNR 的
-  `Localization.LoadSiblingFolders()` 统一扫描注册（排除 FCS 三插件、跳过 `English.json`）。
+## 使用方式
+
+1. 靠近独眼巨人号，在建造菜单中找到**核反应堆**
+2. 将反应堆建造在潜艇上
+3. 放入燃料棒即可开始供电
+4. 燃料棒耗尽后取出并更换
+
+## 本地化
+
+- 词条由本模组自己的 DLL 读取 `language/` 文件夹
+- 词典生成脚本：`work/gen_language.py`
+- 本模组的词条**独立维护**，不依赖 FCS 系列词典
+
+## 项目结构
+
+```
+src/CyclopsNuclearReactor/     模组源码
+work/
+├── gen_language.py            词典生成
+├── package.py                 打包
+└── fetch_github.py            抓取上游源码
+```
+
+## 构建
+
+```bash
+dotnet build src/CyclopsNuclearReactor/CyclopsNuclearReactor.csproj -c Release
+```
+
+## 开发备注
+
+- 从 PrimeSonic 上游仓库移植，`decompiled/` 下保留旧版反编译参考
+- MCU / CyclopsNuclearUpgrades 的 DLL 不读 language 文件夹，词条由本模组的
+  `Localization.LoadSiblingFolders()` 统一扫描注册（排除 FCS 插件、跳过 `English.json`）

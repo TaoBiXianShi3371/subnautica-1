@@ -1,1 +1,0 @@
-"Refills your adrenaline bar for 30 seconds: instantly restores 80 oxygen, halves oxygen use, boosts swim and Seaglide speed by 70%, keeps your speed normal even when starving or dehydrated, and blocks all damage. Side effect: consumes 10 food and 10 water."

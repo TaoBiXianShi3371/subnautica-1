@@ -32,3 +32,6 @@ desktop.ini
 **/_decomp/
 **/_analysis/
 **/dist/
+
+# 反编译出的字符串 dump（含游戏版权文本）
+**/dll_str.txt
