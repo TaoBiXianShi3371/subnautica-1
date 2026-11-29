@@ -13,7 +13,7 @@ SRC = SERIES / "src" / "CustomizedStorage2"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "2.0.1"
+VERSION = "2.0.2"
 PLUGIN = "CustomizedStorage2"
 LICENSE = ROOT / "LICENSE"
 

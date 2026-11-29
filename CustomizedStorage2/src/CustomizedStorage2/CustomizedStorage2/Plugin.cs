@@ -15,7 +15,7 @@ namespace CustomizedStorage2;
 /// Advanced Inventory's code lives under the AdvancedInventory namespace and references this
 /// class through a using-alias; its behaviour is unchanged apart from the EnableScrolling switch.
 /// </summary>
-[BepInPlugin("com.btnomad.customizedstorage2", "Customized Storage 2", "2.0.1")]
+[BepInPlugin("com.btnomad.customizedstorage2", "Customized Storage 2", "2.0.2")]
 [BepInDependency("com.snmodding.nautilus", BepInDependency.DependencyFlags.HardDependency)]
 public sealed class Plugin : BaseUnityPlugin
 {
