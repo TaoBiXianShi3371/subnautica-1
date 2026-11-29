@@ -12,8 +12,9 @@
 | [EasyCraft](EasyCraft/) | 直接用附近储物柜的材料合成，缺的自动先做 |
 | [ECCLibrary](ECCLibrary/) | 自定义生物框架（库），示例生物可整体关闭 |
 | [QuickSlotsPlus](QuickSlotsPlus/) | 玩家快捷栏扩展到 20 个，独立键位与标签 |
+| [MoreChipSlots](MoreChipSlots/) | PDA 芯片槽扩到 8 个，可加身体 / 头 / 手套 / 脚槽位 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
@@ -115,6 +116,19 @@
 "滚轮能到所有槽、快捷键只到 5" 是原版 `quickSlotButtons` 固定 5 项导致的结构性问题；
 本版给 6+ 号键加了无绑定时的默认键兜底与启动诊断日志，并修了 `allowItems.json`
 每次调用都读文件的问题。与 SlotExtender 同装时驾驶载具的标签可能重叠，需实测。
+
+---
+
+## MoreChipSlots
+
+把 PDA 的芯片槽从 2 个扩到最多 **8 个**，可额外增加 1 个身体 / 头部 / 手套 / 脚部槽位。
+
+**使用方式**：装上即生效，默认开启 8 芯片槽 + 四个额外槽位（上游默认全关）。选项 → Mods → 更多装备槽可调。
+与 SlotExtender 同装时本模组排在前面即可。
+
+**说明**：本目录是按上游 1.0.0.0 成品 DLL 反编译后重新编译的版本。上游功能逻辑无 bug，
+本版只删了 `Player.Update` 上的空补丁、两个空转的 PDA 补丁、启动时的全场景扫描和一堆
+调试用死代码，并给 `PatchAll` 加了保护、选项菜单加了汉化。
 
 ---
 
