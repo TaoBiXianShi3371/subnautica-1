@@ -14,8 +14,9 @@
 | [QuickSlotsPlus](QuickSlotsPlus/) | 玩家快捷栏扩展到 20 个，独立键位与标签 |
 | [MoreChipSlots](MoreChipSlots/) | PDA 芯片槽扩到 8 个，可加身体 / 头 / 手套 / 脚槽位 |
 | [RadialTabs](RadialTabs/) | 制作配方页从网格改为环形展示，每层缩小比例可调 |
+| [DeExtinction](DeExtinction/) | 19 种灭绝生物（依赖 ECCLibrary），含简体中文语言包 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
@@ -143,6 +144,18 @@
 **说明**：本目录是按上游 2.0.0.1 成品 DLL 反编译后重新编译的版本。上游配置系统因 `static` 属性
 不被 Newtonsoft 序列化而**完全失效**（配置文件永远是 `{}`），本版改为 BepInEx cfg + Mods 选项页；
 私有嵌套类 `Node` 改为反射访问，并删了 8 个从未被引用的公共库类。
+
+---
+
+## DeExtinction
+
+给 4546B 加回 **19 种灭绝生物**（11 种小型可食用鱼、7 种大型生物、1 种利维坦），各有完整行为、生态区偏好与 PDA 百科。**依赖 [ECCLibrary](ECCLibrary/)。**
+
+**使用方式**：装上即生效。选项 → Mods → De-Extinction 生物生成 里可按生物开关生成，并调整**蛋生成速率**（新增，0~300%，默认 100%）。
+
+**说明**：源码取自作者仓库（csproj 版本 2.3.0，与发布的 DLL 同版本），按真实程序集重新编译。
+修复了**吞咽者利维坦抓取载具**的 NRE（原版每次抓取必崩且让潜艇永久无法移动，与 ECC 重构无关）；
+补了完整**简体中文语言包**（146 条）；新增蛋生成速率选项并汉化选项界面。
 
 ---
 

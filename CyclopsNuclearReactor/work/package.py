@@ -44,23 +44,10 @@ with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
         if f.is_file():
             z.write(f, f.relative_to(STAGE))
 
-# Source project zip (excludes build output)
-src_zip = OUT / "CyclopsNuclearReactor_Source.zip"
-if src_zip.exists():
-    src_zip.unlink()
-with zipfile.ZipFile(src_zip, "w", zipfile.ZIP_DEFLATED) as z:
-    for f in sorted(SRC.rglob("*")):
-        if not f.is_file():
-            continue
-        rel = f.relative_to(SRC)
-        if rel.parts[0] in ("bin", "obj"):
-            continue
-        z.write(f, Path("CyclopsNuclearReactor") / rel)
-
 print("=== staged package ===")
 for f in sorted(STAGE.rglob("*")):
     if f.is_file():
         print(" ", f.relative_to(STAGE), f.stat().st_size)
 print("=== deliverables ===")
-for p in (zip_path, src_zip):
+for p in (zip_path,):
     print(" ", p.name, p.stat().st_size)

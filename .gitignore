@@ -48,3 +48,6 @@ release/
 **/work/*.il
 **/work/*.decompiled.cs
 **/work/*.txt
+**/work/ghsrc/
+__pycache__/
+*.pyc
