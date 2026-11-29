@@ -22,7 +22,9 @@ try { new Harmony(GUID).PatchAll(Assembly.GetExecutingAssembly()); }
 catch (Exception ex) { Logger.LogError("Harmony patches failed: " + ex); }
 ```
 
-一个补丁炸了不能拖垮整个插件。更好的是**按类逐个 apply**：
+**只 try/catch 还不够**：`PatchAll` 在第一个坏目标处就抛，**后面的补丁一个都不会应用**。
+CustomizedStorage2 2.0.0 就是这样——一个 `[HarmonyPatch]` 参数丢失，11 个补丁全灭，玩家看到"模组没生效"。
+所以正式版一律**按类逐个 apply**：
 
 ```csharp
 foreach (var type in Assembly.GetExecutingAssembly().GetTypes().Where(t => t.GetCustomAttributes<HarmonyPatch>().Any()))

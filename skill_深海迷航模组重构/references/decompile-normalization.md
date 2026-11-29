@@ -102,6 +102,33 @@ ILSpy 把嵌套类型当顶层写，编译报 CS0246/CS0426：
 涉及过的：`Builder.CreateGhost`、`Builder.SetPlaceOnSurface`、`Constructable.OnDestroy`、
 `PlaceTool.CreateGhostModel`、`PlaceTool.LateUpdate`。
 
+## 6b. `[HarmonyPatch(/*Could not decode attribute arguments.*/)]` —— 最危险的一种丢失
+
+`[HarmonyPatch]` 有多参数重载，ILSpy 解不出时会输出**一个参数都没有的特性**，编译不报错、
+运行时 `CreateAndPatchAll` 抛 `ArgumentException: Undefined target method`。**它一个就能让整个插件全灭**
+（CustomizedStorage2 2.0.0 就是这样：11 个补丁一个没打上，玩家看到"模组没生效"）。
+
+**必查**：`grep -rn "Could not decode" --include=*.cs .` —— 命中就必须从 IL 还原。
+三参数形式（`Type, string, MethodType`）的 blob 解析：
+
+```python
+import dnfile
+pe = dnfile.dnPE(dll)
+for r in pe.net.mdtables.CustomAttribute:
+    try: parent = str(r.Parent.row.TypeName)
+    except Exception: continue
+    if '<补丁类名>' in parent:
+        b = r.Value.value; i = 2
+        for k in range(2):                      # 两个 SerString：类型全名 + 方法名
+            n = b[i]; i += 1
+            if n & 0x80: n = ((n & 0x3f) << 8) | b[i]; i += 1
+            print(f'arg{k}:', b[i:i+n].decode()); i += n
+        print('enum:', int.from_bytes(b[i:i+4], 'little'))   # 1 = Getter, 2 = Setter
+```
+
+还原结果形如 `[HarmonyPatch(typeof(BaseBioReactor), "container", MethodType.Getter)]`——
+**属性 getter 也要用 `MethodType.Getter`**，光写 `"container"` 找不到方法。
+
 ## 7. 属性特性丢参数（CS1729）
 
 反编译输出 `[BepInDependency(/*Could not decode attribute arguments.*/)]`。

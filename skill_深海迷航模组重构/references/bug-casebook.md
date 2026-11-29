@@ -113,6 +113,12 @@
   `YeetKnife` 死代码；GUID 沿用 CS2；`MaxRows` + `EnableScrolling` 进同一 cfg；`Awake` 分步 try/catch；28 条汉化。
 - **没动**：CS2 的 `OnResize` 硬编码位置表（只覆盖 9/10 行 × 8 列），写进 README 已知限制——合并 ≠ 重写。
 - **教训**：`FieldRef(null)` 会抛，`reactor?._container` 换成 `StorageAccess.BioReactorContainer(reactor)` 后必须补 `reactor != null &&`。
+- **2.0.1：合并版完全没生效**。`BaseBioReactorGetContainerPatch` 的目标是三参数特性
+  `[HarmonyPatch(typeof(BaseBioReactor), "container", MethodType.Getter)]`，ILSpy 解不出 → 输出一个空
+  `[HarmonyPatch(/* undecoded */)]` → `CreateAndPatchAll` 在它这里抛 → **11 个补丁一个没打上**。
+  修：dnfile 读 blob 还原 getter 目标；`PatchAll` 改**逐个类 apply + 各自 try/catch**。
+- **同时**：用户要"行数上限 +10、默认值 +2" → 尺寸滑块 1~12 改 1~22、默认全 +2、`MaxRows` 默认 8→10。
+  **旧 cfg 里存着旧默认值，代码改默认值不覆盖它** → 备份后删除 `BepInEx/config/CustomizedStorage2/config.json`。
 
 ## FCS 系列（6 插件）
 
