@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -26,10 +27,16 @@ namespace SlotExtender.Patches
 
         private const float LabelHeight = 24f;
 
-        /// <summary>Keep at least this many screen pixels between the glyph and the screen bottom.</summary>
-        private const float BottomMarginPx = 4f;
+        /// <summary>
+        /// Screen pixels kept between the label box and the screen bottom. The box is a few
+        /// pixels taller than the glyph itself, so 1px still leaves the glyph fully visible.
+        /// </summary>
+        private const float BottomMarginPx = 1f;
 
         private static float LabelOffsetY => -(IconStepY * 0.5f + GlyphCentreBelowRing);
+
+        /// <summary>Vehicle instances whose captions were already reported, keeps the log quiet.</summary>
+        private static readonly HashSet<int> Reported = new HashSet<int>();
 
         [HarmonyPostfix]
         private static void Postfix(uGUI_QuickSlots __instance, IQuickSlots newTarget)
@@ -96,7 +103,8 @@ namespace SlotExtender.Patches
                 created++;
             }
 
-            if (created > 0)
+            // The bar is rebuilt on every PDA open/close and vehicle enter/exit; report once per vehicle.
+            if (created > 0 && Reported.Add(vehicle.GetInstanceID()))
             {
                 SlotExtenderPlugin.Log.LogInfo(
                     $"[SlotExtender] quickslot captions: {created} under {vehicle.GetName()}, " +
