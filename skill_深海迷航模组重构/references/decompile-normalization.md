@@ -172,6 +172,18 @@ GUID 必须和上游一致（cfg 文件名、依赖、存档数据都挂在它�
   反编译成对 `this` 的虚调用，编译后是 `callvirt`，原 IL 是 `call`；重编译后变成**自己调自己 →
   StackOverflow → Unity 硬崩无日志**。用 IL 对照确认 `call` vs `callvirt`。
 
+## 12b. publicized 字段替换时的两个坑
+
+- **`x?._field` 带了 null 条件**：换成 `Access.X(x)` 后 `?` 丢了，`FieldRef(null)` 会直接抛。必须写成 `x != null && Access.X(x) != null`。
+  替换后 `grep "Access\."` 逐处看原来有没有 `?.`。
+- **先查有没有公开替代再上反射**：`Inventory._container` 有 `public ItemsContainer container => _container;`，
+  直接用公开属性，不要加 FieldRef。
+
+## 14. Edit 工具的 old_string 别多带一行
+
+用 Edit 在某行**之前**插入代码时，`old_string` 若把下一行也包进去、`new_string` 却没写回它，那一行就被删了。
+本轮把 `if (guiContainer.grid != null …)` 整行吃掉过。**old_string 只取要替换的那几行**，改完立刻 `Read` 回看。
+
 ## 13. csproj 被外部还原
 
 csproj 会被 IDE/外部工具还原成初始版本（`<Reference Include="X" />` 无 `HintPath`）。

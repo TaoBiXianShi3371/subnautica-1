@@ -103,6 +103,17 @@
   `Config.Cfg => SnapBuilder.Instance.Config`（静态构造在 `Instance` 为 null 时失败会被永久缓存）。
 - **路线教训**：反编译正则归一化从 128 错涨到 252，**止损**改找作者源码（tag v2.4），只剩 12 个错。
 
+## CustomizedStorage2 ← AdvancedInventory（合并，1.0.3 + 2.0 → 2.0.0）
+
+- **目的**：用户要"仓库里少一个模组、配置集中管理"，明确要求最小化改动。
+- **可行性**：AdvancedInventory 只碰 UI 层（`uGUI_ItemsContainer.Init/OnResize/Uninit`、`Inventory.ExecuteItemAction`），
+  CustomizedStorage2 只碰尺寸层（`Inventory.Awake`、`StorageContainer.*`、`Seamoth/Exosuit/BioReactor/Filtration`）。
+  11 个补丁 1 处重叠（`OnResize`，都是 Postfix）→ 搬运即可。
+- **做法**：AI 的 `Main` + 4 个补丁原样搬入，`using Plugin = CustomizedStorage2.Plugin;` 别名；删它的入口类 / 配置类 /
+  `YeetKnife` 死代码；GUID 沿用 CS2；`MaxRows` + `EnableScrolling` 进同一 cfg；`Awake` 分步 try/catch；28 条汉化。
+- **没动**：CS2 的 `OnResize` 硬编码位置表（只覆盖 9/10 行 × 8 列），写进 README 已知限制——合并 ≠ 重写。
+- **教训**：`FieldRef(null)` 会抛，`reactor?._container` 换成 `StorageAccess.BioReactorContainer(reactor)` 后必须补 `reactor != null &&`。
+
 ## FCS 系列（6 插件）
 
 - 隐藏 Buildable：`Spawnable.HiddenFromBuildMenu` → `Patch()` 跳过 `WithPdaGroupCategory` / `SetBuildable(true)`。

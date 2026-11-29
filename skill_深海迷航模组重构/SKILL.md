@@ -66,6 +66,7 @@ description: 《深海迷航》(Subnautica) BepInEx 模组的反编译重构、�
 | `references/localization.md` | 汉化三套方案（外置语言包 + Harmony 前缀 / `Language.main.Get` / `ConfigEntry` 迁移）与选择标准 | 用户要"汉化 mods 选项"时 |
 | `references/config-and-mods-options.md` | 配置系统（BepInEx `ConfigFile` / Nautilus `ConfigFile`）与 Mods 选项注册 | 加配置项时 |
 | `references/delivery.md` | 交付结构、打包、README、提交、release 规则、隐私红线 | 收尾阶段 |
+| `references/merging-mods.md` | 两个模组合并成一个：可行性判定表、最小化搬运清单、必做的四个保护 | 用户说"合并"/"少一个模组"时 |
 | `references/bug-casebook.md` | 12 个系列各一条经典 bug：现象 → 根因 → 修法 | 遇到相似现象时翻 |
 | `templates/` | csproj、package.py、PrivateAccess/GameAccess、Localization、OptionsLocalization、README 骨架 | 建项目时复制 |
 
@@ -79,4 +80,6 @@ description: 《深海迷航》(Subnautica) BepInEx 模组的反编译重构、�
 - 用户明确说"只调 bug 和性能逻辑，否则不需要改动"时，**严格只动这两类**，死代码也要在 README 里列清楚再删。
 - 用户要求去掉作者的包裹文件夹（如 `plugins/Tobey/<模组>/`）时，拉平到 `plugins/<模组>/`，但 **DLL 文件名不变**。
 - **Mods 选项汉化、简体中文语言包**：默认要做；新增参数（如蛋生成速率、每层缩小比例）按用户给的语义和默认值实现。
+- **合并两个模组时采用最小化改动**：搬运，不重写算法；GUID / Harmony ID / 配置类沿用字段多的那一方，
+  被吸收的代码用 `using Plugin = ...;` 别名零改动搬入；加一个 `Enable<X>` 开关补偿"只装一个"的可选性。
 - 每轮改动后用户实机验证，**日志里该模组的异常必须归零**才算完成。
