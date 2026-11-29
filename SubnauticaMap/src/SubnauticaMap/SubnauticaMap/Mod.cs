@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 
 namespace SubnauticaMap;
 
-[BepInPlugin("sn.subnauticamap.mod", "SubnauticaMap", "1.5.12")]
+[BepInPlugin("sn.subnauticamap.mod", "SubnauticaMap", "1.5.13")]
 public class Mod : BaseUnityPlugin
 {
 	private static int mNitrox = -1;
