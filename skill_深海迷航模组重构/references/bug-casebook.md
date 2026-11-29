@@ -1,0 +1,100 @@
+# Bug 案例集（按系列）
+
+每条：现象 → 根因 → 修法 → 教训。遇到相似现象先翻这里。
+
+## SlotExtender（3.0 → 3.1.0）
+
+- **现象**：装上完全没效果。
+- **根因**：Nautilus pre.56 删除了 `Nautilus.Options.ModKeybindOption`，旧 DLL 在 `Awake` JIT 时抛
+  `TypeLoadException` → 所有补丁/槽位注入一条都没跑。
+- **修法**：去掉 Nautilus 依赖，只留 BepInEx + Harmony。
+- **教训**：`TypeLoadException` 在 JIT 阶段就发生，补丁代码再对也没用；先查引用的类型还在不在。
+- **现象 2**：R/T 无反应。**根因**：`uGUI_UserInput` 用 CanvasGroup 隐藏（GO 恒 active），
+  `activeInHierarchy` 恒 true → `Update` 永远 return。**修法**：读 `CanvasGroup.interactable`。
+- **现象 3**：日志 `RestoreEquipment ... SeamothModule7/8 no longer compatible`。**根因**：舱门互斥只
+  校验了扩展槽，原版槽不检查，第 N 槽与 N+4 槽共用舱门。**修法**：对称判定。
+
+## SubnauticaMap（1.5.12 → 1.5.13）
+
+- **现象**：玩家察觉不到，日志里 `Controller.Update()` 每帧 NRE。
+- **根因**：`LargeWorld.GetBiome()` 返回 **null**，原代码直接 `.ToUpper()`。
+- **教训**：日志里"功能正常但有异常"的要修；踩坑：bundle `subnauticamap` 与源码目录 `SubnauticaMap/` 同名，
+  Windows 大小写不敏感，`rm -rf` 把源码一起删了。
+
+## EasyCraft（1.1.6 → 1.2.0）
+
+- **现象**：无功能 bug，全是代码质量。
+- **根因**：热路径反射（`Construct` 每帧 4 次）、三个 Prefix 无条件 `return false`（内部异常 → 原版合成永久卡死）、
+  魔法数字（`2003=Cyclops`）、`Console.WriteLine` 刷屏、死代码。
+- **修法**：1585 行手工重写；`Reflection` 静态缓存 + `Validate()`；补丁统一"失败 → `return true`"。
+- **教训**：前缀无条件 `return false` 是定时炸弹。
+
+## ECCLibrary（2.2.5 → 2.2.9，五轮）
+
+- **现象 1**：选项页选项不生效 / 内容注册没跑。**根因**：`AddChoiceOption` 有泛型 + 非泛式重载，
+  `nameof()` 不带参数类型 → `AmbiguousMatchException` 逃出 `PatchAll` → `Awake` 当场中断。
+  **修法**：指定参数类型 + `PatchAll` try/catch + 配置注册移到补丁前。
+- **现象 2**：`spawn ExampleCreature` 硬崩无日志。**根因**：反编译的 `((Creature)this).Start()` 重编译成
+  `callvirt` → 自己调自己 → StackOverflow。**修法**：`base.Start()`；看 `Player.log` 才能定位。
+- **现象 3**：tooltip 汉化不生效。**根因**：这个 Mono 上 Harmony `ref` 参数写回不可靠（第 5 个参数）。
+  **修法**：`uGUI_Controls.AssignTooltip` Postfix 直接写 `MenuTooltip.key`。
+- **现象 4**：关开关后旧存档实体。**修法**：注册占位 Tombstone prefab，下一帧 `UnregisterEntity` + Destroy。
+
+## QuickSlotsPlus（3.2.0 → 3.2.2）
+
+- **现象**：评论区"滚轮能到所有槽、快捷键只到 1~5"。
+- **根因**：**结构性**——原版 `uGUI_QuickSlots.HandleInput` 键盘只遍历 `private static readonly Button[5]`，
+  滚轮走 `SlotNext()` 按 `binding.Length`。6+ 全靠上游另加的 `InputHandler` 轮询 Nautilus Button。
+- **修法**：`BindingState` 缓存 + 无绑定时默认 `KeyCode` 兜底 + 启动诊断日志（`[input] extended keys with a binding: ...`）。
+- **我引入的回归**：在 `GameInputSystem.Initialize` 后缀里调 `GameInput.GetBinding` → NRE 逃出
+  `PlatformInitAsync` → **卡在光敏警告页**。改为 `IsInitialized` 后每帧懒刷新 + try/catch。
+- **性能**：`allowItems.json` 每次调用读文件，`FirstEmpty` 每槽调一次 → 按时间戳缓存。
+- **中文错字**：`快捷栁` → `快捷栏`（18 处）。
+
+## MoreChipSlots（1.0.0.0 → 1.0.1）
+
+- **现象**：功能正常，无 bug。
+- **改动（用户：只调 bug 和性能）**：删 `Player.Update` 空后缀（每帧）、两个空转的 PDA 后缀、
+  静态构造里的 `GameObject.Find`、作者调试工具；`CreateAndPatchAll` 加 try/catch；日志降噪。
+- **教训**：用户明确范围时严格只动这两类，死代码列清楚再删。已存在的 cfg 不覆盖默认值。
+
+## RadialTabs（2.0.0.1 → 2.0.1）
+
+- **现象**：评论区"圆环能不能大一点、图标别缩"——没有任何可调项。
+- **根因**：`Config` 全是 `static` 属性 + Newtonsoft 序列化 → **静态成员被跳过** →
+  `Config/RadialTabs.Config.json` 永远 `{}`，配置系统完全失效。
+- **修法**：改 BepInEx `ConfigFile` + Mods 选项；新增 `IconSizeShrinkPercent`（1~50，默认 1）。
+- **教训**：反编译看到 static 配置类，先 `cat` 文件是不是 `{}`。
+- **publicized**：`uGUI_CraftingMenu.Node` 是私有嵌套类 → `object` + 反射 + `HarmonyPrepare` 保护。
+
+## DeExtinction（2.3.0 → 2.3.2）
+
+- **现象**：吞咽者利维坦抓取载具时动画错位、镜头不对着嘴、潜艇不能动。
+- **根因**：`GrabVehicle` 先读 `_heldVehicle.collisionModel` 后赋值 `_heldVehicle` → 首次抓取必 NRE →
+  方法后半段全跳过（`_heldVehicleType` 没赋值、释放没安排）→ `Rigidbody.isKinematic=true` 永久卡死。
+  **不是 ECC 重构导致的**（ECC 的 `SetOnTouchCallbackDelayed` 只是把它包成 `TargetInvocationException`）。
+- **修法**：开头先赋值，用传入的 `vehicle` 访问碰撞模型，`Rigidbody`/`voice` 判空。旧档用 `entreset`。
+- **验证"鱼越玩越多"**：源码无无限繁殖（蛋单次孵化、蜻蜓有存档标记），日志 `GCCount` 稳定。
+- **"???"开关**：`SnowThalassacean` 未完成（无蛋无生成点），`CollectCreatures` 误收 → 过滤掉。
+- **路线**：作者 GitHub 源码（csproj 2.3.0 = DLL 版本），编译通过即证明与重构版 ECC 兼容。
+
+## SnapBuilder（2.4.0 → 2.4.2）
+
+- **现象**：建造能用但左上角一条提示都不显示；日志 30 条 `MissingMethodException`。
+- **根因**：`uGUI.GetDisplayTextForBinding` / `uGUI.FormatButton` 在当前游戏版本已移除（迁到 `GameInput`），
+  `[HarmonyWrapSafe]` 把异常吞了。
+- **现象 2**：开关快捷键按了没反应。**根因**：`Toggle.IsEnabled` 属性 getter 里消费输入，
+  `Update` 同帧读两次 → Press 模式翻转两次等于没按。
+- **现象 3**：作者说"返回主菜单再读档就被禁用"。**结论**：2.4.0 源码无必然路径；最可疑的是
+  `Config.Cfg => SnapBuilder.Instance.Config`（静态构造在 `Instance` 为 null 时失败会被永久缓存）。
+- **路线教训**：反编译正则归一化从 128 错涨到 252，**止损**改找作者源码（tag v2.4），只剩 12 个错。
+
+## FCS 系列（6 插件）
+
+- 隐藏 Buildable：`Spawnable.HiddenFromBuildMenu` → `Patch()` 跳过 `WithPdaGroupCategory` / `SetBuildable(true)`。
+- `HasRoomFor` 恒 false：`CraftData.GetItemSize` 反射失败给 `Vector2int(0,0)`。
+- 无 `SubRoot` 设备：挂 `BaseManager.Fallback`，`HasEnoughPower` 先判 `Habitat == null`。
+- 工作站 `Start` 被打断：`LargeWorldEntity.Register` 早于 `IsWorldSettled()`。
+- 无人机无限进出：工作站自带停机坪不能作为送货目的地。
+- 购买无反应：`FcsLegacy.Invoke` 返回 `dynamic` 塞 `List<Vector2int>.Add`。
+- 卡在光敏警告页：`GameInput.Initialize` 后缀里调静态 API。

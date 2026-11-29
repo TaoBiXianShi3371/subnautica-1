@@ -1,0 +1,8 @@
+{
+  "TooManySlots": "更多装备槽",
+  "8 ChipSlots": "8 个芯片槽",
+  "Adds 6 extra chip slots + bonus slots": "增加 6 个额外芯片槽（含身体 / 头部 / 手套 / 脚部的附加槽位）",
+  "Body Slots": "额外身体槽",
+  "Only prevents new spawns of creatures. A restart is required after changing this option.": "仅阻止生物的新生成。修改后需重启游戏生效。",
+  "Restart required for settings changes to apply": "设置已修改，需重启游戏生效"
+}

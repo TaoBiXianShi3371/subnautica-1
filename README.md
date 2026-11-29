@@ -16,6 +16,7 @@
 | [RadialTabs](RadialTabs/) | 制作配方页从网格改为环形展示，每层缩小比例可调 |
 | [DeExtinction](DeExtinction/) | 19 种灭绝生物（依赖 ECCLibrary），含简体中文语言包 |
 | [SnapBuilder](SnapBuilder/) | 网格吸附建造，建造距离可调（不依赖 Nautilus） |
+| [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
@@ -169,6 +170,18 @@
 **说明**：源码取自作者仓库 v2.4。修了两个 bug：①`uGUI.GetDisplayTextForBinding` 在新版游戏已移除，
 导致建造提示全部失效（日志里 30 条 `MissingMethodException`）；②`Toggle.IsEnabled` 同一帧被读两次，
 Press 模式的开关快捷键翻转两次等于没按。另外把 `plugins/Tobey/SnapBuilder/` 拉平到 `plugins/SnapBuilder/`。
+
+---
+
+## skill_深海迷航模组重构
+
+把上面 12 个系列重构过程中踩过的坑汇总成的一份 **skill**，和模组目录并列放在仓库根下。
+`SKILL.md` 是入口（核心原则 + 10 步工作流 + 已定规则），`references/` 按主题拆成 11 份参考
+（反编译归一化、publicized 访问映射、Harmony 陷阱、游戏 API 变更、运行时陷阱、性能反模式、
+汉化三套方案、配置与 Mods 选项、交付规范、Bug 案例集），`templates/` 是可直接复制的
+csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
+
+**不含任何账号、令牌、代理地址**——远程仓库与本地代理在 skill 里只放占位，由使用者自行补充。
 
 ---
 
