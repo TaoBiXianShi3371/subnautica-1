@@ -15,7 +15,7 @@ using Object = UnityEngine.Object;
 
 namespace QuickSlotsPlus;
 
-[BepInPlugin("com.celvro.subnautica.quickslotsplus", "Quick Slots Plus", "3.2.1")]
+[BepInPlugin("com.celvro.subnautica.quickslotsplus", "Quick Slots Plus", "3.2.2")]
 [BepInDependency("com.snmodding.nautilus", BepInDependency.DependencyFlags.HardDependency)]
 public class QuickSlotsPlus : BaseUnityPlugin
 {
@@ -23,7 +23,7 @@ public class QuickSlotsPlus : BaseUnityPlugin
 
 	private const string pluginName = "Quick Slots Plus";
 
-	private const string versionString = "3.2.1";
+	private const string versionString = "3.2.2";
 
 	private Harmony harmony;
 

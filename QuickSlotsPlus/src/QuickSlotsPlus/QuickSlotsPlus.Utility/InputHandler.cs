@@ -25,6 +25,9 @@ namespace QuickSlotsPlus.Utility
                 return;
             }
 
+            // Safe point to read key bindings: GameInput is up by now.
+            BindingState.RefreshIfReady();
+
             QuickSlots quickSlots = Inventory.main.quickSlots;
             if (quickSlots == null || Player.main == null || !Player.main.GetCanItemBeUsed())
             {
