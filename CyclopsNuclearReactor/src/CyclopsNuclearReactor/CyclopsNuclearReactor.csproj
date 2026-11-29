@@ -30,7 +30,7 @@
       <Private>false</Private>
     </Reference>
     <Reference Include="MoreCyclopsUpgrades">
-      <HintPath>$(MSBuildProjectDirectory)\..\..\work\mcu_purple\plugins\MoreCyclopsUpgrades\MoreCyclopsUpgrades.dll</HintPath>
+      <HintPath>$(MSBuildProjectDirectory)\..\MoreCyclopsUpgrades.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="$(ManagedDir)\Assembly-CSharp.dll">

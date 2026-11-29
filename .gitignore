@@ -35,3 +35,6 @@ desktop.ini
 
 # 反编译出的字符串 dump（含游戏版权文本）
 **/dll_str.txt
+
+# Release 发布包（通过 Gitee Release 上传，不入库）
+release/
