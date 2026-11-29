@@ -1,0 +1,248 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using FCS_AlterraHub.Buildables;
+using FCS_AlterraHub.Configuration;
+using FCS_AlterraHub.DataCollectors;
+using FCS_AlterraHub.Helpers;
+using FCS_AlterraHub.Mods.FCSPDA.Enums;
+using FCS_AlterraHub.Mods.FCSPDA.Mono;
+using FCS_AlterraHub.Mono;
+using FCS_AlterraHub.Registration;
+using FCS_AlterraHub.Structs;
+using FCS_AlterraHub.Systems;
+using FCSCommon.Utilities;
+using HarmonyLib;
+using UnityEngine;
+using UWE;
+
+
+namespace FCS_AlterraHub.Patches
+{
+    [HarmonyPatch]
+    public static class Player_Patches
+    {
+        private static readonly FieldInfo _shouldPlayIntro = typeof(bool).GetField("shouldPlayIntro", BindingFlags.NonPublic | BindingFlags.Instance);
+
+        internal static Action OnPlayerUpdate;
+        internal static bool ForceOpenPDA { get; set; }
+        internal static FCSPDAController FCSPDA;
+        private static GameObject defPDA;
+        private static bool _wasPlaying;
+        private static bool _firstMissionAdded;
+        private static float _time;
+        private static bool _pdaMissingLogged;
+        public static Transform SunTarget { get; private set; }
+
+        [HarmonyPatch(typeof(Player), nameof(Player.Awake))]
+        [HarmonyPostfix]
+        private static void Awake_Postfix(Player __instance)
+        {
+            
+            __instance.gameObject.EnsureComponent<VoiceNotificationSystem>();
+            __instance.gameObject.EnsureComponent<CreditNotificationSystem>();
+            var f = uSkyManager.main.SunLight.transform;
+            if (f != null)
+            {
+                QuickLogger.Debug("Found Directional Light");
+                var go = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+                go.transform.SetParent(f.transform, false);
+                Utils.ZeroTransform(go.transform);
+                go.transform.localPosition = new Vector3(0, 0, -50000);
+                SunTarget = go.transform;
+            }
+
+            QuickLogger.Debug("Player Awake",true);
+
+
+            CoroutineHost.StartCoroutine(CreateFcsPda(__instance));
+            PatreonCollector.GetData();
+            //var shouldPlay = (bool)_shouldPlayIntro.GetValue(__instance.GetPDA());
+
+
+
+            //Mod.OnGamePlaySettingsLoaded += settings =>
+            //{
+            //    CoroutineHost.StartCoroutine(Mod.SpawnAlterraFabStation(settings));
+            //};
+            // Fallback only. The authoritative read happens inside the game's own
+            // load pass (see Mod.RegisterSaveEvents): at Player.Awake the temporary
+            // save folder does not necessarily contain this slot's files yet, and
+            // loading the wrong directory used to leave empty defaults in memory
+            // that then overwrote the real progress on the next save.
+            if (!Mod.ModGamePlaySettingsLoaded)
+            {
+                Mod.LoadGamePlaySettings();
+            }
+        }
+        
+        
+        [HarmonyPatch(typeof(Player), nameof(Player.Update))]
+        [HarmonyPostfix]
+        private static void Update_Postfix(Player __instance)
+        {
+            FcsBuoyancyGuard.Tick(__instance);
+            FcsPlatformCleaner.Tick();
+            OnPlayerUpdate?.Invoke();
+            if (FCSPDA != null)
+            {
+                FCSPDA.AudioTrack.isPlaying(out bool isPlaying);
+                
+                if (isPlaying && WorldHelpers.CheckIfPaused())
+                {
+                    FCSPDA.AudioTrack.setPaused(true);
+                    _wasPlaying = true;
+                }
+
+                if (_wasPlaying && !WorldHelpers.CheckIfPaused())
+                {
+                    FCSPDA.AudioTrack.setPaused(false);
+                    FCSPDA.AudioTrack.setVolume(FcsLegacy.GetAs<float>(FcsLegacy.TypeOf("SoundSystem"), "voiceVolume"));
+                    _wasPlaying = false;
+                }
+            }
+
+
+            if (FCSPDA == null)
+            {
+                if ((Input.GetKeyDown(QPatch.Configuration.FCSPDAKeyCode) || ForceOpenPDA) && !_pdaMissingLogged)
+                {
+                    _pdaMissingLogged = true;
+                    QuickLogger.Error("FCS PDA controller is not ready; F2 ignored");
+                }
+            }
+            else if (Input.GetKeyDown(QPatch.Configuration.FCSPDAKeyCode) || ForceOpenPDA && !__instance.GetPDA().isOpen)
+            {
+                if (!FCSPDA.IsOpen)
+                {
+                    if(Input.GetKey(KeyCode.RightControl) || Input.GetKey(KeyCode.LeftControl))
+                    {
+                        FCSPDA.GoToPage(PDAPages.Teleportation);
+                        FCSPDA.Open();
+                    }
+                    else
+                    { 
+                        FCSPDA.Open();
+                    }
+                }
+                ForceOpenPDA = false;
+            }
+            
+            _time += Time.deltaTime;
+
+            if (_time >= 1)
+            {
+                BaseManager.RemoveDestroyedBases();
+            }
+        }
+
+        [HarmonyPatch(typeof(Player), nameof(Player.GetPDA))]
+        [HarmonyPostfix]
+        private static void GetPDA_Postfix(Player __instance)
+        {
+            if(FCSPDA != null) MoveFcsPdaIntoPosition(FCSPDA.gameObject);
+        }
+
+        [HarmonyPatch(typeof(Player), nameof(Player.OnProtoSerialize))]
+        [HarmonyPostfix]
+        private static void OnProtoSerialize_Postfix()
+        {
+            Mod.SaveGamePlaySettings();
+            Mod.Save();
+        }
+        
+        private static void MoveFcsPdaIntoPosition(GameObject pda)
+        {
+            if (defPDA == null) return;
+            if (pda.transform.position == defPDA.transform.position) return;
+            // Move the FCS PDA
+            pda.transform.SetParent(defPDA.gameObject.transform.parent, false);
+            Utils.ZeroTransform(pda.transform);
+            MaterialHelpers.ApplyGlassShaderTemplate(pda, "_glass", Mod.ModPackID);
+        }
+
+        private static IEnumerator CreateFcsPda(Player player)
+        {
+#if SUBNAUTICA
+            object spawn = FcsLegacy.GetRaw(player, "pdaSpawn");
+            GameObject spawned = (spawn is FcsLegacy.FcsMissing || spawn == null)
+                ? null : FcsLegacy.GetAs<GameObject>(spawn, "spawnedObj");
+            for (int i = 0; i < 90 && spawned == null; i++)
+            {
+                var pdaComponent = player.GetPDA();
+                if (pdaComponent != null) spawned = pdaComponent.gameObject;
+                else yield return null;
+            }
+            if (spawned == null)
+                QuickLogger.Warning("Player PDA object unavailable; FCS PDA cannot be positioned");
+#else
+            yield return new WaitUntil(() => player.pda.prefabScreen != null);
+#endif
+
+            QuickLogger.Info("Creating FCS PDA");
+
+#if SUBNAUTICA
+            defPDA = spawned;
+#else
+            defPDA = player.pda.prefabScreen;
+#endif
+
+            if (AlterraHub.FcsPDAPrefab == null)
+            {
+                QuickLogger.Error("FCS PDA prefab missing from the asset bundle; FCS PDA disabled");
+                yield break;
+            }
+            var pda = GameObject.Instantiate(AlterraHub.FcsPDAPrefab, default, default, true);
+            var canvas = pda.GetComponentInChildren<Canvas>();
+            if (canvas != null)
+                canvas.sortingLayerID = 1479780821;
+
+            pda.EnsureComponent<Rigidbody>().isKinematic = true;
+            var controller = pda.AddComponent<FCSPDAController>();
+
+            FCSPDA = controller;
+            controller.PDAObj = defPDA;
+            try { controller.SetInstance(); }
+            catch (Exception ex)
+            {
+                QuickLogger.Warning("FCS PDA SetInstance failed: " + OneLine(ex));
+            }
+            try { controller.LoadFromSave(Mod.GetAlterraHubSaveData()); }
+            catch (Exception ex)
+            {
+                QuickLogger.Warning("FCS PDA LoadFromSave failed: " + OneLine(ex));
+            }
+            try { AddUnlockedEncyclopediaEntries(FCSAlterraHubService.InternalAPI.EncyclopediaEntries); }
+            catch (Exception ex)
+            {
+                QuickLogger.Warning("FCS PDA encyclopedia failed: " + OneLine(ex));
+            }
+            pda.SetActive(false);
+            QuickLogger.Info("FCS PDA Created");
+            MoveFcsPdaIntoPosition(FCSPDA.gameObject);
+        }
+
+        private static string OneLine(Exception ex)
+        {
+            if (ex == null) return "unknown";
+            string trace = ex.ToString().Replace("\r", " ").Replace("\n", " | ");
+            return trace.Length > 600 ? trace.Substring(0, 600) : trace;
+        }
+
+        private static void AddUnlockedEncyclopediaEntries(List<Dictionary<string, List<EncyclopediaEntryData>>> encyclopediaEntries)
+        {
+            if (encyclopediaEntries == null) return;
+            foreach (var data in from entry in encyclopediaEntries where entry != null
+                                 from data in entry where data.Value != null
+                                 from entryData in data.Value where entryData != null && entryData.Unlocked
+                                 select data)
+            {
+#if SUBNAUTICA
+                PDAEncyclopedia.Add(data.Key, false);
+#endif
+            }
+        }
+    }
+}

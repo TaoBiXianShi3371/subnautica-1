@@ -1,0 +1,23 @@
+# 构建输出
+**/bin/
+**/obj/
+out/
+
+# 大型参考资源（体积过大，不入库）
+work/fcs_bundles_all.bin
+work/fcs_release/
+work/pylibs/
+work/fcs_github/
+
+# IDE / 系统
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# 日志与临时文件
+*.log
+*.tmp
