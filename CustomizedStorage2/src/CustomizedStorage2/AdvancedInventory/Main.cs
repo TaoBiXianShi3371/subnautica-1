@@ -93,6 +93,12 @@ internal static class Main
 	/// <summary>Height of one inventory row at the default UI scale.</summary>
 	internal const float RowHeight = 71f;
 
+	/// <summary>
+	/// How far below the container top the scrolling view sits. One full row cleared the header
+	/// but felt too low, so it is pulled back up by 35px.
+	/// </summary>
+	internal const float ViewDrop = RowHeight - 35f;
+
 	private const int ScrollbarWidth = 20;
 
 	private static AssetBundle assets;
@@ -186,7 +192,7 @@ internal static class Main
 			val3.anchorMax = guiContainer.rectTransform.anchorMax;
 			// Drop the view by one row so the scrollbar no longer covers the container's header
 			// ("物品栏" / "储物柜"). Upstream pinned it to y=0 and the bar started above the title.
-			val3.anchoredPosition = new Vector2(guiContainer.rectTransform.anchoredPosition.x, -RowHeight);
+			val3.anchoredPosition = new Vector2(guiContainer.rectTransform.anchoredPosition.x, -ViewDrop);
 			Scrollbar val4 = (val.verticalScrollbar = Object.Instantiate<GameObject>(((Component)val2.contentScrollRect.verticalScrollbar).gameObject, ((Component)val).transform).GetComponent<Scrollbar>());
 			val.verticalScrollbarSpacing = -20f;
 			val.scrollSensitivity = RowHeight;
