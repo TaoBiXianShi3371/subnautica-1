@@ -17,9 +17,10 @@
 | [DeExtinction](DeExtinction/) | 19 种灭绝生物（依赖 ECCLibrary），含简体中文语言包 |
 | [SnapBuilder](SnapBuilder/) | 网格吸附建造，建造距离可调（不依赖 Nautilus） |
 | [ResourceMonitor](ResourceMonitor/) | 室内资源监视器屏幕，汇总并取用基地储物柜物品 |
+| [CustomizedStorage2](CustomizedStorage2/) | 背包 / 储物柜 / 载具储物尺寸可调 + 滚动界面（两个上游模组合并） |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor / CustomizedStorage2 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
@@ -195,6 +196,21 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 **说明**：上游 `Awake` 里因引用旧版程序集成员抛 `MissingMethodException`，导致两个屏幕都没注册——
 这就是评论区「找不到蓝图」的原因。本版按当前程序集重编译并给 `Awake` 每步加容错；另外修正了
 **写错的蓝图分类**（原本落在杂项里）、`logger` 未赋值、`DontTrackList.txt` 路径，并补了中文名与提示。
+
+---
+
+## CustomizedStorage2
+
+**自定义储物 2**：把背包、储物柜、载具储物、生物反应器、海水过滤机的尺寸改成想要的，再用滚动界面翻看超出的部分。
+由上游 **Customized Storage 2**（尺寸）与 **Advanced Inventory 2**（滚动）**合并**成一个模组。
+
+**使用方式**：装上即生效。选项 → Mods → 自定义储物 2 调各容器列数 / 行数、最多可见行数、是否启用滚动。
+**装过 AdvancedInventory 的必须删掉旧目录**，否则滚动会被加载两遍。旧 cfg 不用动。
+
+**说明**：两个模组职责天然分层（UI 显示层 vs 尺寸数据层），11 个补丁只有 1 处重叠且都是 Postfix。
+合并采用**最小化改动**：AdvancedInventory 的代码原样搬入（用 `using` 别名指向合并后的插件类），
+只整合了插件入口、配置类、选项面板三处；GUID 沿用 CustomizedStorage2，旧配置直接读取。另补了 28 条中文选项、
+`Awake` 分步容错、`EnableScrolling` 开关，删了从未注册的 `YeetKnife` 死代码。
 
 ---
 
