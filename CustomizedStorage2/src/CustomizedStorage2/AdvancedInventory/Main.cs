@@ -90,6 +90,9 @@ internal static class Main
 
 	private const int Offset = 2;
 
+	/// <summary>Height of one inventory row at the default UI scale.</summary>
+	internal const float RowHeight = 71f;
+
 	private const int ScrollbarWidth = 20;
 
 	private static AssetBundle assets;
@@ -181,10 +184,12 @@ internal static class Main
 			val3.pivot = guiContainer.rectTransform.pivot;
 			val3.anchorMin = guiContainer.rectTransform.anchorMin;
 			val3.anchorMax = guiContainer.rectTransform.anchorMax;
-			val3.anchoredPosition = new Vector2(guiContainer.rectTransform.anchoredPosition.x, 0f);
+			// Drop the view by one row so the scrollbar no longer covers the container's header
+			// ("物品栏" / "储物柜"). Upstream pinned it to y=0 and the bar started above the title.
+			val3.anchoredPosition = new Vector2(guiContainer.rectTransform.anchoredPosition.x, -RowHeight);
 			Scrollbar val4 = (val.verticalScrollbar = Object.Instantiate<GameObject>(((Component)val2.contentScrollRect.verticalScrollbar).gameObject, ((Component)val).transform).GetComponent<Scrollbar>());
 			val.verticalScrollbarSpacing = -20f;
-			val.scrollSensitivity = 71f;
+			val.scrollSensitivity = RowHeight;
 			Transform transform2 = ((Component)val4).transform;
 			Transform obj = ((transform2 is RectTransform) ? transform2 : null);
 			((RectTransform)obj).anchorMin = new Vector2(1f, 0f);
@@ -229,7 +234,7 @@ internal static class Main
 		//IL_00cc: Unknown result type (might be due to invalid IL or missing references)
 		int num = Mathf.Min(container.sizeY, Plugin.Settings.MaxRows);
 		Vector2 sizeDelta = guiContainer.rectTransform.sizeDelta;
-		((RectTransform)((Component)scrollRect).transform).sizeDelta = new Vector2(sizeDelta.x + 20f + 2f, (float)(71 * num + 2));
+		((RectTransform)((Component)scrollRect).transform).sizeDelta = new Vector2(sizeDelta.x + 20f + 2f, (RowHeight * num + 2));
 		scrollRect.content.sizeDelta = new Vector2(sizeDelta.x + 2f, sizeDelta.y + 2f);
 		guiContainer.rectTransform.pivot = new Vector2(0.5f, 1f);
 		guiContainer.rectTransform.anchorMin = new Vector2(0.5f, 1f);

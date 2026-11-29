@@ -4,7 +4,7 @@ namespace CustomizedStorage2;
 
 internal sealed class Settings : ConfigFile
 {
-	public int InventoryWidth = 8;
+	public int InventoryWidth = 7;
 
 	public int InventoryHeight = 12;
 
@@ -12,7 +12,7 @@ internal sealed class Settings : ConfigFile
 
 	public int SmallLockerHeight = 10;
 
-	public int LockerWidth = 8;
+	public int LockerWidth = 7;
 
 	public int LockerHeight = 12;
 
@@ -55,7 +55,7 @@ internal sealed class Settings : ConfigFile
 	public int FiltrationMachineMaxWater = 4;
 
 	// from Advanced Inventory 2
-	public int MaxRows = 10;
+	public int MaxRows = 9;
 
 	public bool EnableScrolling = true;
 }

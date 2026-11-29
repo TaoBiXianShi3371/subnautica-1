@@ -9,11 +9,11 @@ internal sealed class CustomizedStorageOptions : ModOptions
 		: base(Localization.MenuTitle)
 	{
 		((ModOptions)this).OnChanged += OptionsChanged;
-		AddSlider("InventoryWidth", Localization.InventoryWidth, 1f, 22f, Plugin.Settings.InventoryWidth, 8f);
+		AddSlider("InventoryWidth", Localization.InventoryWidth, 1f, 22f, Plugin.Settings.InventoryWidth, 7f);
 		AddSlider("InventoryHeight", Localization.InventoryHeight, 1f, 22f, Plugin.Settings.InventoryHeight, 12f);
 		AddSlider("SmallLockerWidth", Localization.SmallLockerWidth, 1f, 22f, Plugin.Settings.SmallLockerWidth, 6f);
 		AddSlider("SmallLockerHeight", Localization.SmallLockerHeight, 1f, 22f, Plugin.Settings.SmallLockerHeight, 10f);
-		AddSlider("LockerWidth", Localization.LockerWidth, 1f, 22f, Plugin.Settings.LockerWidth, 8f);
+		AddSlider("LockerWidth", Localization.LockerWidth, 1f, 22f, Plugin.Settings.LockerWidth, 7f);
 		AddSlider("LockerHeight", Localization.LockerHeight, 1f, 22f, Plugin.Settings.LockerHeight, 12f);
 		AddSlider("EscapePodLockerWidth", Localization.EscapePodLockerWidth, 1f, 22f, Plugin.Settings.EscapePodLockerWidth, 6f);
 		AddSlider("EscapePodLockerHeight", Localization.EscapePodLockerHeight, 1f, 22f, Plugin.Settings.EscapePodLockerHeight, 10f);
@@ -35,7 +35,7 @@ internal sealed class CustomizedStorageOptions : ModOptions
 		AddSlider("FiltrationMachineMaxSalt", Localization.MaximumSalt, 0f, 22f, Plugin.Settings.FiltrationMachineMaxSalt, 4f);
 		AddSlider("FiltrationMachineMaxWater", Localization.MaximumWater, 0f, 22f, Plugin.Settings.FiltrationMachineMaxWater, 4f);
 		// scrolling (from Advanced Inventory 2)
-		AddSlider("MaxRows", Localization.MaxRows, 4f, 22f, Plugin.Settings.MaxRows, 10f);
+		AddSlider("MaxRows", Localization.MaxRows, 4f, 22f, Plugin.Settings.MaxRows, 9f);
 		AddItem((OptionItem)ModToggleOption.Create("EnableScrolling", Localization.EnableScrolling, Plugin.Settings.EnableScrolling, (string)null));
 	}
 
