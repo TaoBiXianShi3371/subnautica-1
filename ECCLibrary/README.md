@@ -17,6 +17,7 @@ BepInEx/plugins/ECCLibrary/
 ├── ECCLibrary.dll
 ├── ECCLibrary.xml          # 给其他模组开发者看的 API 文档，可删
 ├── ecc_example_bundle      # 示例生物资源包，仅在打开示例时读取
+├── language/               # 选项菜单的翻译
 └── LICENSE.txt
 ```
 
@@ -29,7 +30,7 @@ Example Cloned Creature、Example Leviathan、**Example Shark**（评论区说�
 
 | 生物 | 注册 | 生成 |
 |---|---|---|
-| Example Creature / Cloned Creature / Leviathan | **无条件注册**（每次启动） | 无生成点 |
+| Example Creature / Cloned Creature / Leviathan | **无条件注册**（每次启动） | 无生成点，**世界里不会出现**（只能控制台 `spawn`） |
 | Example Shark | **无条件注册** + 加载 1.3 MB 资源包 | 由 `Example shark can spawn` 开关控制，默认关 |
 
 也就是说前三个连开关都没有，`Example Shark` 的开关只管"会不会刷出来"，不管"要不要注册"。
@@ -38,7 +39,27 @@ Example Cloned Creature、Example Leviathan、**Example Shark**（评论区说�
 本版新增一个**总开关 `Load example content`（默认关）**，控制整个示例模块：不注册任何示例生物、
 不加载资源包、不加 PDA 条目。原来的 `Example shark can spawn` 保留，作为示例开启后的子开关。
 
-两个开关都在 **选项 → Mods → ECCLibrary**，改完重启游戏生效。
+两个开关都在 **选项 → Mods → ECCLibrary**（中文界面下显示为 "ECC 生物库 / 加载示例生物 / 示例鲨鱼可以生成"），
+改完重启游戏生效。
+
+### 示例鲨鱼在哪生成
+
+只有一个固定点：坐标 **`(5, -800, 500)`**，即逃生舱正北约 500 米、深度 **800 米**处，只刷 **1 条**。
+它是 Nautilus 的协调生成（`CoordinatedSpawn`）：首次进入该批次时生成一次并持久化进存档，
+之后由存档目录下的 `CoordinatedSpawnsInitialized.nautilus` 记录，**删掉也不会重生**。
+
+想去看它：开控制台输入 `warp 5 -800 500`。另外三个示例生物没有生成点，想看只能 `spawn examplecreature`。
+
+### 关掉开关后，存档里已生成的鲨鱼怎么办
+
+这是评论区抱怨最多的点：上游开关只管生成点，已经刷出来的鲨鱼永久留在存档里。
+
+本版在开关关闭时注册 4 个**占位 prefab**（不加载资源包）：旧存档里的示例实体会正常反序列化
+（不会每次加载都报 "prefab not found"），加载后下一帧自动从世界与存档中移除，日志会打
+`Removed stale example creature 'ExampleShark' from this save.`。之后再存档，这条实体就没了。
+
+玩家一直没去过那片区域的话，那条鲨鱼所在的批次不会加载、也就不会被清理——它只是安静地
+躺在存档文件里，不占内存不影响游戏；等哪天走近了自然会被清掉。
 
 ## 性能：先说实话
 
@@ -79,6 +100,14 @@ IL 里直接写游戏的私有字段。Unity 的 Mono 运行时不做访问检�
 `KnownTechHandler.DefaultUnlockData`、`EntitySlot.Type.Creature`、`CraftTree.Type.Fabricator`。
 
 示例注册加了 try/catch：示例生物注册失败只会打一条错误，不再可能拖垮整个库。
+
+**选项菜单汉化**：Nautilus 把 `[Menu]` / `[Toggle]` 特性里的英文字符串直接塞进选项面板，
+没有本地化钩子。本版用 Harmony 前缀在 `uGUI_TabbedControlsPanel.AddHeading / AddToggleOption /
+AddChoiceOption` 执行前查外置 `language/<语言>.json` 做替换；字典只含本库自己的几条字符串，
+其他模组的选项不受影响，配置文件（存的是成员名而非显示文本）也不变。
+
+**关掉开关时的占位 prefab**（见上文"已生成的鲨鱼怎么办"）：`ExampleTombstone` 组件在加载后
+下一帧从 `CellManager` 注销并销毁，让旧存档干净退出。
 
 ## 给依赖本库的模组开发者
 

@@ -1,7 +1,9 @@
 using System;
+using System.Reflection;
 using BepInEx;
 using BepInEx.Logging;
 using ECCLibrary.Examples;
+using HarmonyLib;
 using Nautilus.Handlers;
 
 namespace ECCLibrary
@@ -19,9 +21,12 @@ namespace ECCLibrary
             logger = base.Logger;
             logger.LogInfo($"Patching ECC Library ({PluginInfo.GUID}) v{PluginInfo.Version}...");
 
-            // The library itself carries no Harmony patches; it only exposes API for other
-            // mods to build creatures with. The example creatures below are developer samples
-            // and are registered only when the player asks for them.
+            // Options screen localisation only; the library itself patches nothing else.
+            Localization.Load();
+            new Harmony(PluginInfo.GUID).PatchAll(Assembly.GetExecutingAssembly());
+
+            // The library only exposes API for other mods to build creatures with. The example
+            // creatures are developer samples and are registered only when the player asks.
             if (config.LoadExampleContent)
             {
                 try
@@ -37,6 +42,18 @@ namespace ECCLibrary
             }
             else
             {
+                // Saves made with the examples on still hold those entities; placeholders let them
+                // load and remove themselves instead of erroring on every cell load.
+                try
+                {
+                    ExamplePatcher.RegisterTombstones();
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError("Failed to register example placeholders.");
+                    logger.LogError(ex);
+                }
+
                 logger.LogInfo("Example content disabled (enable 'Load example content' in the options to register it).");
             }
 

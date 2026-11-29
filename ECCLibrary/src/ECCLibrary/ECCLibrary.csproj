@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>ECCLibrary</AssemblyName>
     <RootNamespace>ECCLibrary</RootNamespace>
-    <Version>2.2.6</Version>
+    <Version>2.2.7</Version>
     <OutputPath>bin\Build\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>
@@ -66,11 +66,18 @@
       <HintPath>$(BepInExDir)\0Harmony.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(ManagedDir)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
   </ItemGroup>
 
   <!-- example asset bundle: only read when 'Load example content' is on -->
   <ItemGroup>
     <None Include="assets\ecc_example_bundle" Link="ecc_example_bundle">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="language\**\*.json" Link="language\%(RecursiveDir)%(Filename)%(Extension)">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

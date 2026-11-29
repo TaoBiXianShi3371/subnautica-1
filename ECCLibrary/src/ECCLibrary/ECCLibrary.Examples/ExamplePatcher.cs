@@ -7,6 +7,8 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using ECCLibrary.Data;
+using ECCLibrary.Mono;
+using Nautilus.Utility;
 using Nautilus.Assets;
 using Nautilus.Assets.Gadgets;
 using UnityEngine;
@@ -84,6 +86,39 @@ internal static class ExamplePatcher
 	private static AssetBundle _assetBundle;
 
 	private const string AssetBundleName = "ecc_example_bundle";
+
+	/// <summary>Class IDs of every example creature; must match the ones PatchExampleCreatures registers.</summary>
+	internal static readonly string[] ExampleClassIds = { "ExampleCreature", "ExampleClonedCreature", "ExampleLeviathan", "ExampleShark" };
+
+	/// <summary>
+	/// Registers empty placeholder prefabs for the example creatures. Needed while example content
+	/// is switched off so that saves made earlier still deserialize those entities (instead of
+	/// logging a missing prefab each time the cell loads); the placeholder removes itself on Start.
+	/// No asset bundle is loaded and no spawn point is registered.
+	/// </summary>
+	public static void RegisterTombstones()
+	{
+		foreach (string classId in ExampleClassIds)
+		{
+			PrefabInfo info = PrefabInfo.WithTechType(classId, classId, "Removed example creature.", "English", false, null);
+			var prefab = new CustomPrefab(info);
+			TechType techType = info.TechType;
+			prefab.SetGameObject((IOut<GameObject> output) => GetTombstone(output, classId, techType));
+			prefab.Register();
+		}
+	}
+
+	private static IEnumerator GetTombstone(IOut<GameObject> output, string classId, TechType techType)
+	{
+		var go = new GameObject(classId);
+		go.SetActive(false);
+		go.AddComponent<PrefabIdentifier>().ClassId = classId;
+		go.AddComponent<TechTag>().type = techType;
+		go.AddComponent<LargeWorldEntity>().cellLevel = CellLevel.Medium;
+		go.AddComponent<ExampleTombstone>();
+		output.Set(go);
+		yield break;
+	}
 
 	public static void PatchExampleCreatures()
 	{

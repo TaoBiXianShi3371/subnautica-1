@@ -1,0 +1,7 @@
+{
+  "ECCLibrary": "ECC 生物库",
+  "Load example content": "加载示例生物",
+  "If checked, the example creatures (Example Creature, Cloned Creature, Leviathan, Shark) are registered and the example asset bundle is loaded. Unchecked = faster start-up and no example entries in the PDA. Restart required.": "勾选后注册示例生物（示例鱼、克隆生物、利维坦、鲨鱼）并加载示例资源包；不勾选则启动更快、PDA 里不出现示例条目。重启生效。",
+  "Example shark can spawn": "示例鲨鱼可以生成",
+  "If checked, the shark creature from the ECC Library example mod will spawn. Restart required.": "勾选后 ECC Library 的示例鲨鱼会刷新在世界里。重启生效。"
+}

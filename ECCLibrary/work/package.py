@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "ECCLibrary"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "2.2.6"
+VERSION = "2.2.7"
 PLUGIN = "ECCLibrary"
 LICENSE = ROOT / "LICENSE"
 
@@ -25,6 +25,7 @@ def stage():
     shutil.copy2(build / f"{PLUGIN}.xml", OUT / PLUGIN / f"{PLUGIN}.xml")
     # Only read when "Load example content" is on, but shipped so the toggle works out of the box
     shutil.copy2(build / "ecc_example_bundle", OUT / PLUGIN / "ecc_example_bundle")
+    shutil.copytree(build / "language", OUT / PLUGIN / "language")
     shutil.copy2(LICENSE, OUT / PLUGIN / "LICENSE.txt")
 
     zip_path = OUT / f"{PLUGIN}_v{VERSION}.zip"
