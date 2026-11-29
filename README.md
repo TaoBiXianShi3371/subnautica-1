@@ -10,8 +10,9 @@
 | [SlotExtender](SlotExtender/) | 芯片/升级模块槽位扩展 |
 | [SubnauticaMap](SubnauticaMap/) | PDA 世界地图、迷雾、资源与信标图标 |
 | [EasyCraft](EasyCraft/) | 直接用附近储物柜的材料合成，缺的自动先做 |
+| [ECCLibrary](ECCLibrary/) | 自定义生物框架（库），示例生物可整体关闭 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
@@ -85,6 +86,20 @@
 
 **说明**：本目录是按上游 1.1.6 成品 DLL 反编译后重写的版本，算法与原版一致；清理了每帧反射、
 魔法数字和死代码，并给所有 Harmony 补丁加了失败就让原版接手的兜底。
+
+---
+
+## ECCLibrary
+
+给其他模组用的**自定义生物框架**：几行代码注册一条会游、会逃、会攻击的鱼或利维坦，
+自动补齐 AI 组件、可食用 / 可烹饪数据与 PDA 百科。本库自身不往游戏里加内容。
+
+**使用方式**：作为前置放在 `plugins/` 下即可。选项 → Mods → ECCLibrary 里的
+**Load example content** 控制是否注册上游自带的 4 个示例生物（含评论区的 "Earth shark"），
+默认关闭；**Example shark can spawn** 控制示例鲨鱼是否真的刷出来。
+
+**说明**：本目录是按上游 2.2.5 成品 DLL 反编译后重新编译的版本，public API 不变。
+上游用 publicized 程序集编译，本版改用 Harmony `AccessTools.FieldRef` 访问游戏的私有字段。
 
 ---
 

@@ -1,0 +1,169 @@
+using UnityEngine;
+using Object = UnityEngine.Object;
+
+namespace ECCLibrary.Mono;
+
+/// <summary>
+/// A basic component for creatures that plays idle sounds at random intervals, based on distance.
+/// </summary>
+public class CreatureVoice : MonoBehaviour, IScheduledUpdateBehaviour, IManagedBehaviour
+{
+	/// <summary>
+	/// The normal idle sound asset. Required.
+	/// </summary>
+	public FMODAsset closeIdleSound;
+
+	/// <summary>
+	/// Optional sound asset that is played when the distance between the camera and this creature is greater than <see cref="F:ECCLibrary.Mono.CreatureVoice.farThreshold" />.
+	/// </summary>
+	public FMODAsset farIdleSound;
+
+	/// <summary>
+	/// The component that plays these idle sounds.
+	/// </summary>
+	public FMOD_CustomEmitter emitter;
+
+	/// <summary>
+	/// If true, this creature will play its idle sound when spawned in.
+	/// </summary>
+	public bool playSoundOnStart;
+
+	/// <summary>
+	/// Optional animator for playing an animation when the idle sound is played.
+	/// </summary>
+	public Animator animator;
+
+	/// <summary>
+	/// The animation parameter for the trigger that is activated when the idle sound is played. Must be assigned a value if the animator field is not null.
+	/// </summary>
+	public string animatorTriggerParam;
+
+	/// <summary>
+	/// The minimum distance between the creature and the camera required for the idle sound to play.
+	/// </summary>
+	public float farThreshold = 80f;
+
+	/// <summary>
+	/// The minimum number of seconds between idle sounds.
+	/// </summary>
+	public float minInterval = 10f;
+
+	/// <summary>
+	/// The maximum number of seconds between idle sounds.
+	/// </summary>
+	public float maxInterval = 20f;
+
+	private float _timeCanPlaySoundAgain;
+
+	private bool _hasFarSound;
+
+	private bool _schedulerRegistered;
+
+	private bool _creatureDead;
+
+	private bool _prepared;
+
+	/// <summary>
+	/// The time that any idle sound was last played. Useful for blocking unnecessary interruptions.
+	/// </summary>
+	public float TimeLastPlayed { get; private set; }
+
+	/// <summary>
+	/// Implemented as part of <see cref="T:IScheduledUpdateBehaviour" />. Not intended to be modified.
+	/// </summary>
+	public int scheduledUpdateIndex { get; set; }
+
+	/// <summary>
+	/// Stops any idle sounds from being played until the given number of seconds has passed.
+	/// </summary>
+	/// <param name="seconds">After this many seconds, the creature will be free to make idle sounds again.</param>
+	public void BlockIdleSoundsForTime(float seconds)
+	{
+		_timeCanPlaySoundAgain = Mathf.Max(Time.time + seconds, _timeCanPlaySoundAgain);
+	}
+
+	private void Start()
+	{
+		Prepare();
+	}
+
+	private void Prepare()
+	{
+		if (!_prepared)
+		{
+			_hasFarSound = (Object)(object)farIdleSound != (Object)null;
+			if (!playSoundOnStart)
+			{
+				_timeCanPlaySoundAgain = Time.time + Random.Range(minInterval, maxInterval);
+			}
+			_prepared = true;
+		}
+	}
+
+	private void OnEnable()
+	{
+		Prepare();
+		if (!_creatureDead && !_schedulerRegistered)
+		{
+			UpdateSchedulerUtils.Register((IScheduledUpdateBehaviour)(object)this);
+			_schedulerRegistered = true;
+		}
+	}
+
+	private void OnDisable()
+	{
+		if (_schedulerRegistered)
+		{
+			UpdateSchedulerUtils.Deregister((IScheduledUpdateBehaviour)(object)this);
+			_schedulerRegistered = false;
+		}
+	}
+
+	void IScheduledUpdateBehaviour.ScheduledUpdate()
+	{
+		if (!(Time.time < _timeCanPlaySoundAgain))
+		{
+			PlayIdleSound();
+			_timeCanPlaySoundAgain = Time.time + Random.Range(minInterval, maxInterval);
+		}
+	}
+
+	private void PlayIdleSound()
+	{
+		//IL_0044: Unknown result type (might be due to invalid IL or missing references)
+		//IL_004f: Unknown result type (might be due to invalid IL or missing references)
+		if (!_prepared)
+		{
+			ECCPlugin.logger.LogError((object)(((object)this)?.ToString() + " is not ready to play audio!"));
+		}
+		if (_hasFarSound && Vector3.Distance(((Component)MainCamera.camera).transform.position, ((Component)this).transform.position) >= farThreshold)
+		{
+			emitter.SetAsset(farIdleSound);
+		}
+		else
+		{
+			emitter.SetAsset(closeIdleSound);
+		}
+		emitter.Play();
+		if ((Object)(object)animator != (Object)null)
+		{
+			animator.SetTrigger(animatorTriggerParam);
+		}
+		TimeLastPlayed = Time.time;
+	}
+
+	string IManagedBehaviour.GetProfileTag()
+	{
+		return "ECCLibrary:CreatureVoice";
+	}
+
+	private void OnKill()
+	{
+		_creatureDead = true;
+		if (_schedulerRegistered)
+		{
+			UpdateSchedulerUtils.Deregister((IScheduledUpdateBehaviour)(object)this);
+			_schedulerRegistered = false;
+		}
+	}
+}
