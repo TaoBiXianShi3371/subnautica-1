@@ -7,8 +7,10 @@
 | [FCS](FCS/) | Alterra 科技生态大型合集，6 个插件 |
 | [CyclopsNuclearReactor](CyclopsNuclearReactor/) | 独眼巨人号核反应堆 |
 | [HabitatPlatform](HabitatPlatform/) | 基地平台，扩展建造空间 |
+| [SlotExtender](SlotExtender/) | 芯片/升级模块槽位扩展 |
 
-> 全部基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），并完成简体中文本地化。
+> FCS / CyclopsNuclearReactor / HabitatPlatform 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> SlotExtender 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
 
@@ -44,6 +46,17 @@
 在基地外围扩展**六边形平台**，提供额外的设备摆放空间，附带控制面板与水下舱门修复。
 
 **使用方式**：建造菜单 → 基地平台 → 放置在基地外围 → 在平台上摆放设备。
+
+---
+
+## SlotExtender
+
+给玩家装备加 2 个芯片槽，给海蛾号 / 海虾号 / 独眼巨人号各加 8 个升级模块槽，并补齐快捷栏、快捷键与存档兼容。
+
+**使用方式**：进游戏即生效；坐下后 `T` 开升级面板、`R` 开海虾号储物，`6 7 8 9 0 / =` 切换第 6-12 号模块槽。
+
+**说明**：上游 3.0 在当前 Nautilus 上会因 `Nautilus.Options.ModKeybindOption` 被删除而
+在 `Awake` 阶段抛 `TypeLoadException`，全部功能失效；本目录是按成品 DLL 反编译后重写的版本。
 
 ---
 

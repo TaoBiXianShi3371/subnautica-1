@@ -1,0 +1,6 @@
+{
+  "Slot Extender:\nStorage module is already in the slot {0}": "Slot Extender：\n储物模块已安装在 {0} 号槽位",
+  "Slot Extender:\nStorage module limit reached!": "Slot Extender：\n储物模块已达上限（4 个）！",
+  "Slot Extender:\nStorage module not allowed for this slot!": "Slot Extender：\n该槽位不允许安装储物模块！",
+  "Slot Extender:\nTorpedo module not allowed for this slot!": "Slot Extender：\n该槽位不允许安装鱼雷模块！"
+}

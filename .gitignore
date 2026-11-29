@@ -38,3 +38,9 @@ desktop.ini
 
 # Release 发布包（通过 Gitee Release 上传，不入库）
 release/
+
+# SlotExtender：上游二进制、反编译参考与中间产物（第三方内容，不入库）
+**/work/original/
+**/work/game_src/
+**/work/nautilus_src/
+**/work/out/
