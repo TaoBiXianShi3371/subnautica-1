@@ -78,6 +78,20 @@
 - **"???"开关**：`SnowThalassacean` 未完成（无蛋无生成点），`CollectCreatures` 误收 → 过滤掉。
 - **路线**：作者 GitHub 源码（csproj 2.3.0 = DLL 版本），编译通过即证明与重构版 ECC 兼容。
 
+## ResourceMonitor（1.0.0.0 → 1.0.1）
+
+- **现象**：评论区与用户都"找不到建造蓝图"。
+- **根因**：`EntryPoint.Awake` 顺序执行、无 try/catch，中途抛
+  `MissingMethodException: CraftData/<GetPrefabForTechTypeAsync>d__26..ctor(TechType,int)` →
+  两个屏幕的 `Register()` 都没跑到，`SETTINGS` 也没加载。
+- **定位难点**：`ResourceMonitor.dll` 自己的 `TypeRef`/`MemberRef` 里**查不到**这个状态机，
+  堆栈也只有 `Awake` 一帧——说明是 **JIT 内联链上解析到的旧签名引用**（编译时链接了旧程序集）。
+  **重编译链接当前 `Assembly-CSharp` + Nautilus pre.56 后异常消失。**
+- **同时修**：`SetPdaGroupCategory(13, 24)` 是杂项/室内房间（应为 12/26）、`logger` 从未赋值、
+  `DontTrackList.txt` 实际在 `Assets/` 下、`Awake` 每步拆 try/catch、`SETTINGS` 兜底。
+- **教训**：`Awake` 里顺序执行多个注册且无保护，是"功能全没了"的高发模式；
+  枚举数字一律用枚举名；`MissingMethodException` 堆栈只有一帧时就是 JIT 链问题，重编译即可。
+
 ## SnapBuilder（2.4.0 → 2.4.2）
 
 - **现象**：建造能用但左上角一条提示都不显示；日志 30 条 `MissingMethodException`。

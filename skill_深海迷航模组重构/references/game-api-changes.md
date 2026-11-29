@@ -37,6 +37,28 @@
 | `uGUI_CraftingMenu.Node` | 私有嵌套类 |
 | `EscapePod.Awake` / `Builder.CreateGhost` / `PlaceTool.LateUpdate` 等 | private，`nameof()` 不可见 |
 
+## Nautilus pre.56 用 C# 11 `required` 成员
+
+`CustomPrefab.Info` 等成员带 `required` 修饰符。net472 项目继承它时编译器会要求
+`CompilerFeatureRequiredAttribute`，否则报 `CS0656 缺少编译器要求的成员`；派生类构造函数还必须标
+`[SetsRequiredMembers]`（否则 `CS9035 必须设置所需的成员`）。
+
+放一个 `RequiredMembersPolyfill.cs`（见 `templates/RequiredMembersPolyfill.cs`）：
+`CompilerFeatureRequiredAttribute`、`RequiredMemberAttribute`、`IsExternalInit`、
+`System.Diagnostics.CodeAnalysis.SetsRequiredMembersAttribute` 各一个最小实现。
+
+## 枚举值会变，别写死数字
+
+`(TechGroup)13` / `(TechCategory)24` 这种数值只在**作者当时的枚举**里成立。当前版本：
+
+| 枚举 | 值 |
+|---|---|
+| `TechGroup.InteriorModules` | **12**（13 已是 `Miscellaneous`） |
+| `TechCategory.InteriorModule` | **26**（24 已是 `InteriorRoom`） |
+
+ResourceMonitor 因此把蓝图放进了"杂项 → 室内房间"，玩家在"室内模块"里当然找不到。
+**一律写枚举名**；反编译产物里的 `(TechGroup)13` 要按当前枚举表核对。
+
 ## Nautilus 行为差异
 
 | 项 | 说明 |

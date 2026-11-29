@@ -30,8 +30,20 @@ s = re.sub(r'\(\((\w+(?:\.\w+)*)\)\(ref ([A-Za-z_][\w.]*)\)\)', r'\2', s)
 s = re.sub(r'\(\((\w+(?:\.\w+)*)\)\(object\)([A-Za-z_][\w.]*)\)', r'\2', s)
 ```
 
+**⚠️ 括号必须保留**：`Foo((Object)(object)x)` 里的 `((Object)` 第一个 `(` 就是**函数调用的左括号**。
+把 `((T)(object)x)` 直接替换成 `x` 会得到 `Foox`（ResourceMonitor 踩过，报 `DestroyImmediatecomponent`）。
+正确替换是 `(x)`：
+
+```python
+s = re.sub(r'\(\((\w+(?:\.\w+)*)\)\(object\)([A-Za-z_][\w.]*)\)', r'(\2)', s)
+s = re.sub(r'\(\((\w+(?:\.\w+)*)\)\(ref ([A-Za-z_][\w.]*)\)\)', r'(\2)', s)
+```
+
 **止损线**：正则跑完错误数不降反升（通常是语义错提前暴露），**不要继续在反编译产物上叠正则**，
 回去找作者源码或手工重写。
+
+**⚠️ 重置源码会覆盖 csproj**：`cp -r work/decompiled/* src/<模组>/` 会用 ilspycmd 生成的那份
+csproj 盖掉你写的（没有 `HintPath`）。改完 csproj 后不要再整目录复制；非要重置就把 csproj 先备份。
 
 ## 2. 语法错：`ILSpy` 的 `//IL_xxxx:` 注释与 `_002E`
 
