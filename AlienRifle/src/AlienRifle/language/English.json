@@ -1,0 +1,18 @@
+{
+  "AlienRifleWeapon": "Alien Rifle",
+  "Tooltip_AlienRifleWeapon": "An ancient weapon found in an alien facility.",
+  "AlienRifleWeaponMK2": "Alien Rifle MK2",
+  "Tooltip_AlienRifleWeaponMK2": "An ancient weapon re-tuned with precursor components. Charges 30% faster, uses 30% less energy and deals 30% more damage per shot.",
+  "AlienRifleWeaponMK3": "Alien Rifle MK3",
+  "Tooltip_AlienRifleWeaponMK3": "An ancient weapon overcharged with kyanite-clad ion power cells. Charges 60% faster, uses 60% less energy and deals 60% more damage per shot.",
+  "WorkbenchMenu_AlienRifle": "Weapons",
+  "AlienRifle_AimHint": "Press F to aim",
+  "AlienRifle": "Alien Rifle",
+  "AlienRifle_EncySuffix": "Despite this, it was possible to synthesise a blueprint for the rifle, but it will require a Stasis Rifle to use as a base.",
+  "RifleDamage": "RifleDamage",
+  "RifleEnergyCost": "RifleEnergyCost",
+  "AllowedBatteries": "AllowedBatteries",
+  "Damage per shot. Applies to every rifle variant.": "Damage per shot. Applies to every rifle variant.",
+  "Energy consumed per shot of the base rifle. MK2 costs 70% and MK3 costs 40% of this value.": "Energy consumed per shot of the base rifle. MK2 costs 70% and MK3 costs 40% of this value.",
+  "Comma separated TechType names the rifles accept as batteries. Single cell: Battery, PrecursorIonBattery. Power cells: PowerCell, PrecursorIonPowerCell.": "Comma separated TechType names the rifles accept as batteries. Single cell: Battery, PrecursorIonBattery. Power cells: PowerCell, PrecursorIonPowerCell."
+}

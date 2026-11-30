@@ -18,9 +18,10 @@
 | [SnapBuilder](SnapBuilder/) | 网格吸附建造，建造距离可调（不依赖 Nautilus） |
 | [ResourceMonitor](ResourceMonitor/) | 室内资源监视器屏幕，汇总并取用基地储物柜物品 |
 | [CustomizedStorage2](CustomizedStorage2/) | 背包 / 储物柜 / 载具储物尺寸可调 + 滚动界面（两个上游模组合并） |
+| [AlienRifle](AlienRifle/) | 可用的外星遗物步枪，新增 MK2 / MK3 升级线，全电池兼容 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor / CustomizedStorage2 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor / CustomizedStorage2 / AlienRifle 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
@@ -212,6 +213,23 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 合并采用**最小化改动**：AdvancedInventory 的代码原样搬入（用 `using` 别名指向合并后的插件类），
 只整合了插件入口、配置类、选项面板三处；GUID 沿用 CustomizedStorage2，旧配置直接读取。另补了 28 条中文选项、
 `Awake` 分步容错、`EnableScrolling` 开关，删了从未注册的 `YeetKnife` 死代码。
+
+---
+
+## AlienRifle
+
+把 QEP 玻璃柜里的**外星遗物步枪**变成可用武器：右键蓄力发射反射光束，`F` 切换瞄准（持枪时准星旁提示按 F）。
+扫描那把步枪解锁，工作台制造。本版新增 **MK2 / MK3** 两条升级线（蓄力 −30% / −60%、耗能 −30% / −60%、
+伤害 +30% / +60%），分别以离子青、蓝晶洋红配色和原版的橙色区分；三种型号都接受电池 / 离子电池 /
+动力电池 / 离子动力电池。
+
+**使用方式**：工作台 → 「枪械」标签页 → 三张蓝图（原版 / MK2 / MK3）。装过旧版直接覆盖，旧 `config.json` 会自动导入到 BepInEx cfg。
+
+**说明**：以上游 2.6.1 成品 DLL 为行为基线（作者 GitHub 上的源码比 DLL 旧，只作协程写法的参考）。修了工作台
+每次打开都报的 `duplicate id` 错误（上游手动加了两次节点）、prefab 注册时的 persistent parent 错误、
+退出游戏时的 NRE；**电池持久化改为只走游戏原版机制**——上游同时跑了文件存档和对象树两套，且
+`batteryModels` 只在 `Awake` 里设置，实体"先反序列化再激活"时会 NRE 并中断整棵对象树的恢复，
+这是「重载后电池不见」最可能的根因。
 
 ---
 

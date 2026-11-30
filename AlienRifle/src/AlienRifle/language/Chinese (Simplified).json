@@ -1,0 +1,18 @@
+{
+  "AlienRifleWeapon": "外星步枪",
+  "Tooltip_AlienRifleWeapon": "在一处外星设施里发现的古代武器。",
+  "AlienRifleWeaponMK2": "外星步枪 MK2",
+  "Tooltip_AlienRifleWeaponMK2": "用先驱者组件重新调校的古代武器。蓄力时间缩短 30%，每次射击能耗降低 30%，伤害提升 30%。",
+  "AlienRifleWeaponMK3": "外星步枪 MK3",
+  "Tooltip_AlienRifleWeaponMK3": "用蓝晶石包覆的离子动力电池过载驱动的古代武器。蓄力时间缩短 60%，每次射击能耗降低 60%，伤害提升 60%。",
+  "WorkbenchMenu_AlienRifle": "枪械",
+  "AlienRifle_AimHint": "按 F 瞄准",
+  "AlienRifle": "外星步枪",
+  "AlienRifle_EncySuffix": "尽管如此，仍然可以合成出这把步枪的蓝图，但需要以一把静态步枪为基础。",
+  "RifleDamage": "单发伤害",
+  "RifleEnergyCost": "单次射击耗能",
+  "AllowedBatteries": "兼容电池",
+  "Damage per shot. Applies to every rifle variant.": "每次射击造成的伤害，对所有型号生效。",
+  "Energy consumed per shot of the base rifle. MK2 costs 70% and MK3 costs 40% of this value.": "原版步枪每次射击消耗的能量。MK2 为该值的 70%，MK3 为 40%。",
+  "Comma separated TechType names the rifles accept as batteries. Single cell: Battery, PrecursorIonBattery. Power cells: PowerCell, PrecursorIonPowerCell.": "步枪可装载的电池（TechType 名称，英文逗号分隔）。电池：Battery、PrecursorIonBattery；动力电池：PowerCell、PrecursorIonPowerCell。"
+}

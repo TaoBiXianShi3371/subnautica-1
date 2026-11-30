@@ -120,6 +120,54 @@
 - **同时**：用户要"行数上限 +10、默认值 +2" → 尺寸滑块 1~12 改 1~22、默认全 +2、`MaxRows` 默认 8→10。
   **旧 cfg 里存着旧默认值，代码改默认值不覆盖它** → 备份后删除 `BepInEx/config/CustomizedStorage2/config.json`。
 
+## AlienRifle（2.6.1 → 2.7.0，加 MK2 / MK3 升级线）
+
+- **源码比 DLL 旧**：作者 GitHub（`AlienRifle3`，2024-01）没有 `config.json` / `SetUnlock` / `OnDisable`，DLL 是 2025-06
+  编译的 → 仍以 DLL 为基线，GitHub 源码只当协程状态的"原文"参考。先对 **csproj 版本 vs BepInPlugin 版本 vs 编译时间**。
+- **`PrefabInfo` 是 `record struct`**：写 `if (Info != null) return;` 做"只初始化一次"→ **恒为 true**，`CreateInfo()` 直接返回，
+  三个 `Info` 全是 `default`。日志特征：紧跟插件日志出现 `Nautilus ... PrefabInfo { ClassID = , PrefabFileName = ,
+  TechType = None }`，每个 CustomPrefab 恰好 **3 条 "must contain valid class ID"**（三个 Gadget 构造）**+ 1 条 "does not
+  contain a class ID"**（`Register`），且 prefab 工厂协程一次都没跑。**值类型判"已初始化"一律看字段**
+  （`string.IsNullOrEmpty(Info.ClassID)`），绝不和 null 比。
+- **publicized 一把抓**（上游用 publicized 编译，真实程序集全报 CS0122/CS1061/CS0117）：`PlayerTool.energyMixin`
+  / `PlayerTool.OnDestroy` 是 protected → `protected override` + `base.Awake()` 自己 GetComponent；`Player.main.armsController.animator`
+  → `Player.main.playerAnimator`（public）；`PropulsionCannon.bannedTech` → `FieldInfo.GetValue(null)`；`Language.strings`
+  → `FieldInfo`；`PDAScanner.Unlock` / `EntryData` → 字符串 + 嵌套类型 `PDAScanner.EntryData`；`SaveUtils` 是 Nautilus 的
+  转发 → 直接 `SaveLoadManager.GetTemporarySavePath()`；`JsonUtility` 要引用 `UnityEngine.JSONSerializeModule`。
+- **Nautilus `CraftingGadget.Register()` 自动 `AddCraftingNode`**：上游再手动加一次 → 工作台每次打开报
+  `Prevented attempt to add node with duplicate id`。加 tab 后配方用 `WithStepsToFabricatorTab(外层 tab, 子 tab)` 做**三层**；
+  `AddTabNode(..., sprite, params stepsToTab)` 的 `stepsToTab` 是父路径，**先加父 tab 再加子 tab**（按调用顺序入列表）。
+  tab 的 tooltip key = `<CraftTree 名>Menu_<tab id>`，图标 key = `<CraftTree 名>_<tab id>`。
+- **电池"重载后消失"的真根因（翻存档实锤）**：`scene-objects.bin` 里有枪、**没有** `PrecursorIonBattery`。上游把
+  `EnergyMixin.storageRoot`（`ChildObjectIdentifier`）放在 `RifleMesh/Battery`，而 `ProtobufSerializer.GetParentId()`
+  **只往上看一层父物体且要求它带 `UniqueIdentifier`**（`RifleMesh` 没有）→ 序列化 `Parent = null`；反序列化
+  `ChildObjectIdentifier.ShouldMergeObject()=true` → `FindChildObject(null)` → 建 **"MISSING PARENT OBJECT"** 并把 `Id`
+  赋给它 → 电池挂到临时物体上 60 秒后销毁。上游用一个旁路 `.dat` 文件硬撑着。**规则**：`storageRoot` 必须是
+  **根物体的直接子节点**（原版工具都是这样）；`ChildObjectIdentifier.ClassId` 是 `[SerializeField]` 但**首次访问才生成
+  GUID**，运行时新建的节点必须**显式 pin 一个固定 ClassId**，否则存档里的值永远匹配不上新实例；`Id` 不序列化、每实例独立。
+  另：背包/世界里的物品 GO 多数时候是 **inactive** 的，`Awake` 不会跑，`batteryModels` 这类要在 prefab 工厂末尾显式
+  `rifle.Awake()`（完整 override 版）让模板先就绪。
+- **游戏存档目录的真相**：加载 = 先把 slot **复制到** `TempSave/tmpXXXX` 再从那里读；存档 = 写临时目录再按
+  `lastWriteTime > lastSaveTime` 分三组上传（新写 / 待删 / 不动）。`Nautilus SaveUtils.GetCurrentSaveDataDir()` 就是
+  `SaveLoadManager.GetTemporarySavePath()`——**指向临时副本**。要删 slot 里的正式文件只能在**存档期间**
+  （`OnProtoSerialize`）写 `<相对路径>.deleted` 标记（`SaveLoadManager.GetDeleteMetaFileName`），别的时间写会被分到"不动"组。
+- **给已有物品新增 TechType 时老存档永远看不到**：`SetUnlock` 只是把新 TechType 挂进 `AnalysisTech` 表，游戏**只在
+  `PDAScanner.Unlock → KnownTech.Add` 的那一刻**查这张表；已扫描过的遗物不会再触发。工作台 `uGUI_CraftingMenu.UpdateTree`
+  对 craft 节点过 `Filter(techType)`，**Expand 节点没有可见子节点就整个不显示**——表现为"新蓝图和它的标签页一起消失"，
+  且日志**一条错都没有**。修：`[HarmonyPatch(typeof(PDAScanner), "Deserialize")]` 后缀里解锁（**别用 `KnownTech.Initialize`**——
+  它只在首帧跑，存档里的 `knownTech` 是之后 `KnownTech.Deserialize` 才恢复的，时机太早；`PDAScanner.Deserialize` 在
+  `Player.OnProtoDeserialize` 里排在 `KnownTech.Deserialize` 之后，两个状态都已就绪）。条件放宽为"遗物已扫描 或 上一级已解锁"，
+  因为老存档可能是 EasyCraft 绕过蓝图直接造出来的、`knownTech` 里根本没上一级。
+- **Nautilus prefab 工厂是懒执行的**：日志里只有被实际请求过的 prefab 才有 `Building …`；没人造过的新物品**没有工厂日志是正常的**，
+  不要当成注册失败。
+- **"多个型号共用一个 bundle prefab"**：每个变体必须 `Instantiate` 自己一份再改 ClassId / 材质；普通 C# 类的字段
+  （如 `variant`）**不会随 `Instantiate` 复制**，实例要用 `PrefabIdentifier.ClassId` 反查。
+- **橙色乘 tint 变不成青色**（R 高 B 低，乘法只能压暗）：改色要 `SetColor("_Color", 目标色 * 原 _Color 最大通道)` 保亮度换色相，
+  再设 `_GlowColor` / `_EmissionColor` 同色。图标同理：只替换"橙色像素"（`r>120 && r-b>=60`）的色相，灰 / 白 / 指示灯不动。
+- **本机没有 PIL / System.Drawing（`Add-Type` 被拦）**：图标用 `zlib + struct` 直接读写 PNG（`work/gen_icons.py`，含 filter 0-4 反滤波）。
+- **CNR 的 `Missing language line: <程序集名>`**：`ModNameLocalizer` 按程序集名到 sibling 的 `language/` 里查署名 → 语言包放约定目录
+  `language/` 并加一条 `"AlienRifle": "…"` 即消。
+
 ## FCS 系列（6 插件）
 
 - 隐藏 Buildable：`Spawnable.HiddenFromBuildMenu` → `Patch()` 跳过 `WithPdaGroupCategory` / `SetBuildable(true)`。
