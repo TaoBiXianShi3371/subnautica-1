@@ -165,6 +165,18 @@
 - **橙色乘 tint 变不成青色**（R 高 B 低，乘法只能压暗）：改色要 `SetColor("_Color", 目标色 * 原 _Color 最大通道)` 保亮度换色相，
   再设 `_GlowColor` / `_EmissionColor` 同色。图标同理：只替换"橙色像素"（`r>120 && r-b>=60`）的色相，灰 / 白 / 指示灯不动。
 - **本机没有 PIL / System.Drawing（`Add-Type` 被拦）**：图标用 `zlib + struct` 直接读写 PNG（`work/gen_icons.py`，含 filter 0-4 反滤波）。
+
+## LaserCannon（2.2 → 2.4.0，加 MK2 / MK3 升级线 + 上级标签「激光」）
+
+- **升级配方吃下一级 TechType，但注册是异步的**：MK2 配方要 `原版.TechType`、MK3 要 `MK2.TechType`，而 `Patch()` 走
+  `CoroutineHost.StartCoroutine`。若按"建一个 `Patch` 一个"的顺序，在 `GetRecipe()` 被调用的那一刻下一级 TechType 可能还是 `None`
+  → 配方缺料。**先 `new` 出全部型号并立刻 `variant.TechType = prefab.Info.TechType`**（`PrefabInfo.WithTechType` 在构造时就
+  `EnumHandler.AddEntry`，TechType 当场有效），再逐个 `Patch()`。
+- **图标换色保渐变**：原版图标是"黄亮尖 → 红暗底"的渐变光束，若用 `lum = r/255`（AlienRifle 单色身体的写法）会把渐变压平。
+  改用**感知亮度** `lum = 0.299R + 0.587G + 0.114B`，再**归一化到最亮暖色像素**（`k = lum/maxLum`），`目标色 × k` —— 亮尖映射到
+  满色、暗底等比变暗，渐变与扫描线纹理都保留。
+- 载具升级控制台的树是 `CraftTree.Type.SeamothUpgrades`（枚举值 6，不是 `Workbench`）；上级标签 key 仍是
+  `<CraftTree 名>Menu_<tab id>`（`SeamothUpgradesMenu_Laser`）、图标 key `<CraftTree 名>_<tab id>`，通用规则不变。
 - **CNR 的 `Missing language line: <程序集名>`**：`ModNameLocalizer` 按程序集名到 sibling 的 `language/` 里查署名 → 语言包放约定目录
   `language/` 并加一条 `"AlienRifle": "…"` 即消。
 

@@ -20,9 +20,10 @@
 | [CustomizedStorage2](CustomizedStorage2/) | 背包 / 储物柜 / 载具储物尺寸可调 + 滚动界面（两个上游模组合并） |
 | [AlienRifle](AlienRifle/) | 可用的外星遗物步枪，新增 MK2 / MK3 升级线，全电池兼容 |
 | [CyclopsLaserCannon](CyclopsLaserCannon/) | 独眼巨人号激光炮模块，修复卡在炮塔视角退不出来 |
+| [LaserCannon](LaserCannon/) | 海蛾号激光炮模块，修复模块与蓝图"时有时无" |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor / CustomizedStorage2 / AlienRifle / CyclopsLaserCannon 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor / CustomizedStorage2 / AlienRifle / CyclopsLaserCannon / LaserCannon 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
@@ -247,6 +248,24 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 `ExitCamera`，相机控制一直是禁用的；现在这三个路径都会强制退出，外加每帧保险。另外修了制造器标题
 显示原始 ID、老存档拿不到蓝图（早扫过步枪的存档读档时补解锁）、退出游戏 NRE，砍掉约 1900 行零引用死代码
 （旧 IMGUI 配置窗口 + 控制台命令框架 + config.txt 解析器）。图标沿用上游原版。
+
+## LaserCannon
+
+海蛾号升级模块：装上后用快速槽键选中、按住左键从两侧鱼雷管发射激光，能烧敌人、砸碎矿块。
+
+**使用方式**：载具升级控制台 →「激光」标签 → 原版 / MK2 / MK3 → 插进海蛾号模块槽 → 驾驶时选中并按住左键。
+中文自动生效（外置 `language/*.json`）；只打敌对目标、原版模块的光束颜色在 BepInEx 配置或游戏内「选项 → 模组」里调
+（伤害不再作为选项，原版固定 50）。
+
+**说明**：以上游 2.2 成品 DLL 为基线重建，0 错误 0 警告。修了评论区反馈的**「模块和蓝图时有时无」**：
+蓝图解锁挂在早就分析过的 `BaseUpgradeConsole` 上（老存档永不补发，配方整条从制造器消失）→ 读档自愈补解锁；
+显示名称取自 `config.txt` 的空语言段（制造器标题退化成原始 ID）→ 外置语言包 + BepInEx 配置；
+控制组件只在模块变更事件里创建且槽位默认 0 → 改为默认 -1 并在 `OnEnable` 重扫槽位。
+另外修了光束颜色选项回落成绿色、退出游戏 NRE、异步光束 null，砍掉约 1000 行零引用死代码。
+
+本版新增 **MK2 / MK3** 两条升级线（伤害 +30% / +60%，能耗 −30% / −60%，图标青 / 洋红），三个型号收进
+载具升级控制台的新标签「激光」下；开火改为单发模型（点一下 = 一整发光束，按住按固定节奏连发，间隔 0.8s / 光束 0.6s），
+光束颜色由选项统一配置。
 
 ---
 

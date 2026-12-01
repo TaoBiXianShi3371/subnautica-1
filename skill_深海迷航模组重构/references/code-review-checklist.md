@@ -28,6 +28,10 @@
 - [ ] 任何"蓝图挂在扫描某个原版物品上"的模组，老存档都要补解锁：`PDAScanner.Deserialize` 后缀里
       `PDAScanner.ContainsCompleteEntry(被扫描物)` → `KnownTech.Add(新 TechType, false)`。
       日志线索：`EasyCraft Craft <TechType>` 说明玩家根本没有蓝图。
+- [ ] **一物多型号（原版 + MK2/MK3，共用同一 prefab 类）时，升级配方要吃下一级 TechType**：别在
+      `PostPatch` 里回填 TechType 去喂配方——`Patch()` 走 `CoroutineHost.StartCoroutine`，执行时序不定。
+      正确做法是**先把所有型号 `new` 出来**，立刻 `variant.TechType = prefab.Info.TechType`
+      （`PrefabInfo.WithTechType` 构造时就 `EnumHandler.AddEntry`，TechType 当场有效），**全部建好再逐个 `Patch()`**。
 
 ## 3. 工作台 / 标签页
 
