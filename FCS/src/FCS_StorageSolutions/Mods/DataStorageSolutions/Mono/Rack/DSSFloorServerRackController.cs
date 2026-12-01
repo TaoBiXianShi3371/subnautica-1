@@ -22,6 +22,11 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Rack
         {
             base.Save(newSaveData, serializer);
 
+            // base.Save returns early for a rack that is not initialized or constructed, and then
+            // SavedData and _colorManager are null. Carrying on would throw and abort the whole DSS save
+            // (seen in a test save: the antenna's save loop died on a floor rack).
+            if (SavedData == null || _colorManager == null) return;
+
             SavedData.ID = GetPrefabID();
             SavedData.ColorTemplate = _colorManager.SaveTemplate();
             newSaveData.DSSFloorServerRackDataEntries.Add(SavedData);

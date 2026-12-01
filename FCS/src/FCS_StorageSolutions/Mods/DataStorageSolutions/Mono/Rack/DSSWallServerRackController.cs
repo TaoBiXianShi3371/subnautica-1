@@ -20,6 +20,9 @@ namespace FCS_StorageSolutions.Mods.DataStorageSolutions.Mono.Rack
         {
             base.Save(newSaveData, serializer);
 
+            // See DSSFloorServerRackController.Save: an uninitialized rack has no SavedData/_colorManager.
+            if (SavedData == null || _colorManager == null) return;
+
             SavedData.ID = GetPrefabID();
             SavedData.ColorTemplate = _colorManager.SaveTemplate();
             newSaveData.DSSWallServerRackDataEntries.Add(SavedData);
