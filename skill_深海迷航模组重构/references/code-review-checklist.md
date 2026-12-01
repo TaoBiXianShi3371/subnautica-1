@@ -25,6 +25,9 @@
 - [ ] Nautilus 的 `CraftingGadget.Register()` **自动** `AddCraftingNode`，别再手动加 → 否则工作台每次打开
       刷 `Prevented attempt to add node with duplicate id`。
 - [ ] Nautilus prefab 工厂是**懒执行**的：没人造过的物品没有 `Building …` 日志是正常的，不要当成注册失败。
+- [ ] 任何"蓝图挂在扫描某个原版物品上"的模组，老存档都要补解锁：`PDAScanner.Deserialize` 后缀里
+      `PDAScanner.ContainsCompleteEntry(被扫描物)` → `KnownTech.Add(新 TechType, false)`。
+      日志线索：`EasyCraft Craft <TechType>` 说明玩家根本没有蓝图。
 
 ## 3. 工作台 / 标签页
 
@@ -65,6 +68,11 @@
 - [ ] 直接经 `Language.main.Get` / `HandReticle.SetText(translate:true)` 用的 key，**English 行也要有一条**
       （`LanguageHandler.SetLanguageLine(key, english, "English")`），否则英文玩家看到的是 key 本身。
 - [ ] 语言包放 `language/`，程序集名（如 `AlienRifle`）也加一条，CNR 的蓝图署名汉化靠它。
+- [ ] 制造器标题 / PDA 按 **TechType 名 = ClassID** 查 `Language`，Nautilus 只登记 English 行 → 每个语言 json 都要带
+      `"<ClassID>"` 与 `"Tooltip_<ClassID>"`，否则标题是原始 ID（CNR 的 `Missing language line: <ClassID>` 是前兆）。
+      传给 `CustomPrefab(classId, name, …)` 的必须是英文原文。
+- [ ] 插件 Awake 时语言行还不可用：`ModOptions` 的条目别在构造函数里翻译（拿到的是 key）；`OptionItem.Label` 只读 →
+      重写 `BuildModOptions`，每次构建时 `RemoveItem` + `AddItem` 重建。
 
 ## 7. Unity 生命周期
 
@@ -75,11 +83,16 @@
 - [ ] `HandReticle` 每帧 `LateUpdate` 渲染 `textHand` 后**清空**它 → 提示要在 `Update` 里每帧重设；
       渐隐直接改 `HandReticle.main.compTextHand.alpha`（TMP 顶点透明度，`UpdateText` 不动它）。
 - [ ] 每帧 `Update` 里访问 `Player.main.IsInBase()` 等：背包里的物品也会跑，先判 `usingPlayer == null && charge <= 0 && heat <= 0` 早退。
+- [ ] 进入某种相机 / 控制模式的模组：退出路径要列全（玩家模式变化、载具变化、`OnDestroy`、每帧保险），
+      退出方法 public + 幂等 + 判空。
 
 ## 8. 打包 / 交付
 
 - [ ] 插件目录只放 `DLL + Assets + language + LICENSE(+运行库)`，不放 `Configurations/*.json`；
       旧版遗留的 `config.json` 一次性导入 cfg 后删除。
+- [ ] `**/decompiled/`、`**/work/original/` 在 .gitignore 里：csproj 编译 / 复制的任何文件都必须在 `src/` 下，
+      否则克隆后编不了。`git status --short --ignored` 核对。
 - [ ] `English.json` / 语言 key 数量一致（脚本比对 `missing_in_zh` / `missing_in_en` 必须为空）。
-- [ ] 源码里 **0 个中文字符串**（`grep -rnP "[\x{4e00}-\x{9fff}]" src --include=*.cs`）。
+- [ ] 源码里 **0 个中文字符串**（`grep -rnP "[\x{4e00}-\x{9fff}]" src --include=*.cs`；rg 默认跳过被 ignore 的目录，要显式指定 `src/`）。
+- [ ] 图标：矢量源 + 无头 Edge 渲染成透明 PNG；先给用户对照预览页（盖在用户截图上 + 原尺寸并排），**选定后再替换**。
 - [ ] `release/` 只放成品 zip，符号 `MD5` 与游戏目录一致。

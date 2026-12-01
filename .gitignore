@@ -24,6 +24,8 @@ desktop.ini
 
 # 反编译参考代码（第三方版权，不入库）
 **/decompiled/
+**/decompiled_raw/
+**/ghsrc/
 
 # 本地项目配置与记忆
 .workbuddy/

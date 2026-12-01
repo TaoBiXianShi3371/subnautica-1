@@ -19,9 +19,10 @@
 | [ResourceMonitor](ResourceMonitor/) | 室内资源监视器屏幕，汇总并取用基地储物柜物品 |
 | [CustomizedStorage2](CustomizedStorage2/) | 背包 / 储物柜 / 载具储物尺寸可调 + 滚动界面（两个上游模组合并） |
 | [AlienRifle](AlienRifle/) | 可用的外星遗物步枪，新增 MK2 / MK3 升级线，全电池兼容 |
+| [CyclopsLaserCannon](CyclopsLaserCannon/) | 独眼巨人号激光炮模块，修复卡在炮塔视角退不出来 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor / CustomizedStorage2 / AlienRifle 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
+> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor / CustomizedStorage2 / AlienRifle / CyclopsLaserCannon 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
 > SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
 
 ---
@@ -230,6 +231,22 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 退出游戏时的 NRE；**电池持久化改为只走游戏原版机制**——上游同时跑了文件存档和对象树两套，且
 `batteryModels` 只在 `Awake` 里设置，实体"先反序列化再激活"时会 NRE 并中断整棵对象树的恢复，
 这是「重载后电池不见」最可能的根因。
+
+---
+
+## CyclopsLaserCannon
+
+把独眼巨人号变成武装潜艇：**激光炮模块**插进升级控制台，驾驶时点右侧炮塔按钮进入炮塔视角
+（左键开火、E/Esc 退出），用先驱者科技轰碎资源与生物。
+
+**使用方式**：独眼巨人号制造机制造模块（需先分析外星步枪）→ 插入升级控制台 → 驾驶时点炮塔按钮。
+中文自动生效（外置 `language/*.json`）；只打敌对目标 / 伤害 / 音效音量在 BepInEx 配置或游戏内「选项 → 模组」里调。
+
+**说明**：以上游 2.4 成品 DLL 为基线重建（作者 GitHub 上是 SMLHelper 旧版，结构完全不同），0 错误 0 警告。
+修了评论区反馈的**「卡在激光视角退不出来」**——玩家在炮塔视角下直接离开驾驶位或潜艇时，上游从不调用
+`ExitCamera`，相机控制一直是禁用的；现在这三个路径都会强制退出，外加每帧保险。另外修了制造器标题
+显示原始 ID、老存档拿不到蓝图（早扫过步枪的存档读档时补解锁）、退出游戏 NRE，砍掉约 1900 行零引用死代码
+（旧 IMGUI 配置窗口 + 控制台命令框架 + config.txt 解析器）。图标沿用上游原版。
 
 ---
 

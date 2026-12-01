@@ -168,6 +168,32 @@
 - **CNR 的 `Missing language line: <程序集名>`**：`ModNameLocalizer` 按程序集名到 sibling 的 `language/` 里查署名 → 语言包放约定目录
   `language/` 并加一条 `"AlienRifle": "…"` 即消。
 
+## CyclopsLaserCannon（2.4 → 2.5.0）
+
+- **"卡在激光视角退不出来"（评论区）**：`OnPlayerModeChanged` 只记 `isPiloting` 标记，从不 `ExitCamera()`。玩家在炮塔视角下
+  直接按 E/F 离开驾驶位、下船或退出 → `MainCameraControl.enabled` 一直是 false、`SNCameraRoot` 还挂在炮塔下。任何"进入某种
+  相机 / 控制模式"的模组都要把**所有**退出路径列全：驾驶位变化、`currentSubChangedEvent`、`OnDestroy`、每帧保险；退出方法
+  必须 public + 幂等 + 判空（原 private，重入会把 parent 设错）。
+- **`InputHandlerStack` 语义**：`Update` 里 `HandleInput()` 返回 false 会自动 `Pop()`；`Pop()` 是 private、`Pop(GameObject)` 走
+  Wrapper 比较会 mismatch → **不要手动出栈**，只恢复相机状态让栈自己清理。
+- **制造器标题显示原始 ID `CyclopsLaserCannonModule`**：游戏按 TechType 名（= ClassID）查 `Language`，Nautilus `AddTechType`
+  只登记 English 行 → 其他语言的 json 必须带 `"<ClassID>"` 和 `"Tooltip_<ClassID>"`（CNR 先报 `Missing language line: <ClassID>`）。
+  传给 `CustomPrefab(classId, displayName, …)` 的名字必须是**英文原文**：Nautilus 不看当前语言，一律存成 English 行。
+- **选项页标签恒为英文**：插件 Awake 时 `Language.main` 还是 null、Nautilus 的语言行要等游戏加载语言后才生效，构造函数里
+  `Translate` 拿到的是 key；`OptionItem.Label` 只读 → 重写 `BuildModOptions`，每次画 Mods 页时 `RemoveItem` + `AddItem`
+  按当前语言和当前配置值重建。
+- **上游 `config.txt` 语言段**（33 个语言建空段、只查段存在不查值 → 中文 UI 全空白；非英文译文硬编码在 C# 里）：整套换掉——
+  设置进 BepInEx `ConfigFile`（`Settings.cs`），文本进 `language/*.json`，`Common.ConfigurationParser` 整个目录和
+  `CannonConfig.cs` 不进源码树。
+- **csproj 编译 `work/decompiled/**`，而 `**/decompiled/` 在 .gitignore 里**：本机能编、克隆下来编不了（`**/work/original/`
+  同理，Assets 也不在里面）。迁移完成后**编译中的文件和素材必须搬进 `src/`**，用 `git status --short --ignored` 核对。
+- **图标重绘不走 PIL**：SVG 源 + 无头 Edge 渲染：`msedge --headless=new --default-background-color=00000000
+  --window-size=W,H --screenshot=out.png file.html`（`--user-data-dir` 指到临时目录，body `background:transparent`），
+  输出 RGBA PNG、边缘抗锯齿；同一管线还能给预览页截图自查。制造器槽位本身画蓝圆 → 图标要**透明底**（上游自带蓝底所以
+  又平又暗）；驾驶舱全息按钮是整张面板（渐变 + 点阵 + 亮边）一起画，颜色对齐旁边原版按钮（偏浅偏透的青蓝，饱和了就突兀）。
+- **inline `python -c` 里 import PIL 被沙箱拦**（本机本来就没装）：读图用 ViewImage，像素级读写用 `zlib + struct`
+  （见 AlienRifle），被拦的命令不要换写法硬试同一条。
+
 ## FCS 系列（6 插件）
 
 - 隐藏 Buildable：`Spawnable.HiddenFromBuildMenu` → `Patch()` 跳过 `WithPdaGroupCategory` / `SetBuildable(true)`。
