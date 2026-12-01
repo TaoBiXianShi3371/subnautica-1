@@ -14,6 +14,7 @@
 | 日志 | `<游戏目录>\BepInEx\LogOutput.log` | 每次启动覆写 |
 | Unity 日志 | `%USERPROFILE%\AppData\LocalLow\Unknown Worlds\Subnautica\Player.log` | **硬崩（StackOverflow、原生崩溃）时比 BepInEx 日志多几行**，末尾停在崩溃前最后一行 |
 | 工具 | `D:\TOOL`（`dotnet`、`ilspycmd`） | .NET SDK 与 ILSpy 8.2 |
+| Python | `D:\CODE\python\python.exe` | 3.15 + pip；**没有 PIL / numpy / requests**。图像走无头浏览器或 `zlib+struct` |
 | 仓库 | `<仓库根>`（monorepo） | 一个系列一个目录 |
 
 ## 构建命令

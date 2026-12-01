@@ -57,7 +57,7 @@ description: 《深海迷航》(Subnautica) BepInEx 模组的反编译重构、�
 | 文件 | 内容 | 什么时候看 |
 |---|---|---|
 | `references/workflow.md` | 10 步流程的逐条命令、日志排查清单、验证标准 | 每个模组开始时 |
-| `references/decompile-normalization.md` | 反编译产物归一化：`((T)(ref x))`、`op_Implicit`、嵌套类型、`nameof`、`BepInDependency` 丢参数…… | 编译报错时逐类查 |
+| `references/decompile-normalization.md` | 反编译产物归一化：`((T)(ref x))`、`op_Implicit`、嵌套类型、`nameof`、`BepInDependency` 丢参数；**§15 是 60+ 文件大模组的分波分诊顺序**（262→0 实战） | 编译报错时逐类查 |
 | `references/publicized-access.md` | 上游用 publicized 程序集直接访问私有成员 → `AccessTools` 映射表，含 `static class`/`List<T>`/ref 的各种坑 | CS0117/CS0122/CS1061 时 |
 | `references/harmony-pitfalls.md` | 补丁目标有重载、`PatchAll` 无保护、`ref` 写回不可靠、`Prepare` 保护、`HarmonyWrapSafe` | 写/改补丁时 |
 | `references/game-api-changes.md` | 当前游戏版本相对旧模组的 API 变更（`uGUI.GetDisplayTextForBinding` 没了、`ModKeybindOption` 删了……） | `MissingMethodException`/`TypeLoadException` 时 |
@@ -67,7 +67,7 @@ description: 《深海迷航》(Subnautica) BepInEx 模组的反编译重构、�
 | `references/config-and-mods-options.md` | 配置系统（BepInEx `ConfigFile` / Nautilus `ConfigFile`）与 Mods 选项注册 | 加配置项时 |
 | `references/delivery.md` | 交付结构、打包、README、提交、release 规则、隐私红线 | 收尾阶段 |
 | `references/merging-mods.md` | 两个模组合并成一个：可行性判定表、最小化搬运清单、必做的四个保护 | 用户说"合并"/"少一个模组"时 |
-| `references/bug-casebook.md` | 12 个系列各一条经典 bug：现象 → 根因 → 修法 | 遇到相似现象时翻 |
+| `references/bug-casebook.md` | 14 个系列各一条经典 bug：现象 → 根因 → 修法 | 遇到相似现象时翻 |
 | `references/code-review-checklist.md` | **收尾自查清单**：值类型判空、解锁时机、标签页隐藏、`storageRoot`、存档目录、publicized、生命周期 —— 全是日志里查不到的静默失败 | 每个模组收尾前必过 |
 | `templates/` | csproj、package.py、PrivateAccess/GameAccess、Localization、OptionsLocalization、README 骨架 | 建项目时复制 |
 

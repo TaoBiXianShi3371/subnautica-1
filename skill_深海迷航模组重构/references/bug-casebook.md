@@ -194,6 +194,12 @@
 - **inline `python -c` 里 import PIL 被沙箱拦**（本机本来就没装）：读图用 ViewImage，像素级读写用 `zlib + struct`
   （见 AlienRifle），被拦的命令不要换写法硬试同一条。
 
+- **图标**：矢量重绘（SVG 源 + 无头 Edge 渲染透明 PNG）做得出来，也出了"盖在用户截图上"的对照页，
+  但用户最终选择**沿用上游原版位图**。做对的一件事是**先预览再替换**——没有任何文件被误换，删管线即可收场。
+  教训：对"画风"的判断是用户的，不是"边缘更干净"就更对。
+- **编译期错误链**（262 → 0，分波顺序 + 四类非归一化错误 + ILSpy 丢 `CraftTree.Type` / `HandleFunction`
+  外层限定）见 `decompile-normalization.md` §15。
+
 ## FCS 系列（6 插件）
 
 - 隐藏 Buildable：`Spawnable.HiddenFromBuildMenu` → `Patch()` 跳过 `WithPdaGroupCategory` / `SetBuildable(true)`。
@@ -203,3 +209,8 @@
 - 无人机无限进出：工作站自带停机坪不能作为送货目的地。
 - 购买无反应：`FcsLegacy.Invoke` 返回 `dynamic` 塞 `List<Vector2int>.Add`。
 - 卡在光敏警告页：`GameInput.Initialize` 后缀里调静态 API。
+- **存档 NRE（FCS_StorageSolutions）**：`DSSRackBase.Save` 对未初始化 / 未建成的机架**提前 `return`**
+  （不创建 `SavedData`），而派生类 Floor / Wall `ServerRackController.Save` 在 `base.Save` 之后**无条件**读
+  `SavedData` / `_colorManager` → NRE，并**中断整个 DSS 存档循环**（栈：`DSSAntennaController.OnProtoSerialize
+  → Mod.Save → DSSFloorServerRackController.Save`）。规则：派生类重写 `Save` / `Initialize` 时，基类可能
+  早退并把字段留空，派生部分必须判空。

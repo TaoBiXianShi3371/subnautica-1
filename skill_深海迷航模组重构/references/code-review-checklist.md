@@ -51,6 +51,8 @@
 - [ ] `JsonUtility.FromJson<T>` 的 `T` 必须标 `[Serializable]`，否则**静默返回全默认值**。
 - [ ] `Instantiate` **不复制**非 Unity 序列化字段：普通 C# 类字段、没有 `[SerializeField]` 的私有字段都不跟过去。
       需要在实例间传递的配置，用 `PrefabIdentifier.ClassId` 反查或 Unity 可序列化字段。
+- [ ] 派生类重写 `Save` / `Initialize` 时，**基类可能提前 return**（如"未初始化 / 未建成"就不建 `SavedData`），
+      派生部分必须判空，否则一个未建成的机架就能中断整个存档循环。
 
 ## 5. publicized 成员（真实程序集编译时）
 

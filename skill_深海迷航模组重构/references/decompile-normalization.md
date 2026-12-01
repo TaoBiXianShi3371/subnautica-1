@@ -216,6 +216,52 @@ GUID 必须和上游一致（cfg 文件名、依赖、存档数据都挂在它�
 csproj 会被 IDE/外部工具还原成初始版本（`<Reference Include="X" />` 无 `HintPath`）。
 **改完 csproj 立刻编译验证**，别攒着。
 
+## 15. 大批量错误的分诊顺序（62 文件 / 5867 行实战）
+
+反编译 60+ 文件的大模组，第一次编译会报**几百条**错。别一条条读：错误是**分波**的，后面几波被前面
+的挡住了。按下面顺序推，CyclopsLaserCannon 的实测曲线是 **262 → 4 → 36 → 142 → 164 → 96 → 54 → 18 → 0**，
+每步只做一类事：
+
+1. **先跑归一化正则**（§1）。`((T)(ref v))` / `op_Implicit` / `_002Ector` 一次消掉九成语法错（262 → 4）。
+2. **再按 CS 码分组**，一次只修一类：
+   `dotnet build ... | grep "error CS" | sed 's/.*error //' | awk '{print $1}' | sort | uniq -c | sort -rn`
+   最常见的两类：`CS0104 Object 不明确`（一个 `using Object = UnityEngine.Object;` 解决一片）、
+   `CS1620 ref/out 不匹配`（ILSpy 把 `out` 写成 `ref`）。
+3. **先砍死代码再看错误**：零引用的旧 UI / 命令框架 / 未用 helper 会贡献大量错误。先按引用确认
+   （`grep -rl "\b符号\b" --include=*.cs`），把整类文件排除，164 → 96；省下的修复量比修复本身大。
+4. **缺的是程序集引用，不是代码**：`CS0246 找不到 IMGUIUtility / Input / AsyncOperationHandle /
+   TextMeshProUGUI` → 补 `UnityEngine.IMGUIModule`、`UnityEngine.InputLegacyModule`、
+   `Unity.Addressables` + `Unity.ResourceManager`、`Unity.TextMeshPro`。别去改代码。
+5. **剩下才是语义错**，见下。
+
+### 这轮碰到的四类"非归一化"错误
+
+- **CS1620 参数必须用 `out`**：ILSpy 把 `out` 写成 `ref`（`float.TryParse(s, ref result)`），
+  报错行把 `ref` 改成 `out` 即可。
+- **CS1750 默认参数不能是数字字面量**：枚举默认值被写成 `TextAnchor textAnchor = 4`。
+  **普通实参**位置 `(TextAnchor)4` 合法，只有**默认参数**要写 `(TextAnchor)4`。
+- **CS0246 找不到 `required` / `SetsRequiredMembers`**：net472 没有 C# 11 特性 → 加 `Polyfills.cs`
+  （`RequiredMemberAttribute` / `CompilerFeatureRequiredAttribute` / `SetsRequiredMembersAttribute`），
+  构造函数补 `[SetsRequiredMembers]`。Nautilus 的 `CustomPrefab` 就带 `required` 成员。
+- **CS0117 已删 API**：`Utils.InstantiateDeactivated`（游戏已移除）→ 自写
+  `PrefabUtils.InstantiateDeactivated`（`Instantiate` + `SetActive(false)`）；
+  同理 `uGUI.GetDisplayTextForBinding` 见 `game-api-changes.md`。
+
+### 两个"看着是代码错、其实是 ILSpy 丢信息"
+
+- **`using System;` 让 `Type` 变成 `System.Type`**：`CraftTreeType.Type` 实际是 `CraftTree.Type` 枚举，
+  ILSpy 丢了外层限定又补了 `using System` → 连锁 `CS0246/CS0104`。遇到"这个类没这个成员"但语义上
+  明显存在时，先 `ilspycmd -t <类型> <dll>` 看原字段类型，别猜。
+- **嵌套委托丢外层限定**：`UWE.Event<T>.HandleFunction` 被写成 `Event<T>.HandleFunction`；
+  `HandleFunction` 只存在于 `UWE.Event<T>` 里，不存在独立类型。
+
+### 收尾核对
+
+- `ilspycmd -l c` 对比新旧 DLL 类型清单（`comm -23` / `comm -13`）：旧版独有的应当**只有**死代码、
+  被替换的类、编译器生成的协程状态机（`d__NN` 编号会变，按前缀比）；新版独有的应当只有新增类和 polyfill。
+- 0 错误之后 **0 警告** 也看一眼：`CS0219`（赋值未用）常出现在上游写了一半的逻辑里
+  （如只解析不使用的音量选项），用 `_ = ...` 消掉，别顺手删功能。
+
 ## 快速检查表
 
 | 错误码 | 典型原因 | 跳到 |
@@ -228,3 +274,7 @@ csproj 会被 IDE/外部工具还原成初始版本（`<Reference Include="X" />
 | CS0117 未包含定义 | 私有成员 / `nameof` 私有 / API 已删 | §6 + `game-api-changes.md` |
 | CS1729 特性无此构造 | 特性丢参数 | §7 |
 | CS0122 保护级别 | publicized | `publicized-access.md` |
+| CS1620 `ref`/`out` | ILSpy 把 `out` 写成 `ref` | §15 |
+| CS1750 默认参数 | 枚举默认值被写成数字 | §15 |
+| CS0246 类型明明存在 | 缺 Unity 模块引用（IMGUI / InputLegacy / Addressables / TextMeshPro） | §15 |
+| CS0246 `required` | net472 缺 C# 11 特性 | §15 |
