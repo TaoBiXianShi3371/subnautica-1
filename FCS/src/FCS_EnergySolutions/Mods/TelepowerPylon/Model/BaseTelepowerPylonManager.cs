@@ -299,7 +299,9 @@ namespace FCS_EnergySolutions.Mods.TelepowerPylon.Model
 
         public bool GetIsConnected(string baseId)
         {
-            return _connections.ContainsKey(baseId);
+            // FrequencyItemController.RefreshToggleState calls this every frame for items that are not
+            // attached to a base yet, and ContainsKey(null) throws (ArgumentNullException: key).
+            return !string.IsNullOrEmpty(baseId) && _connections.ContainsKey(baseId);
         }
 
         public bool HasPylon()
