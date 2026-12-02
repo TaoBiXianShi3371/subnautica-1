@@ -124,7 +124,9 @@ namespace FCS_ProductionSolutions.Mods.DeepDriller.HeavyDuty.Mono
                 return;
             }
 
-            if (_mono.Manager != null)
+            // A driller whose base has no habitat relay (placed outside a base, or a base that is still
+            // loading) used to throw here every second, flooding the log with NullReferenceExceptions.
+            if (_mono.Manager != null && _mono.Manager.Habitat != null && _mono.Manager.Habitat.powerRelay != null)
             {
                 _mono.Manager.Habitat.powerRelay.ConsumeEnergy(amount, out float amountConsumed2);
                 _powerBank.Battery.AddCharge(amountConsumed2);
