@@ -72,6 +72,7 @@ StackOverflow → **Unity 硬崩不写日志**。BepInEx 的 `LogOutput.log` 末
 | 协调生成点记录在存档目录 `CoordinatedSpawnsInitialized.nautilus` | 删掉不重生；改注册参数对旧档无效，需 `ApplyStationPlacement()` 自愈 |
 | 世界工作站由 CoordinatedSpawns 一次性生成并持久化 | 改注册参数对旧档无效 |
 | `Equipment.RestoreEquipment ... no longer compatible with slot` | 存档里槽位冲突，物品不丢，挪走一边即可 |
+| 老存档看不到新增蓝图 | 仅 `KnownTech.Contains(蓝图)` 可能对老档为 false。用 `PDAScanner.Deserialize` 后缀补解锁（它在 `KnownTech.Deserialize` 之后），判定放宽为**三重**：`PDAScanner.ContainsCompleteEntry(碎片)` 或 `KnownTech.Contains(蓝图)` 或 `KnownTech.Contains(载具)` |
 
 ## 视觉
 
@@ -81,6 +82,8 @@ StackOverflow → **Unity 硬崩不写日志**。BepInEx 的 `LogOutput.log` 末
 | `GetIngameObjects()` 恒 null | `_glass` 常只是标记物，网格在子级 → `GetComponentsInChildren<Renderer>(true)` |
 | **绝不改第三方模组 prefab** | 剥掉 HabitatPlatform 的 `rocketship_platform*` 会让甲板一起消失 |
 | 贴图美术字 | 由 `FcsWorldSigns` 用 OS 中文字体叠 `TextMesh` 覆盖 |
+| **运行时给 `SpriteManager.Get` 精灵染色走不通** | 图集精灵 `isReadable=false`，且 `Sprite.rect` 是打包前坐标、`Sprite.textureRect` 对紧密打包返回 `(0,0,0,0)`，**没有可靠 API 拿图集内真实位置**。要做变色图标就 **build 期生成 PNG**（`ImageUtils.LoadSpriteFromFile` 读 `Assets/xxx.png`）。 |
+| **载具手臂/部件装上后被 `SubName` 改色** | `UpdateArmRenderers` 把部件渲染器注册进 `SubName`（载具换色系统），`DeserializeColors` 用载具配色覆盖自定义色。要保自定义色，在部件 handler 的 `LateUpdate` 里持续重刷（只 `SetColor`，**不 new Material**，避免每帧泄漏）。 |
 
 ## 动态语言运行时（DLR）
 

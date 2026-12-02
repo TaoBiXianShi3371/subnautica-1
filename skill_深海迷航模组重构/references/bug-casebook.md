@@ -212,6 +212,23 @@
 - **编译期错误链**（262 → 0，分波顺序 + 四类非归一化错误 + ILSpy 丢 `CraftTree.Type` / `HandleFunction`
   外层限定）见 `decompile-normalization.md` §15。
 
+## SeamothArms ← ModdedArmsHelper（合并 + 新增电钻 MK2）
+
+- **采矿伤害与"打生物"伤害是两条独立路径**：采矿走 `SeamothDrillable.OnDrill`（用自身 `drillDamage` 默认 10f），
+  打生物走 `InternalDrillArmHandler.OnHit` 里的 `LiveMixin.TakeDamage(customDrillDamageToLiveMixin=4f)`。只给 MK2 翻倍
+  其中一条 → 采矿速度"和原版一样"。修：两条都写死，MK2 在 modding request 里 `AddComponent` 后直接设
+  `handler.miningDamage=20f; creatureDamage=8f; energyCost=0.25f`，handler 用公开字段（不用"临时改共享字段再还原"）。
+- **手臂模型的染色位置分两个对象**：`ModifyGameObjectAsync(PrefabClone)` 只影响**掉落物品**的模型；玩家真正看到的、
+  装上海蛾号的手臂是 `ArmsCacheManager.ProcessNewArmAsync` 里从 `ArmsTemplateCache[DrillArm]` 克隆的 `clonedArm`，要染它
+  必须在 `SetUpArmAsync` 里染。染色用 `new Material(shared)` + `renderer.materials = tinted` setter（光 `renderer.materials`
+  getter 改色不一定持久）。
+- **装上船的颜色还是被盖掉**：`SeamothArmManager.UpdateArmRenderers` 会把手臂 `ArmModel` 渲染器注册进 `SubName`（载具换色），
+  `SubName.DeserializeColors` 用载具配色覆盖自定义色 → handler 里 `LateUpdate` 每帧 `ReapplyTint`（只 `SetColor`，**不 new Material** 以免泄漏）。
+- **图标问号 → 空白（连踩四轮）**：碎片 TechType 无制造器 sprite（问号）→ 换模块 TechType 后，想运行时染色：
+  `Sprite.rect` 是打包前坐标、`Sprite.textureRect` 对**紧密打包(tight-packed)**精灵返回 (0,0,0,0)、`isReadable=false` →
+  **没有可靠 API 拿图集内位置**，运行时染色走不通。最终：**build 期生成 PNG** 图标（下载 wikia 参考图加 `&format=original`
+  才返回真 PNG，默认 webp；Python zlib+struct 改色 + 5x7 点阵 "MK2" 角标），`ImageUtils.LoadSpriteFromFile` 加载。
+
 ## FCS 系列（6 插件）
 
 - 隐藏 Buildable：`Spawnable.HiddenFromBuildMenu` → `Patch()` 跳过 `WithPdaGroupCategory` / `SetBuildable(true)`。
