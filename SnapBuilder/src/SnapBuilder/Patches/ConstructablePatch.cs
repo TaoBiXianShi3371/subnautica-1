@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 
 namespace Tobey.SnapBuilder.Patches;
-using static Config;
 internal static class ConstructablePatch
 {
     public static Dictionary<Constructable, Tuple<float, float>> constructableDistances = new();
@@ -15,12 +14,7 @@ internal static class ConstructablePatch
         if (!constructableDistances.ContainsKey(__instance))
         {
             constructableDistances.Add(__instance, new(__instance.placeDefaultDistance, __instance.placeMaxDistance));
-
-            if (Toggles.ExtendBuildRange.IsEnabled)
-            {
-                __instance.placeDefaultDistance *= ExtendedBuildRange.Multiplier.Value;
-                __instance.placeMaxDistance *= ExtendedBuildRange.Multiplier.Value;
-            }
+            BuildRange.Apply(__instance);
         }
     }
 

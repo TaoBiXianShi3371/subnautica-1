@@ -74,16 +74,10 @@ internal static class BuilderPatch
                 ConstructablePatch.constructableDistances.Add(constructable, new(constructable.placeDefaultDistance, constructable.placeMaxDistance));
             }
 
-            if (Toggles.ExtendBuildRange.IsEnabled)
-            {
-                BuilderAccess.PlaceDefaultDistance() = constructable.placeDefaultDistance = ConstructablePatch.constructableDistances[constructable].Item1 * ExtendedBuildRange.Multiplier.Value;
-                BuilderAccess.PlaceMaxDistance() = constructable.placeMaxDistance = ConstructablePatch.constructableDistances[constructable].Item2 * ExtendedBuildRange.Multiplier.Value;
-            }
-            else
-            {
-                BuilderAccess.PlaceDefaultDistance() = constructable.placeDefaultDistance = ConstructablePatch.constructableDistances[constructable].Item1;
-                BuilderAccess.PlaceMaxDistance() = constructable.placeMaxDistance = ConstructablePatch.constructableDistances[constructable].Item2;
-            }
+            BuildRange.Apply(constructable);
+
+            BuilderAccess.PlaceDefaultDistance() = constructable.placeDefaultDistance;
+            BuilderAccess.PlaceMaxDistance() = constructable.placeMaxDistance;
         }
     }
     #endregion

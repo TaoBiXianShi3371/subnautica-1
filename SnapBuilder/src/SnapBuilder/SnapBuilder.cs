@@ -58,22 +58,7 @@ public class SnapBuilder : BaseUnityPlugin
         ApplyHarmonyPatches();
     }
 
-    private void Multiplier_SettingChanged(object sender, EventArgs e)
-    {
-        foreach (var entry in ConstructablePatch.constructableDistances)
-        {
-            if (Toggles.ExtendBuildRange.IsEnabled)
-            {
-                entry.Key.placeDefaultDistance = entry.Value.Item1 * ExtendedBuildRange.Multiplier.Value;
-                entry.Key.placeMaxDistance = entry.Value.Item2 * ExtendedBuildRange.Multiplier.Value;
-            }
-            else
-            {
-                entry.Key.placeDefaultDistance = entry.Value.Item1;
-                entry.Key.placeMaxDistance = entry.Value.Item2;
-            }
-        }
-    }
+    private void Multiplier_SettingChanged(object sender, EventArgs e) => BuildRange.ApplyAll();
 
     private void ApplyHarmonyPatches()
     {
@@ -120,22 +105,7 @@ public class SnapBuilder : BaseUnityPlugin
                 }
             }
 
-            if (Toggles.ExtendBuildRange.IsEnabled)
-            {
-                foreach (var constructable in ConstructablePatch.constructableDistances)
-                {
-                    constructable.Key.placeDefaultDistance = constructable.Value.Item1 * ExtendedBuildRange.Multiplier.Value;
-                    constructable.Key.placeMaxDistance = constructable.Value.Item2 * ExtendedBuildRange.Multiplier.Value;
-                }
-            }
-            else
-            {
-                foreach (var constructable in ConstructablePatch.constructableDistances)
-                {
-                    constructable.Key.placeDefaultDistance = constructable.Value.Item1;
-                    constructable.Key.placeMaxDistance = constructable.Value.Item2;
-                }
-            }
+            BuildRange.ApplyAll();
         }
     }
 
