@@ -1,0 +1,6 @@
+{
+  "ScannerModule": "Csikóhal szkenner modul",
+  "Tooltip_ScannerModule": "Lehetővé teszi a tárgyak beolvasását a járművek belsejéből.",
+  "AutoScan": "Automatikus szkennelés",
+  "Active": "Aktív"
+}
