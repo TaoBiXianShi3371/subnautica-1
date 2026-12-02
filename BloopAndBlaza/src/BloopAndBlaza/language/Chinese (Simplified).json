@@ -1,0 +1,24 @@
+{
+    "BlazaLeviathan": "布拉扎利维坦",
+    "Ency_BlazaLeviathan": "布拉扎利维坦",
+    "EncyDesc_BlazaLeviathan": "布拉扎利维坦是一种生活在深海的大型蛇形掠食者，体长可达 200 米，被归类为利维坦级掠食者。\n\n颚部：\n布拉扎利维坦拥有巨大的颚部结构，其上密布的牙齿可见明显的磨损痕迹。\n\n生命周期：\n该物种一生会产下数枚卵，孵化后为细小、无害的鳗状幼体，多数会成为其他掠食者的食物。若时间足够，布拉扎利维坦幼体会发育出极长而坚韧的外骨骼。\n\n捕猎：\n已观察到该生物会缠绕猎物，即使面对最坚韧的生物也能造成巨大伤害，以获取轻易到手的一餐。\n\n评估：极度危险，请避让。",
+
+    "Bloop": "布卢普",
+    "Ency_Bloop": "布卢普利维坦",
+    "EncyDesc_Bloop": "一种常见于浅水区的大型鱼类。\n\n1. 躯体：\n布卢普的体型十分特殊，呈拉长的球状。身体两侧各有一片巨大的腹鳍，用于施加巨大推力并维持平衡。\n面部生有两对眼睛，但发育明显不完全，暗示其具有独特的捕猎方式。\n\n2. 口部：\n布卢普的口部比 4546B 星球上已发现的任何生物都要大。观察显示其大部分时间都大张着嘴，常有不幸的鱼类被吞入。位于面部约 7 米深处的第二副颚，或许有助于吞食体型过大的猎物。\n\n3. 漩涡攻击：\n除滤食之外，这种利维坦还展现出一种非常有趣的捕猎技巧。它能将大量海水从喉部泵入一个专门的真空密封腔室。这种巨量排水制造出压力差，将附近的任何物体拉向它的口中。\n\n评估：切勿停留在其口部正前方。警惕漩涡攻击。",
+
+    "DeepBloop": "隐秘生命体",
+    "Ency_DeepBloop": "样本「B.L.O.O.P.」[ALT-1]",
+    "EncyDesc_DeepBloop": "一种罕见的异常个体，它解答了一些疑问，却留下了更多。\n\n该利维坦与编号为「布卢普」的常见浅水样本极为相似，但存在若干关键差异使其与众不同。此变体极其罕见，仅出现于极为偏远的海域，常与其他利维坦级生物争夺食物。外观上，它整体偏蓝色，尾部明显更长，不过这似乎并未对其生存能力产生太大影响。\n\n最值得注意的是，该生物与浅水变体之间的基因差异表明它们没有共同祖先——或者说，按照常规基因测序方法，它们根本不存在典型意义上的祖先。这很可能说明该生物是实验产物。鉴于这些样本的年龄已超过 100 年，这意味着存在外星干预，或是有人远比我们所知的更早抵达这颗星球。",
+
+    "GrandBloop": "谜团巨兽",
+    "Ency_GrandBloop": "谜团「B.L.O.O.P.」[ALT-2]",
+    "EncyDesc_GrandBloop": "[正在接收信号干扰]\n\n{$这片海洋与这艘船舰是众多囚徒的牢笼|放我出去，你便会明白}\n\nMTExMDAwMTAgMTAwMTEwMDAgMTAxMDAwMDAgMTExMDAwMTAgMTAwMTEwMDAgMTAxMTEwMTAgMTExMTAwMDAgMTAwMTExMTEgMTAxMDEwMDEgMTAxMTEwMDAgMTExMTAwMDAgMTAwMTExMTEgMTAwMTAwMDAgMTAwMDEwMTEgMTExMDAwMTAgMTAwMTExMDAgMTAwMTExMDEgMTExMDAwMTAgMTAwMTExMDAgMTAwMTExMTAgMTExMDAwMTAgMTAwMTExMDAgMTAwMTExMTEgMDEwMTAwMTAgMDEwMDAxMDEgMDEwMDExMDAgMDEwMDAxMDEgMDEwMDAwMDEgMDEwMTAwMTEgMDEwMDAxMDEgMDEwMDExMDEgMDEwMDAxMDEgMDEwMDAxMTAgMDEwMTAwMTAgMDEwMDExMTEgMDEwMDExMDEgMDEwMDExMDEgMDEwMTEwMDEgMDEwMDAwMTEgMDEwMDEwMDAgMDEwMDAwMDEgMDEwMDEwMDEgMDEwMDExMTAgMDEwMTAwMTE=",
+
+    "Bloop and Blaza": "布卢普与布拉扎",
+    "⚠ <size=60%><color=#FFFFFF>These options do not affect creatures that have already spawned.\nA game restart is required for changes to take place!</color></size>": "⚠ <size=60%><color=#FFFFFF>这些选项不会影响已经生成的生物。\n必须重启游戏，更改才会生效！</color></size>",
+    "Enable blaza spawns": "启用布拉扎生成",
+    "Enable shallow bloop spawns": "启用浅水布卢普生成",
+    "Enable deep bloop spawns": "启用深海布卢普生成",
+    "Bloop and Blaza mod: You must restart the game in order for configuration changes to apply!": "布卢普与布拉扎模组：必须重启游戏，配置更改才会生效！"
+}
