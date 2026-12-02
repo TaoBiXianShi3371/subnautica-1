@@ -229,6 +229,24 @@
   **没有可靠 API 拿图集内位置**，运行时染色走不通。最终：**build 期生成 PNG** 图标（下载 wikia 参考图加 `&format=original`
   才返回真 PNG，默认 webp；Python zlib+struct 改色 + 5x7 点阵 "MK2" 角标），`ImageUtils.LoadSpriteFromFile` 加载。
 
+## ScannerModule（senna，2.4 重构，海蛾号 + 海虾号车载扫描）
+
+- **海蛾号扫描进度环不显示（海虾号正常）**：准星（含进度环）在 `ScannerModuleSeamoth.LateUpdate`→`OnHover` 里设置，
+  而游戏 `HandReticle.LateUpdate` 每帧**渲染完就把 `progress`/`desiredIconType`/文本重置为默认**。海蛾号在自家
+  `LateUpdate` 里设值抢不过它，进度环永远没被渲染；海虾号在 `Update` 里设（先于 HandReticle.LateUpdate）所以正常。
+  修：把海蛾号准星/进度设置挪到 `Update`（`UpdateReticle`：`PDAScanner.UpdateTarget` + `SetIcon(Progress)` +
+  `SetProgressColor` + `SetProgress`），`LateUpdate` 只留 FX/音效/状态重置。`SetProgress(x)` 由 `HandReticle.UpdateProgress`
+  统一填 `progressImage.fillAmount` + 百分比文本，**不用手动设 progressText/fillAmount**。
+- **两个载具一起失灵（改完反而"炸了"）**：海蛾号 `scanSound`/`scanBeam` 在 `InitializeScannerAsync` 协程里**异步**创建
+  （等 `CraftData.GetPrefabForTechTypeAsync` + Addressables 纹理），而 `OnDisable()`（既是手动调用又是 Unity 生命周期回调）
+  直接 `scanSound.Stop()`。游戏加载/机动模式切换触发 `OnPlayerMotorModeChanged`→`OnDisable` 时 scanSound 还是 null → NRE。
+  **连锁关键**：`playerMotorModeChanged.Trigger`（UWE `Event<T>`）不捕获 handler 异常，NRE 一路抛到 `Player.Update`，
+  同一次事件里排在后面的**海虾号 handler 被跳过** → 海虾号 `isActive` 永远 false → 两车一起挂。修：所有异步依赖判空
+  （scanSound/scanBeam/HandReticle.main），且挂在共享 Event 上的 handler 入口务必防抛。这个 null 坑是原作者埋的竞态。
+- **AutoScan/Active 汉化**：`HandReticle.SetText(type, text, translate)` 第三参 `translate=false` 是死英文；改 `true` 走
+  `Language.main.Get(key)`（缺失时返回 key 本身，不抛、仅 debug 下告警）。中文进外置 `language/Chinese (Simplified).json`
+  （`AutoScan`→自动扫描、`Active`→已激活、`ScannerModule`→扫描模块），`Localization.cs` 注册非 English 的 json。
+
 ## FCS 系列（6 插件）
 
 - 隐藏 Buildable：`Spawnable.HiddenFromBuildMenu` → `Patch()` 跳过 `WithPdaGroupCategory` / `SetBuildable(true)`。

@@ -43,6 +43,8 @@ StackOverflow → **Unity 硬崩不写日志**。BepInEx 的 `LogOutput.log` 末
 | 删除对象 vs 字典 key | `Dictionary<UnityObject, ...>` 的 key 销毁后 `Equals`/`GetHashCode` 行为不可靠，要 `OnDestroy` 时显式 `Remove` |
 | `Player.main.GetCanItemBeUsed()` / `uGUI.isIntro` / `IntroLifepodDirector.IsActive` | 轮询热键前要判，和原版 `HandleInput` 对齐，否则 PDA 打开 / 序章时误触 |
 | `AvatarInputHandler.main.IsEnabled() && Player.main.GetMode() == Player.Mode.Normal` | `QuickSlots.SlotKeyDown` 自带这个保护，驾驶载具时按玩家快捷键不会切槽 |
+| **协程异步创建的资源，在 `OnDisable`/`OnEnable`（Unity 生命周期）里访问** | `Awake` 里 `StartCoroutine` 异步 `AddComponent`/加载资源，但 `OnDisable` 等回调可能在协程完成前触发 → 直接 `.Stop()`/`.SetActive()` 必 NRE。要么 Awake 同步创建，要么用前判空 |
+| **挂在共享 `Event<T>` 上的 handler 抛异常** | `UWE.Event<T>.Trigger` 不捕获 handler 异常：一个 handler 抛 NRE 会中断迭代、**跳过后面所有 handler**（连累别的模组/别的载具），并沿调用链抛到 `Player.Update`。挂载点入口务必判空/防抛（尤其 `playerMotorModeChanged` 这类多模组共享事件） |
 
 ## 载具 / 无人机 / 停靠
 
@@ -84,6 +86,7 @@ StackOverflow → **Unity 硬崩不写日志**。BepInEx 的 `LogOutput.log` 末
 | 贴图美术字 | 由 `FcsWorldSigns` 用 OS 中文字体叠 `TextMesh` 覆盖 |
 | **运行时给 `SpriteManager.Get` 精灵染色走不通** | 图集精灵 `isReadable=false`，且 `Sprite.rect` 是打包前坐标、`Sprite.textureRect` 对紧密打包返回 `(0,0,0,0)`，**没有可靠 API 拿图集内真实位置**。要做变色图标就 **build 期生成 PNG**（`ImageUtils.LoadSpriteFromFile` 读 `Assets/xxx.png`）。 |
 | **载具手臂/部件装上后被 `SubName` 改色** | `UpdateArmRenderers` 把部件渲染器注册进 `SubName`（载具换色系统），`DeserializeColors` 用载具配色覆盖自定义色。要保自定义色，在部件 handler 的 `LateUpdate` 里持续重刷（只 `SetColor`，**不 new Material**，避免每帧泄漏）。 |
+| **`HandReticle` 进度环/图标不显示** | `HandReticle.LateUpdate` 每帧渲染完把 `progress`/`desiredIconType`/文本**重置为默认**。准星、进度环要在 `Update()` 里设置（先于 HandReticle.LateUpdate），别在自己的 `LateUpdate` 里设。`SetProgress(x)` 由 `UpdateProgress` 统一填 `fillAmount` + 百分比文本，无需手动设 `progressText`/`progressImage`。 |
 
 ## 动态语言运行时（DLR）
 
