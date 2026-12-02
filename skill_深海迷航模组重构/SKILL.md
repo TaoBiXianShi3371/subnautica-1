@@ -67,7 +67,7 @@ description: 《深海迷航》(Subnautica) BepInEx 模组的反编译重构、�
 | `references/config-and-mods-options.md` | 配置系统（BepInEx `ConfigFile` / Nautilus `ConfigFile`）与 Mods 选项注册 | 加配置项时 |
 | `references/delivery.md` | 交付结构、打包、README、提交、release 规则、隐私红线 | 收尾阶段 |
 | `references/merging-mods.md` | 两个模组合并成一个：可行性判定表、最小化搬运清单、必做的四个保护 | 用户说"合并"/"少一个模组"时 |
-| `references/bug-casebook.md` | 17 个系列各一条经典 bug：现象 → 根因 → 修法 | 遇到相似现象时翻 |
+| `references/bug-casebook.md` | 18 个系列各一条经典 bug：现象 → 根因 → 修法 | 遇到相似现象时翻 |
 | `references/code-review-checklist.md` | **收尾自查清单**：值类型判空、解锁时机、标签页隐藏、`storageRoot`、存档目录、publicized、生命周期 —— 全是日志里查不到的静默失败 | 每个模组收尾前必过 |
 | `templates/` | csproj、package.py、PrivateAccess/GameAccess、Localization、OptionsLocalization、README 骨架 | 建项目时复制 |
 

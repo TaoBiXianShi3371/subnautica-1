@@ -42,6 +42,14 @@ s = re.sub(r'\(\((\w+(?:\.\w+)*)\)\(ref ([A-Za-z_][\w.]*)\)\)', r'(\2)', s)
 **止损线**：正则跑完错误数不降反升（通常是语义错提前暴露），**不要继续在反编译产物上叠正则**，
 回去找作者源码或手工重写。
 
+### 1.1 `out` 被反成 `ref`（CS1620）
+
+ILSpy 常把游戏方法的 `out` 参数反成 `ref`，编译报一堆 `CS1620 参数必须与关键字 out 一起传递`。
+常见于：`CraftData.GetBuilderIndex(t, out g, out c, out i)`、`TechTypeExtensions.FromString(s, out t, bool)`、
+`EnumHandler.TryGetValue<T>(s, out t)`、`GameObject.TryGetComponent<T>(out c)`。
+**按行判断**（含这些方法名才把 `ref `→`out `），别全局替换——Harmony postfix 的 `ref __result` 是真 ref。
+
+
 **⚠️ 重置源码会覆盖 csproj**：`cp -r work/decompiled/* src/<模组>/` 会用 ilspycmd 生成的那份
 csproj 盖掉你写的（没有 `HintPath`）。改完 csproj 后不要再整目录复制；非要重置就把 csproj 先备份。
 

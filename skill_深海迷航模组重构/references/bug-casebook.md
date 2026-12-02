@@ -247,6 +247,36 @@
   `Language.main.Get(key)`（缺失时返回 key 本身，不抛、仅 debug 下告警）。中文进外置 `language/Chinese (Simplified).json`
   （`AutoScan`→自动扫描、`Active`→已激活、`ScannerModule`→扫描模块），`Localization.cs` 注册非 English 的 json。
 
+## MoreModifiedItems（alexhero / Indigocoder，2.0.5.1，潜水装备终极升级）
+
+无 GitHub 同版本源码（只有 2023 旧版 fork），纯反编译归一化。结构：5 核心物品在改造台（Workbench）新增
+TankMenu/FinsMenu/BodyMenu 三个 tab，ScubaManifold 在制造器 Personal/Equipment；DeathrunRemade 与
+WarpStabilizationSuit 是**软依赖**（Chainloader/反射，装了才注册对应档位）。
+
+- **ILSpy 把 `out` 反成 `ref`（CS1620 批量）**：`CraftData.GetBuilderIndex(X, ref a, ref b, ref c)`、
+  `TechTypeExtensions.FromString(s, ref t, bool)`、`EnumHandler.TryGetValue<T>(s, ref t)`、
+  `GameObject.TryGetComponent<T>(ref c)` —— 这些签名全是 `out`。归一化时按行判断（含这些方法名就把 `ref `→`out `），
+  别全局替换（Harmony postfix 的 `ref __result` 是真 ref）。
+- **publicized 私有字段（CS1061）**：`UnderwaterMotor.currentPlayerSpeedMultipler` 是 private，且**游戏原名就拼错了
+  （Multipler 不是 Multiplier）**。原作者 publicized 编译直接 `ldfld`。重构时改
+  `AccessTools.FieldRefAccess<UnderwaterMotor, float>("currentPlayerSpeedMultipler")(__instance)`。
+  不要图省事换成 public 的 `playerSpeedModifier`——那是平滑目标值，语义不同。
+- **`[BepInDependency(/*Could not decode attribute arguments.*/)]`**：两个软依赖 GUID 在 DLL 元数据里，
+  `strings` 抓不到，用 `ilspycmd -il -t <Plugin类型> <dll>` 看 `.custom ... BepInDependency/DependencyFlags = (...)` 的 hex：
+  `01 00 <len> <ASCII GUID> <flags 4字节小端>`，`02 00 00 00` = SoftDependency。
+  本例解出 `com.github.tinyhoot.DeathrunRemade` 和 `Indigocoder.WarpStabilizationSuit`。
+- **其余 ILSpy 产物**：`(Type)N`→`CraftTree.Type.X`（Fabricator=1, Workbench=3）；`((BaseUnityPlugin)this).Logger`
+  →`Logger`（CS1540 无法经基类引用访问 protected）；`Object.op_Implicit(X)`→`X != null`（CS0571 运算符不能显式调）；
+  `(Object)(object)X`→`X`（Unity null 检查）；`CollectionExtensions.Do((IEnumerable<T>)L,(Action<T>)delegate(T t){...})`
+  →`foreach`；`object` 与 `UnityEngine.Object` 同名歧义（CS0104）时用 `UnityEngine.Object` 限定。
+- **汉化 key**：物品名=`ClassID`、tooltip=`Tooltip_<ClassID>`；**tab 名 key = `<CraftTreeType>Menu_<tabId>`**
+  （如 `WorkbenchMenu_TankMenu`，见 Nautilus `TabNode` 的 `Id = Scheme.ToString()+"Menu_"+Name`）。
+- **进度/效果实现**（改之前必读）：所有"升级品"通过 `EquipmentPatcher` 拦 `Equipment.GetTechTypeInSlot`，
+  把新 TechType 的返回值映射回基础 TechType（`OverrideMap`），让游戏沿用基础品的速度/换色逻辑；
+  ScubaManifold 靠 `PlayerPatcher` 把身上所有 `Oxygen` 注册进 `OxygenManager`；
+  潜水服自动回水靠 `StillsuitPatcher` 前缀改 `Stillsuit.UpdateEquipped`（`ESSBehaviour` 当标记）；
+  充能脚蹼靠 `UnderwaterMotor.AlterMaxSpeed` 后缀 + `UpdateSwimCharge.FixedUpdate` transpiler。
+
 ## FCS 系列（6 插件）
 
 - 隐藏 Buildable：`Spawnable.HiddenFromBuildMenu` → `Patch()` 跳过 `WithPdaGroupCategory` / `SetBuildable(true)`。
