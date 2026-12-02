@@ -1,0 +1,23 @@
+{
+  "SeamothArms": "海蛾号机械臂",
+  "SeamothClawArmModule": "海蛾号爪臂",
+  "Tooltip_SeamothClawArmModule": "装上之后如臂使指——让你的海蛾号更加强大。",
+  "SeamothDrillArmModule": "海蛾号钻臂",
+  "Tooltip_SeamothDrillArmModule": "能够开采大型资源矿脉。",
+  "SeamothDrillArmMK2Module": "海蛾号钻臂 MK2",
+  "Tooltip_SeamothDrillArmMK2Module": "升级版海蛾号钻臂。伤害提升 100%，能耗降低 50%。",
+  "SeamothGrapplingArmModule": "海蛾号抓钩臂",
+  "Tooltip_SeamothGrapplingArmModule": "好玩而已。",
+  "SeamothPropulsionArmModule": "海蛾号推进臂",
+  "Tooltip_SeamothPropulsionArmModule": "专为海蛾号设计的工业级推进炮。",
+  "SeamothTorpedoArmModule": "海蛾号鱼雷臂",
+  "Tooltip_SeamothTorpedoArmModule": "改造后用于发射鱼雷的标准载荷投送系统。",
+  "SeamothClawArmFragment": "海蛾号爪臂碎片",
+  "SeamothDrillArmFragment": "海蛾号钻臂碎片",
+  "SeamothGrapplingArmFragment": "海蛾号抓钩臂碎片",
+  "SeamothPropulsionArmFragment": "海蛾号推进臂碎片",
+  "SeamothTorpedoArmFragment": "海蛾号鱼雷臂碎片",
+  "SeamothPropulsionCannonNoContainers": "没有可用的储存空间。",
+  "SeamothPropulsionCannonNoItems": "没有可拾取的物品。",
+  "SeamothTorpedoStorage": "鱼雷储存"
+}

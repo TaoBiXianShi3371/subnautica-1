@@ -1,0 +1,23 @@
+{
+  "SeamothArms": "Seamoth Arms",
+  "SeamothClawArmModule": "Seamoth claw arm",
+  "Tooltip_SeamothClawArmModule": "Your arms, enhanced!",
+  "SeamothDrillArmModule": "Seamoth drill arm",
+  "Tooltip_SeamothDrillArmModule": "Enables the mining of large resource deposits.",
+  "SeamothDrillArmMK2Module": "Seamoth drill arm MK2",
+  "Tooltip_SeamothDrillArmMK2Module": "An upgraded Seamoth drill arm. 100% more damage for 50% less energy.",
+  "SeamothGrapplingArmModule": "Seamoth grappling arm",
+  "Tooltip_SeamothGrapplingArmModule": "Just for fun.",
+  "SeamothPropulsionArmModule": "Seamoth propulsion arm",
+  "Tooltip_SeamothPropulsionArmModule": "Industrial-strength propulsion cannon designed to fit the Alterra Seamoth.",
+  "SeamothTorpedoArmModule": "Seamoth torpedo arm",
+  "Tooltip_SeamothTorpedoArmModule": "A standard payload delivery system adapted to fire torpedoes.",
+  "SeamothClawArmFragment": "Seamoth claw arm fragment",
+  "SeamothDrillArmFragment": "Seamoth drill arm fragment",
+  "SeamothGrapplingArmFragment": "Seamoth grappling arm fragment",
+  "SeamothPropulsionArmFragment": "Seamoth propulsion arm fragment",
+  "SeamothTorpedoArmFragment": "Seamoth torpedo arm fragment",
+  "SeamothPropulsionCannonNoContainers": "No storage available.",
+  "SeamothPropulsionCannonNoItems": "Nothing to pick up.",
+  "SeamothTorpedoStorage": "Torpedo storage"
+}
