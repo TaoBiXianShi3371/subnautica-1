@@ -1,0 +1,16 @@
+{
+  "HullReinforcementFix": "HullReinforcementFix",
+  "HullReinforcementMK2": "Hull Reinforcement MK2",
+  "Tooltip_HullReinforcementMK2": "Gives even further damage reduction",
+  "HullReinforcementMK3": "Hull Reinforcement MK3",
+  "Tooltip_HullReinforcementMK3": "Gives even further damage reduction",
+
+  "Hull Reinforcement Fix Options": "Hull Reinforcement Fix Options",
+  "Write Logs": "Write Logs",
+  "Log every damage calculation that the modules affect.": "Log every damage calculation that the modules affect.",
+  "Enable Mk 2 and 3 modules": "Enable Mk 2 and 3 modules",
+  "Adds the Mk 2 and Mk 3 modules to the vehicle upgrade console. Requires a game restart.": "Adds the Mk 2 and Mk 3 modules to the vehicle upgrade console. Requires a game restart.",
+  "MK1 Damage Reduction Multiplier": "MK1 Damage Reduction Multiplier",
+  "MK2 Damage Reduction Multiplier": "MK2 Damage Reduction Multiplier",
+  "MK3 Damage Reduction Multiplier": "MK3 Damage Reduction Multiplier"
+}

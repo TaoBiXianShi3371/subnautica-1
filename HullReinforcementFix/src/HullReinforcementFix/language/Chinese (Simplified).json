@@ -1,0 +1,16 @@
+{
+  "HullReinforcementFix": "船体加固修复",
+  "HullReinforcementMK2": "船体加固模块 MK2",
+  "Tooltip_HullReinforcementMK2": "进一步降低载具受到的伤害。",
+  "HullReinforcementMK3": "船体加固模块 MK3",
+  "Tooltip_HullReinforcementMK3": "进一步降低载具受到的伤害。",
+
+  "Hull Reinforcement Fix Options": "船体加固修复 选项",
+  "Write Logs": "写入日志",
+  "Log every damage calculation that the modules affect.": "把每次受模块影响的伤害计算写入日志。",
+  "Enable Mk 2 and 3 modules": "启用 MK2 / MK3 模块",
+  "Adds the Mk 2 and Mk 3 modules to the vehicle upgrade console. Requires a game restart.": "在载具升级控制台中加入 MK2 与 MK3 模块。需要重启游戏。",
+  "MK1 Damage Reduction Multiplier": "MK1 减伤倍率",
+  "MK2 Damage Reduction Multiplier": "MK2 减伤倍率",
+  "MK3 Damage Reduction Multiplier": "MK3 减伤倍率"
+}
