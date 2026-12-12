@@ -30,6 +30,7 @@
 | [VehicleFramework](VehicleFramework/) | 载具框架（前置库）：自定义载具的开发框架 |
 | [Echelon](Echelon/) | 埃施朗号大型载具：鱼雷 / 推进 / 核电池 / 维修 / 轨道炮升级线 |
 | [BloopAndBlaza](BloopAndBlaza/) | 利维坦生物：布卢普与布拉扎两条巨型利维坦 |
+| [BlueprintsImprovedUI](BlueprintsImprovedUI/) | 蓝图界面优化：压缩配方图标，一屏更多蓝图 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。
@@ -353,6 +354,14 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 加两条**巨型利维坦**：布卢普（Bloop，源自著名的深海怪声）与布拉扎（Blaza）。**依赖 ECCLibrary + Nautilus。**
 
 **使用方式**：装上即生效，利维坦按各自生态区刷出。
+
+---
+
+## BlueprintsImprovedUI
+
+把 PDA「蓝图」标签页的配方图标压缩到 1×1 背包格大小，并缩小进度条与图钉，让一屏显示更多蓝图、少滚动。
+
+**使用方式**：装上即生效（无配置、无选项、无依赖）。
 
 ---
 
