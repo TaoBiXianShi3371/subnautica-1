@@ -22,10 +22,17 @@
 | [CyclopsLaserCannon](CyclopsLaserCannon/) | 独眼巨人号激光炮模块，修复卡在炮塔视角退不出来 |
 | [LaserCannon](LaserCannon/) | 海蛾号激光炮模块，修复模块与蓝图"时有时无" |
 | [SeamothArms](SeamothArms/) | 海蛾号机械臂：爪 / 钻 / 抓钩 / 推进 / 鱼雷五种手臂 |
+| [SeamothEnergyShield](SeamothEnergyShield/) | 海蛾号能量护盾模块 |
+| [RepairModule](RepairModule/) | 载具维修模块：驾驶时自动修复船体 |
+| [ScannerModule](ScannerModule/) | 载具扫描模块：海蛾号 / 海虾号自动扫描残骸解锁蓝图 |
+| [MoreModifiedItems](MoreModifiedItems/) | 更多改装物品：升级版潜水装备（氧气瓶 / 脚蹼 / 净水服） |
+| [HullReinforcementFix](HullReinforcementFix/) | 船体加固修复：让加固模块真正降低碰撞自伤 |
+| [VehicleFramework](VehicleFramework/) | 载具框架（前置库）：自定义载具的开发框架 |
+| [Echelon](Echelon/) | 埃施朗号大型载具：鱼雷 / 推进 / 核电池 / 维修 / 轨道炮升级线 |
+| [BloopAndBlaza](BloopAndBlaza/) | 利维坦生物：布卢普与布拉扎两条巨型利维坦 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
-> FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor / CustomizedStorage2 / AlienRifle / CyclopsLaserCannon / LaserCannon 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
-> SlotExtender / SubnauticaMap / EasyCraft 只依赖 BepInEx + Harmony。全部完成简体中文本地化。
+> 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。
 
 ---
 
@@ -282,6 +289,70 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 「驾驶移动 + 使用电钻手臂会让海蛾号掉船体耐久」的问题：钻臂瞄准射线里 `Transform.IsAncestorOf` 参数写反，
 把海蛾号自己的碰撞球当成钻矿目标并误伤自身（每下 8 点 Drill 伤害），已纠正参数顺序并在 `OnHit` 加「不打自己载具」的防御，
 正常钻矿不受影响。
+
+---
+
+## SeamothEnergyShield
+
+给海蛾号加**能量护盾模块**：吸收来袭伤害，护盾耗尽后消耗能量重新充能。
+
+**使用方式**：载具升级控制台制造 → 插入海蛾号模块槽 → 驾驶时生效。
+
+---
+
+## RepairModule
+
+给海蛾号 / 海虾号加**维修模块**：驾驶时自动修复船体。
+
+**使用方式**：载具升级控制台制造 → 插入模块槽 → 驾驶时生效。
+
+---
+
+## ScannerModule
+
+给海蛾号 / 海虾号加**扫描模块**：驾驶时自动扫描附近（50 米内）可扫描的残骸 / 碎片，解锁蓝图（消耗能量）。
+
+**使用方式**：载具升级控制台制造 → 插入模块槽 → 驾驶时选中该模块槽生效。
+
+---
+
+## MoreModifiedItems
+
+新增一批**升级版潜水装备**：轻量超高容量氧气瓶（含光合 / 化合合成款）、超高速充能脚蹼、净水潜水服（含强化 / 稳定款）。
+
+**使用方式**：工作台制造，替换对应原版装备。
+
+---
+
+## HullReinforcementFix
+
+修复**船体加固模块失效**的问题：让加固模块真正按比例降低碰撞自伤。
+
+**使用方式**：装上即生效，配合船体加固模块使用。
+
+---
+
+## VehicleFramework
+
+给模组作者用的**自定义载具框架**：几行代码注册一辆可驾驶的 ModVehicle，自动补齐驾驶、模块、升级、储物、引擎音效等能力。本库自身不往游戏里加内容（示例载具见 [Echelon](Echelon/)）。
+
+**使用方式**：作为前置放在 `plugins/` 下即可。
+
+---
+
+## Echelon
+
+基于载具框架的**埃施朗号**大型潜艇，带鱼雷 / 推进 / 核电池 / 维修 / 轨道炮五条升级线。**依赖 VehicleFramework + Nautilus。**
+
+**使用方式**：载具制造机 → 埃施朗号 → 建造后驾驶。
+
+---
+
+## BloopAndBlaza
+
+加两条**巨型利维坦**：布卢普（Bloop，源自著名的深海怪声）与布拉扎（Blaza）。**依赖 ECCLibrary + Nautilus。**
+
+**使用方式**：装上即生效，利维坦按各自生态区刷出。
 
 ---
 
