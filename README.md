@@ -21,6 +21,7 @@
 | [AlienRifle](AlienRifle/) | 可用的外星遗物步枪，新增 MK2 / MK3 升级线，全电池兼容 |
 | [CyclopsLaserCannon](CyclopsLaserCannon/) | 独眼巨人号激光炮模块，修复卡在炮塔视角退不出来 |
 | [LaserCannon](LaserCannon/) | 海蛾号激光炮模块，修复模块与蓝图"时有时无" |
+| [SeamothArms](SeamothArms/) | 海蛾号机械臂：爪 / 钻 / 抓钩 / 推进 / 鱼雷五种手臂 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > FCS / CyclopsNuclearReactor / HabitatPlatform / ECCLibrary / QuickSlotsPlus / MoreChipSlots / RadialTabs / DeExtinction / ResourceMonitor / CustomizedStorage2 / AlienRifle / CyclopsLaserCannon / LaserCannon 基于 **Nautilus**（1.0.0-pre.56）+ **BepInEx**（5.4.23.5），
@@ -266,6 +267,21 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 本版新增 **MK2 / MK3** 两条升级线（伤害 +30% / +60%，能耗 −30% / −60%，图标青 / 洋红），三个型号收进
 载具升级控制台的新标签「激光」下；开火改为单发模型（点一下 = 一整发光束，按住按固定节奏连发，间隔 0.8s / 光束 0.6s），
 光束颜色由选项统一配置。
+
+---
+
+## SeamothArms
+
+把海蛾号升级成可装**机械臂**：爪臂、钻臂、抓钩臂、推进臂、鱼雷臂，共五种。每条手臂都有可扫描的残骸碎片与蓝图，
+在载具升级控制台制造，插进升级槽后驾驶时可用。**依赖 Nautilus + SlotExtender。**
+
+**使用方式**：载具升级控制台 → 各手臂标签 → 制造 → 插入海蛾号模块槽 → 驾驶时选中手臂、按住左键使用。
+中文自动生效（外置 `language/*.json`）。
+
+**说明**：本版合并了上游的 `ModdedArmsHelper`（一个模组、一个 DLL、一个 GUID）。v2.2.1 修复了
+「驾驶移动 + 使用电钻手臂会让海蛾号掉船体耐久」的问题：钻臂瞄准射线里 `Transform.IsAncestorOf` 参数写反，
+把海蛾号自己的碰撞球当成钻矿目标并误伤自身（每下 8 点 Drill 伤害），已纠正参数顺序并在 `OnHit` 加「不打自己载具」的防御，
+正常钻矿不受影响。
 
 ---
 
