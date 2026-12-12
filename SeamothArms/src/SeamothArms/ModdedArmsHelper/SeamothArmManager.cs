@@ -426,6 +426,29 @@ internal sealed class SeamothArmManager : MonoBehaviour
 		}
 	}
 
+	/// <summary>
+	/// Turns every solid (non-trigger) collider on a mounted Seamoth arm into a trigger. The arms are
+	/// cloned from the Exosuit arm prefabs, so they carry solid colliders meant for the Exosuit's own
+	/// collision model. On the Seamoth those solid colliders scrape against terrain while driving and,
+	/// because the Seamoth's DealDamageOnImpact mirrors 50% of any impact onto itself, that drains its
+	/// hull durability. Trigger colliders never raise OnCollisionEnter, which is how the vanilla Exosuit
+	/// keeps its arm interaction colliders from hurting the vehicle.
+	/// The grappling arm's hook is deliberately left alone: it grabs via OnCollisionEnter, so a trigger
+	/// would break it, and it detaches from the arm while flying anyway.
+	/// </summary>
+	private static void DisableArmPhysicsColliders(ISeamothArm arm)
+	{
+		Collider[] componentsInChildren = arm.GetGameObject().GetComponentsInChildren<Collider>(true);
+		for (int i = 0; i < componentsInChildren.Length; i++)
+		{
+			if (componentsInChildren[i].GetComponentInParent<SeamothGrapplingHook>() != null)
+			{
+				continue;
+			}
+			componentsInChildren[i].isTrigger = true;
+		}
+	}
+
 	private void UpdateColliders()
 	{
 		if (leftArm != null)
@@ -433,7 +456,10 @@ internal sealed class SeamothArmManager : MonoBehaviour
 			Collider[] componentsInChildren = leftArm.GetGameObject().GetComponentsInChildren<Collider>(true);
 			for (int i = 0; i < componentsInChildren.Length; i++)
 			{
-				componentsInChildren[i].enabled = !((Vehicle)seamoth).docked;
+				if (!componentsInChildren[i].isTrigger)
+				{
+					componentsInChildren[i].enabled = !((Vehicle)seamoth).docked;
+				}
 			}
 		}
 		if (rightArm != null)
@@ -441,7 +467,10 @@ internal sealed class SeamothArmManager : MonoBehaviour
 			Collider[] componentsInChildren2 = rightArm.GetGameObject().GetComponentsInChildren<Collider>(true);
 			for (int j = 0; j < componentsInChildren2.Length; j++)
 			{
-				componentsInChildren2[j].enabled = !((Vehicle)seamoth).docked;
+				if (!componentsInChildren2[j].isTrigger)
+				{
+					componentsInChildren2[j].enabled = !((Vehicle)seamoth).docked;
+				}
 			}
 		}
 	}
@@ -709,6 +738,7 @@ internal sealed class SeamothArmManager : MonoBehaviour
 				leftArm = null;
 			}
 			leftArm = Main.armsGraphics.SpawnArm(techType, leftArmAttach);
+			DisableArmPhysicsColliders(leftArm);
 			leftArm.SetSide(SeamothArm.Left);
 			leftArm.SetRotation(SeamothArm.Left, ((Vehicle)seamoth).docked);
 			currentLeftArmType = techType;
@@ -721,6 +751,7 @@ internal sealed class SeamothArmManager : MonoBehaviour
 				rightArm = null;
 			}
 			rightArm = Main.armsGraphics.SpawnArm(techType, rightArmAttach);
+			DisableArmPhysicsColliders(rightArm);
 			rightArm.SetSide(SeamothArm.Right);
 			rightArm.SetRotation(SeamothArm.Right, ((Vehicle)seamoth).docked);
 			currentRightArmType = techType;

@@ -148,7 +148,10 @@ internal static class ApiShims
 
         Transform sourceTransform = source.transform;
         Transform hitTransform = collider.transform;
-        return hitTransform == sourceTransform || sourceTransform.IsAncestorOf(hitTransform);
+        // The game's Transform.IsAncestorOf(this child, ancestor) returns true when the *argument* is an
+        // ancestor of the receiver, i.e. `X.IsAncestorOf(Y)` == "Y is an ancestor of X". We want "hit is
+        // the source or a descendant of it", so the argument order is hitTransform.IsAncestorOf(source).
+        return hitTransform == sourceTransform || hitTransform.IsAncestorOf(sourceTransform);
     }
 
     // Utils.LerpVector (removed).

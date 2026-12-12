@@ -40,6 +40,15 @@ BepInEx/plugins/SeamothArms/
   自行调用 `WakeUp()`（幂等），否则装完手臂既不显示模型、按左键也没反应。
 - 中文玩家可见文本（手臂名 / 描述 / 碎片名 / 提示）已外置 `language/Chinese (Simplified).json`。
 
+## v2.2.1 修复
+
+- 修复「驾驶移动 + 使用电钻手臂会让海蛾号掉船体耐久」的问题。根因：钻臂的瞄准射线（`InternalDrillArmHandler.OnHit`
+  走 `ApiShims.TraceFPSTargetPosition`）会命中海蛾号自身的碰撞球（`collision/sphere`），因为 `ApiShims.IsPartOf`
+  里 `Transform.IsAncestorOf` 的参数顺序写反了（游戏里 `X.IsAncestorOf(Y)` 语义是「Y 是 X 的祖先」），
+  导致海蛾号自己没被排除，射线把海蛾号当成钻矿目标并对自身 `TakeDamage(8, Drill)`。
+- 修复：纠正 `IsPartOf` 参数顺序，并在 `OnHit` 里加「目标属于海蛾号（`GetComponentInParent<SeaMoth>()`）就跳过」的防御，
+  电钻不再误伤自身；正常钻矿不受影响。
+
 ## 重建
 
 ```

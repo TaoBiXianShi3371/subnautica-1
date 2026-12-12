@@ -182,6 +182,13 @@ internal class InternalDrillArmHandler : DrillArmHandler, ISeamothArm
 				val = ((Component)component.GetMostRecent()).gameObject;
 			}
 		}
+		// Never let the drill damage the vehicle it is mounted on (or any of its children). The aim
+		// ray starts inside the Seamoth's own collision sphere, and the InteractionVolumeUser fallback
+		// can also resolve to a child of the vehicle, so this must be guarded here too.
+		if ((Object)(object)val != (Object)null && (Object)(object)val.GetComponentInParent<SeaMoth>() != (Object)null)
+		{
+			return;
+		}
 		if (val != null && base.drilling)
 		{
 			SeamothDrillable val2 = SystemExtensions.FindAncestor<SeamothDrillable>(val);

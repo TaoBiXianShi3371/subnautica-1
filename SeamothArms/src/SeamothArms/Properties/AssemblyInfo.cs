@@ -16,4 +16,4 @@ using System.Security.Permissions;
 [assembly: ComVisible(false)]
 [assembly: Guid("4d33e987-881f-4786-b5f4-11b9a4ff885e")]
 [assembly: AssemblyFileVersion("2.2")]
-[assembly: AssemblyVersion("2.2.0.0")]
+[assembly: AssemblyVersion("2.2.1.0")]

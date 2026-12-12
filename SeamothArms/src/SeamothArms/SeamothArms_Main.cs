@@ -13,7 +13,7 @@ namespace SeamothArms;
 /// but apply the shared patches, so that step is folded in here and both the patches and the five arms
 /// now live in one assembly under the SeamothArms GUID.
 /// </summary>
-[BepInPlugin("com.senna.seamotharms", "SeamothArms", "2.2.0")]
+[BepInPlugin("com.senna.seamotharms", "SeamothArms", "2.2.1")]
 [BepInProcess("Subnautica.exe")]
 [BepInDependency("com.senna.slotextender")]
 [BepInDependency("com.snmodding.nautilus")]
