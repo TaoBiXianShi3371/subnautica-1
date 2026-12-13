@@ -19,9 +19,13 @@ namespace VehicleFramework.Assets
 
             if (GetBuilderIndex(TechType.Fabricator, out var group, out var category, out _))
             {
-                var scanGadget = prefab.SetPdaGroupCategoryAfter(group, category, TechType.Fabricator);
-                scanGadget.RequiredForUnlock = TechType.Constructor;
+                prefab.SetPdaGroupCategoryAfter(group, category, TechType.Fabricator);
             }
+
+            // The old "unlock after analysing the Mobile Vehicle Bay" requirement never fires for a save
+            // that already analysed it before VehicleFramework was installed, leaving the fabricator
+            // permanently locked. Unlock it at start instead so the VF fabricator is always available.
+            Nautilus.Handlers.KnownTechHandler.UnlockOnStart(Info.TechType);
 
             var fabGadget = prefab.CreateFabricator(out var treeType);
             TreeType = treeType;
