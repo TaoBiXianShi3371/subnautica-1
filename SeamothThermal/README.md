@@ -14,7 +14,8 @@
 | 游戏 API 适配 | `Vehicle.AddEnergy(float)` 在当前版本变为 `protected`，改用公开的 `EnergyInterface.AddEnergy(float)`；`CraftData.GetPrefabForTechTypeAsync` 的私有 3 参重载改为公开 2 参（返回 `CoroutineTask<GameObject>`，用 `GetResult()` 取结果） |
 | 加固 | `Main.Awake` 的 `Harmony.CreateAndPatchAll` 包进 `try/catch`，单个补丁失败让原版接手 |
 | 汉化 | 预制体名 / 描述外置 `language/`（英文 + 简体中文），中文名「海蛾号热能反应堆」 |
-| 未改动 | 配方（蓝晶石 ×1 / 聚苯胺 ×2 / 接线盒 ×1）、克隆海蛾号电防模块作模板、温度伤害参数、充电曲线逻辑均原样保留 |
+| 配方（按需改） | 钛锭 ×2、动力电池 ×2、磁铁矿 ×2、氧化铝晶体 ×2、铅 ×3、硅胶 ×5（上游原为蓝晶石 ×1 / 聚苯胺 ×2 / 接线盒 ×1） |
+| 未改动 | 克隆海蛾号电防模块作模板、温度伤害参数、充电曲线逻辑均原样保留 |
 
 ## 说明
 

@@ -22,9 +22,12 @@ public class SeamothThermalModule : CustomPrefab
             craftAmount = 1,
             Ingredients = new List<Ingredient>()
             {
-                new(TechType.Kyanite, 1),
-                new(TechType.Polyaniline, 2),
-                new(TechType.WiringKit, 1)
+                new(TechType.TitaniumIngot, 2),
+                new(TechType.PowerCell, 2),
+                new(TechType.Magnetite, 2),
+                new(TechType.AluminumOxide, 2),
+                new(TechType.Lead, 3),
+                new(TechType.Silicone, 5)
             }
         }).WithFabricatorType(CraftTree.Type.SeamothUpgrades).WithStepsToFabricatorTab("SeamothModules");
 
