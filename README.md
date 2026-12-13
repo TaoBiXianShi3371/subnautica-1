@@ -32,6 +32,7 @@
 | [BloopAndBlaza](BloopAndBlaza/) | 利维坦生物：布卢普与布拉扎两条巨型利维坦 |
 | [BlueprintsImprovedUI](BlueprintsImprovedUI/) | 蓝图界面优化：压缩配方图标，一屏更多蓝图 |
 | [SeamothThermal](SeamothThermal/) | 海蛾号热能反应堆：高温区域自动充电 |
+| [StealthModule](StealthModule/) | 隐身模块：载具潜行，超出距离的生物不攻击 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。
@@ -371,6 +372,14 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 给海蛾号加**热能反应堆模块**：在高温区域（岩浆区）为动力电池自动充电（不可叠加），并把海蛾号的温度伤害调整为只在岩浆里掉血。**依赖 Nautilus。**
 
 **使用方式**：载具升级控制台制造 → 插入海蛾号模块槽 → 高温区域驾驶时自动充电。中文自动生效。
+
+---
+
+## StealthModule
+
+给载具（海蛾号 / 海虾号 / 独眼巨人号 / 载具框架载具）加**隐身模块**（Mk1~Mk5）：让攻击性生物在对应距离外不会选中你作为攻击目标，并提供附近利维坦的距离指示。**依赖 Nautilus + VehicleFramework。**
+
+**使用方式**：改装站制造 → 插入载具模块槽 → 超出距离的生物不再攻击。中文自动生效；Mods 选项可开关距离指示器与效果日志。
 
 ---
 

@@ -1,0 +1,17 @@
+{
+  "StealthModule1": "隐身模块 Mk 1",
+  "Tooltip_StealthModule1": "80 米以外的生物不会表现出攻击性或发起攻击。",
+  "StealthModule2": "隐身模块 Mk 2",
+  "Tooltip_StealthModule2": "60 米以外的生物不会表现出攻击性或发起攻击。",
+  "StealthModule3": "隐身模块 Mk 3",
+  "Tooltip_StealthModule3": "40 米以外的生物不会表现出攻击性或发起攻击。",
+  "StealthModule4": "隐身模块 Mk 4",
+  "Tooltip_StealthModule4": "20 米以外的生物不会表现出攻击性或发起攻击。",
+  "StealthModule5": "隐身模块 Mk 5",
+  "Tooltip_StealthModule5": "3 米以外的生物不会表现出攻击性或发起攻击。",
+  "Stealth Modules": "隐身模块",
+  "Stealth Module Options": "隐身模块选项",
+  "Enable Leviathan Distance Indicator": "启用利维坦距离指示器",
+  "Effect Logging": "效果日志",
+  "Write in the BepInEx log whenever a stealth module causes a creature to not attack a target.": "当隐身模块使生物放弃攻击目标时，在 BepInEx 日志中记录。"
+}

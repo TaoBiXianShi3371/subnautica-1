@@ -1,0 +1,17 @@
+{
+  "StealthModule1": "Stealth Module Mk 1",
+  "Tooltip_StealthModule1": "Creatures beyond 80 meters will not be aggressive or attack.",
+  "StealthModule2": "Stealth Module Mk 2",
+  "Tooltip_StealthModule2": "Creatures beyond 60 meters will not be aggressive or attack.",
+  "StealthModule3": "Stealth Module Mk 3",
+  "Tooltip_StealthModule3": "Creatures beyond 40 meters will not be aggressive or attack.",
+  "StealthModule4": "Stealth Module Mk 4",
+  "Tooltip_StealthModule4": "Creatures beyond 20 meters will not be aggressive or attack.",
+  "StealthModule5": "Stealth Module Mk 5",
+  "Tooltip_StealthModule5": "Creatures beyond 3 meters will not be aggressive or attack.",
+  "Stealth Modules": "Stealth Modules",
+  "Stealth Module Options": "Stealth Module Options",
+  "Enable Leviathan Distance Indicator": "Enable Leviathan Distance Indicator",
+  "Effect Logging": "Effect Logging",
+  "Write in the BepInEx log whenever a stealth module causes a creature to not attack a target.": "Write in the BepInEx log whenever a stealth module causes a creature to not attack a target."
+}
