@@ -33,6 +33,7 @@
 | [BlueprintsImprovedUI](BlueprintsImprovedUI/) | 蓝图界面优化：压缩配方图标，一屏更多蓝图 |
 | [SeamothThermal](SeamothThermal/) | 海蛾号热能反应堆：高温区域自动充电 |
 | [StealthModule](StealthModule/) | 隐身模块：载具潜行，超出距离的生物不攻击 |
+| [PlasmaCannonArm](PlasmaCannonArm/) | 海虾号等离子炮机械臂：发射小型等离子弹 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。
@@ -380,6 +381,14 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 给载具（海蛾号 / 海虾号 / 独眼巨人号 / 载具框架载具）加**隐身模块**（Mk1~Mk5）：让攻击性生物在对应距离外不会选中你作为攻击目标，并提供附近利维坦的距离指示。**依赖 Nautilus + VehicleFramework。**
 
 **使用方式**：改装站制造 → 插入载具模块槽 → 超出距离的生物不再攻击。中文自动生效；Mods 选项可开关距离指示器与效果日志。
+
+---
+
+## PlasmaCannonArm
+
+给海虾号（P.R.A.W.N）加**等离子炮机械臂**：发射小型等离子弹，对大型攻击性生物造成高额伤害（单发 100）。**依赖 Nautilus + SeamothArms（提供 ModdedArmsHelper API）。**
+
+**使用方式**：扫描先驱者枪械建筑里的「外星来复枪停滞装置」解锁 → 载具升级控制台制造 → 装到海虾号手臂槽，按住左键发射。中文自动生效。
 
 ---
 
