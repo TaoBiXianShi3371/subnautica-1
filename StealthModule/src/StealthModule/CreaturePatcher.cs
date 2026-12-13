@@ -45,35 +45,35 @@ internal class CreaturePatcher
         {
             if (__instance.name.Contains("GhostLeviathan"))
             {
-                Output(__instance, "Ghost Leviathan: ", num);
+                Output(__instance, Language.main.Get("Ghost Leviathan") + ": ", num);
             }
             else if (__instance.name.Contains("ReaperLeviathan"))
             {
-                Output(__instance, "Reaper Leviathan: ", num);
+                Output(__instance, Language.main.Get("Reaper Leviathan") + ": ", num);
             }
             else if (__instance.name.Contains("SeaDragon"))
             {
-                Output(__instance, "Sea Dragon Leviathan: ", num);
+                Output(__instance, Language.main.Get("Sea Dragon Leviathan") + ": ", num);
             }
             else if (__instance.name.ToLower().Contains("gulper"))
             {
-                Output(__instance, "Gulper: ", num);
+                Output(__instance, Language.main.Get("Gulper") + ": ", num);
             }
             else if (__instance.name.ToLower().Contains("bloop"))
             {
-                Output(__instance, "Bloop: ", num);
+                Output(__instance, Language.main.Get("Bloop") + ": ", num);
             }
             else if (__instance.name.ToLower().Contains("blaza"))
             {
-                Output(__instance, "Blaza: ", num);
+                Output(__instance, Language.main.Get("Blaza") + ": ", num);
             }
             else if (__instance.name.ToLower().Contains("silence"))
             {
-                Output(__instance, "Silence: ", num);
+                Output(__instance, Language.main.Get("Silence") + ": ", num);
             }
             else if (__instance.name.ToLower().Contains("mrteeth"))
             {
-                Output(__instance, "MrTeeth: ", num);
+                Output(__instance, Language.main.Get("MrTeeth") + ": ", num);
             }
         }
     }

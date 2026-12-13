@@ -13,5 +13,14 @@
   "Stealth Module Options": "Stealth Module Options",
   "Enable Leviathan Distance Indicator": "Enable Leviathan Distance Indicator",
   "Effect Logging": "Effect Logging",
-  "Write in the BepInEx log whenever a stealth module causes a creature to not attack a target.": "Write in the BepInEx log whenever a stealth module causes a creature to not attack a target."
+  "Write in the BepInEx log whenever a stealth module causes a creature to not attack a target.": "Write in the BepInEx log whenever a stealth module causes a creature to not attack a target.",
+  "Ghost Leviathan": "Ghost Leviathan",
+  "Reaper Leviathan": "Reaper Leviathan",
+  "Sea Dragon Leviathan": "Sea Dragon Leviathan",
+  "Gulper": "Gulper",
+  "Bloop": "Bloop",
+  "Blaza": "Blaza",
+  "Silence": "Silence",
+  "MrTeeth": "MrTeeth",
+  "StealthUnitMeters": "m"
 }

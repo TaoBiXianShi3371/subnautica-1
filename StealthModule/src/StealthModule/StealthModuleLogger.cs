@@ -54,7 +54,7 @@ internal class StealthModuleLogger : MonoBehaviour
         List<LogEntry> entryList = LogDict.Values.ToList();
         entryList.Sort();
         LogEntry entry = entryList.First();
-        Output(entry.name + Mathf.RoundToInt(entry.distance) + "m", 1f);
+        Output(entry.name + Mathf.RoundToInt(entry.distance) + Language.main.Get("StealthUnitMeters"), 1f);
         LogDict.Clear();
         yield return new WaitForSeconds(1f);
         waiting = false;

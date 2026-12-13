@@ -13,5 +13,14 @@
   "Stealth Module Options": "隐身模块选项",
   "Enable Leviathan Distance Indicator": "启用利维坦距离指示器",
   "Effect Logging": "效果日志",
-  "Write in the BepInEx log whenever a stealth module causes a creature to not attack a target.": "当隐身模块使生物放弃攻击目标时，在 BepInEx 日志中记录。"
+  "Write in the BepInEx log whenever a stealth module causes a creature to not attack a target.": "当隐身模块使生物放弃攻击目标时，在 BepInEx 日志中记录。",
+  "Ghost Leviathan": "幽灵利维坦",
+  "Reaper Leviathan": "死神利维坦",
+  "Sea Dragon Leviathan": "海龙利维坦",
+  "Gulper": "吞咽者利维坦",
+  "Bloop": "布卢普",
+  "Blaza": "布拉扎利维坦",
+  "Silence": "寂静者",
+  "MrTeeth": "齿先生",
+  "StealthUnitMeters": "米"
 }
