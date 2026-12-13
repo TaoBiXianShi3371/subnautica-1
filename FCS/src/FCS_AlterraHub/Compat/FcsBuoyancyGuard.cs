@@ -58,7 +58,11 @@ public static class FcsBuoyancyGuard
             }
 
             if (WaterPlaneField != null) WaterPlaneField.SetValue(player, null);
-            player.SetPrecursorOutOfWater(false);
+            // Do NOT clear precursorOutOfWater: it is the vanilla game's legitimate
+            // "dry interior" flag for precursor facilities, not a stale FCS station
+            // state. Clearing it here makes the game oscillate between underwater /
+            // out-of-water inside precursor facilities, re-triggering the surfacing
+            // splash effect every frame.
             player.UpdateIsUnderwater();
             _fixCount++;
             _badTime = 0f;
