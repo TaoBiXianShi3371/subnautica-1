@@ -31,6 +31,7 @@
 | [Echelon](Echelon/) | 埃施朗号大型载具：鱼雷 / 推进 / 核电池 / 维修 / 轨道炮升级线 |
 | [BloopAndBlaza](BloopAndBlaza/) | 利维坦生物：布卢普与布拉扎两条巨型利维坦 |
 | [BlueprintsImprovedUI](BlueprintsImprovedUI/) | 蓝图界面优化：压缩配方图标，一屏更多蓝图 |
+| [SeamothThermal](SeamothThermal/) | 海蛾号热能反应堆：高温区域自动充电 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。
@@ -362,6 +363,14 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 把 PDA「蓝图」标签页的配方图标压缩到 1×1 背包格大小，并缩小进度条与图钉，让一屏显示更多蓝图、少滚动。
 
 **使用方式**：装上即生效（无配置、无选项、无依赖）。
+
+---
+
+## SeamothThermal
+
+给海蛾号加**热能反应堆模块**：在高温区域（岩浆区）为动力电池自动充电（不可叠加），并把海蛾号的温度伤害调整为只在岩浆里掉血。**依赖 Nautilus。**
+
+**使用方式**：载具升级控制台制造 → 插入海蛾号模块槽 → 高温区域驾驶时自动充电。中文自动生效。
 
 ---
 
