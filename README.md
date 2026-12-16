@@ -34,6 +34,7 @@
 | [SeamothThermal](SeamothThermal/) | 海蛾号热能反应堆：高温区域自动充电 |
 | [StealthModule](StealthModule/) | 隐身模块：载具潜行，超出距离的生物不攻击 |
 | [PlasmaCannonArm](PlasmaCannonArm/) | 海虾号等离子炮机械臂：发射小型等离子弹 |
+| [MoonpoolVehicleRepair](MoonpoolVehicleRepair/) | 月池载具维修：月池停靠自动修复并加速充电 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。
@@ -389,6 +390,14 @@ csproj / 打包脚本 / 反射访问器 / 汉化补丁 / README 骨架。
 给海虾号（P.R.A.W.N）加**等离子炮机械臂**：发射小型等离子弹，对大型攻击性生物造成高额伤害（单发 100）。**依赖 Nautilus + SeamothArms（提供 ModdedArmsHelper API）。**
 
 **使用方式**：扫描先驱者枪械建筑里的「外星来复枪停滞装置」解锁 → 载具升级控制台制造 → 装到海虾号手臂槽，按住左键发射。中文自动生效。
+
+---
+
+## MoonpoolVehicleRepair
+
+让**月池里的载具自动修复**（每 5 秒一次，默认 25 点/次），并提高停靠时的充电速度。作者 AHK1221。
+
+**使用方式**：把载具停进月池即生效；Mods 选项可调「修复量（RepairAmount）」和「充电速度倍率（ChargeSpeedMultiplier）」。中文自动生效。
 
 ---
 
