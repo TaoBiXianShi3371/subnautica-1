@@ -59,7 +59,7 @@ internal static class UpgradedHullReinforcement
 
 		// The recipe is only attached when the modules are enabled; otherwise they stay registered (so old
 		// saves keep resolving the TechType) but cannot be crafted.
-		prefab.SetUnlock(TechType.CyclopsHullModule1);
+		prefab.SetUnlock(TechType.Seamoth);
 		prefab.SetEquipment(EquipmentType.VehicleModule).WithQuickSlotType(QuickSlotType.Passive);
 
 		if (MainPlugin.EnableBetterUpgradeModules.Value)
