@@ -42,6 +42,7 @@ internal static class Localization
                 }
 
                 LanguageHandler.RegisterLocalization(language, lines);
+                Main.Log.LogInfo($"Registered {lines.Count} '{language}' language lines.");
             }
             catch (Exception)
             {

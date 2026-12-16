@@ -1,6 +1,7 @@
 using System;
 using System.Reflection;
 using BepInEx;
+using BepInEx.Logging;
 using HarmonyLib;
 using Nautilus.Handlers;
 
@@ -12,8 +13,11 @@ public class Main : BaseUnityPlugin
 {
     internal static Config config { get; private set; }
 
+    internal static ManualLogSource Log { get; private set; }
+
     private void Awake()
     {
+        Log = Logger;
         Localization.Register();
         config = OptionsPanelHandler.RegisterModOptions<Config>();
 
