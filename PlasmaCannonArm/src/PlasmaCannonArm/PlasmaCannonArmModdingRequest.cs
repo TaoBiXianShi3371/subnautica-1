@@ -23,15 +23,10 @@ public class PlasmaCannonArmModdingRequest : IArmModdingRequest
     {
         GameObject obj = Radical.FindChild(ArmServices.main.objectHelper.FindDeepChild(clonedArm, "elbow"), "torpedoLauncher");
         obj.name = "plasmaCannon";
-        Object.DestroyImmediate(Radical.FindChild(obj, "reload"));
-        Object.DestroyImmediate(Radical.FindChild(obj, "torpedo_innr1"));
-        Object.DestroyImmediate(Radical.FindChild(obj, "torpedo_innr2"));
-        Object.DestroyImmediate(Radical.FindChild(obj, "torpedo_outr1"));
-        Object.DestroyImmediate(Radical.FindChild(obj, "torpedo_outr2"));
-        Object.DestroyImmediate(Radical.FindChild(obj, "TorpedoFirst"));
-        Object.DestroyImmediate(Radical.FindChild(obj, "TorpedoSecond"));
-        Object.DestroyImmediate(Radical.FindChild(obj, "TorpedoReload"));
-        Object.DestroyImmediate(Radical.FindChild(obj, "collider"));
+        foreach (string childName in new[] { "reload", "torpedo_innr1", "torpedo_innr2", "torpedo_outr1", "torpedo_outr2", "TorpedoFirst", "TorpedoSecond", "TorpedoReload", "collider" })
+        {
+            Object.DestroyImmediate(Radical.FindChild(obj, childName));
+        }
 
         GameObject obj2 = Radical.FindChild(obj, "TorpedoSiloFirst");
         obj2.name = "PlasmaTubeRight";
@@ -64,8 +59,9 @@ public class PlasmaCannonArmModdingRequest : IArmModdingRequest
         glowLeft.transform.localPosition = Vector3.zero;
         glowLeft.transform.localScale = new Vector3(1.28f, 1.43f, 7.09f);
         glowLeft.transform.localRotation = Quaternion.Euler(0f, 0f, 0f);
+        Color glowColor = new Color(0.113f, 0.721f, 0.203f, 1f);
         MeshRenderer glowLeftRenderer = glowLeft.GetComponent<MeshRenderer>();
-        glowLeftRenderer.materials[1].color = new Color(0.113f, 0.721f, 0.203f, 1f);
+        glowLeftRenderer.materials[1].color = glowColor;
         Material[] glowLeftMaterials = glowLeftRenderer.materials;
         for (int i = 0; i < glowLeftMaterials.Length; i++)
         {
@@ -77,7 +73,7 @@ public class PlasmaCannonArmModdingRequest : IArmModdingRequest
         glowRight.transform.localPosition = Vector3.zero;
         glowRight.transform.localScale = new Vector3(1.28f, 1.43f, 7.09f);
         glowRight.transform.localRotation = Quaternion.Euler(0f, 0f, 0f);
-        glowRight.GetComponent<MeshRenderer>().materials[1].color = new Color(0.113f, 0.721f, 0.203f, 1f);
+        glowRight.GetComponent<MeshRenderer>().materials[1].color = glowColor;
 
         Texture2D mainTex = Main.assetBundle.LoadAsset<Texture2D>("PlasmaArm_MainTex");
         Texture2D illum = Main.assetBundle.LoadAsset<Texture2D>("PlasmaArm_Illum");
@@ -99,11 +95,10 @@ public class PlasmaCannonArmModdingRequest : IArmModdingRequest
         plasmaArm.transform.localScale = new Vector3(0.13f, 0.13f, 0.13f);
         plasmaArm.transform.localRotation = Quaternion.Euler(0f, 270f, 180f);
 
-        Object.DestroyImmediate(Radical.FindChild(exosuitArmPlasmaCannonGeo, "torpedo_innr1_geo"));
-        Object.DestroyImmediate(Radical.FindChild(exosuitArmPlasmaCannonGeo, "torpedo_innr2_geo"));
-        Object.DestroyImmediate(Radical.FindChild(exosuitArmPlasmaCannonGeo, "torpedo_outr1_geo"));
-        Object.DestroyImmediate(Radical.FindChild(exosuitArmPlasmaCannonGeo, "torpedo_outr2_geo"));
-        Object.DestroyImmediate(Radical.FindChild(exosuitArmPlasmaCannonGeo, "torpedo_reload_geo"));
+        foreach (string childName in new[] { "torpedo_innr1_geo", "torpedo_innr2_geo", "torpedo_outr1_geo", "torpedo_outr2_geo", "torpedo_reload_geo" })
+        {
+            Object.DestroyImmediate(Radical.FindChild(exosuitArmPlasmaCannonGeo, childName));
+        }
 
         CoroutineTask<GameObject> powerTransmitterRequest = CraftData.GetPrefabForTechTypeAsync(TechType.PowerTransmitter, true);
         yield return powerTransmitterRequest;

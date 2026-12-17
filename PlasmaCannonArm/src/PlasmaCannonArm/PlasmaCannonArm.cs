@@ -1,5 +1,8 @@
+using System;
+using System.Reflection;
 using BepInEx;
-using ModdedArmsHelper.API;
+using BepInEx.Logging;
+using HarmonyLib;
 using UnityEngine;
 
 namespace PlasmaCannonArm;
@@ -10,11 +13,22 @@ namespace PlasmaCannonArm;
 [BepInDependency("com.snmodding.nautilus")]
 internal class PlasmaCannonArm : BaseUnityPlugin
 {
+    internal static ManualLogSource Log { get; private set; }
+
     private void Awake()
     {
-        Logger.LogInfo("Awake");
+        Log = Logger;
+        Log.LogInfo("Awake");
         Localization.Register();
         new PlasmaCannonArmPrefab().Patch();
         Main.assetBundle = AssetBundle.LoadFromFile(Main.modFolder + "/Assets/plasma_arm.asset");
+        try
+        {
+            Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), "com.senna.plasmacannonarm");
+        }
+        catch (Exception ex)
+        {
+            Log.LogError("Harmony patch failed: " + ex.Message);
+        }
     }
 }

@@ -5,17 +5,22 @@ namespace PlasmaCannonArm;
 
 public class PlasmaBullet : Bullet
 {
-    public float lifeTime = 2f;
+    private const float BaseDamage = 100f;
+    private const float ChargeDamageBonus = 200f;
+    private const float BaseSpeed = 50f;
+    private const float ChargeSpeedBonus = 50f;
+    private const float BaseLifeTime = 2f;
+    private const float ChargeLifeTimeBonus = 1f;
 
-    public float speed = 50f;
-
-    private readonly float plasmaDamage = 100f;
-
-    private TrailRenderer trailR;
+    private int chargeLevel;
 
     protected override bool speedDependsOnEnergy => false;
 
-    protected override float shellRadius => base.shellRadius;
+    /// <summary>Applied before Shoot: each charge level adds +200 damage, +50 m/s, +1 s lifetime.</summary>
+    public void SetChargeLevel(int level)
+    {
+        chargeLevel = level;
+    }
 
     protected override void Awake()
     {
@@ -31,35 +36,27 @@ public class PlasmaBullet : Bullet
         obj.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
         obj.transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
 
-        trailR = gameObject.AddComponent<TrailRenderer>();
-        trailR.shadowCastingMode = ShadowCastingMode.On;
-        trailR.material = Object.Instantiate(Main.plasma_Material);
-        trailR.alignment = LineAlignment.View;
-        trailR.material.color = Color.green;
-        trailR.startWidth = 0.18f;
-        trailR.endWidth = 0f;
-        trailR.time = 0.3f;
-    }
-
-    protected override void Update()
-    {
-        base.Update();
+        TrailRenderer trail = gameObject.AddComponent<TrailRenderer>();
+        trail.shadowCastingMode = ShadowCastingMode.On;
+        trail.material = Object.Instantiate(Main.plasma_Material);
+        trail.alignment = LineAlignment.View;
+        trail.material.color = Color.green;
+        trail.startWidth = 0.18f;
+        trail.endWidth = 0f;
+        trail.time = 0.3f;
     }
 
     public override void Shoot(Vector3 position, Quaternion rotation, float speed, float lifeTime)
     {
-        base.Shoot(position, rotation, this.speed + speed, this.lifeTime);
+        base.Shoot(position, rotation,
+            BaseSpeed + ChargeSpeedBonus * chargeLevel + speed,
+            BaseLifeTime + ChargeLifeTimeBonus * chargeLevel);
     }
 
     protected override void OnHit(RaycastHit hitInfo)
     {
         AddDamageToTarget(hitInfo.transform.gameObject);
-        AddForceToTarget(gameObject, hitInfo.transform.gameObject);
-        Object.Destroy(base.go);
-    }
-
-    protected override void OnEnergyDepleted()
-    {
+        AddForceToTarget(hitInfo.transform.gameObject);
         Object.Destroy(base.go);
     }
 
@@ -79,7 +76,7 @@ public class PlasmaBullet : Bullet
         {
             if (liveMixin.IsAlive())
             {
-                liveMixin.TakeDamage(plasmaDamage, position, DamageType.Normal, null);
+                liveMixin.TakeDamage(BaseDamage + ChargeDamageBonus * chargeLevel, position, DamageType.Normal, null);
             }
         }
         else if (targetObject.GetComponent<BreakableResource>() != null)
@@ -88,19 +85,17 @@ public class PlasmaBullet : Bullet
         }
     }
 
-    private void AddForceToTarget(GameObject sourceObject, GameObject targetObject)
+    private void AddForceToTarget(GameObject targetObject)
     {
         Rigidbody rigidbody = targetObject.GetComponent<Rigidbody>();
-        Vector3 forward = sourceObject.transform.forward;
-        if (rigidbody != null)
+        Vector3 force = transform.forward * 20f;
+        if (rigidbody == null)
         {
-            rigidbody.AddForce(forward * 20f, ForceMode.Acceleration);
-            return;
+            rigidbody = targetObject.GetComponentInChildren<Rigidbody>();
         }
-        rigidbody = targetObject.GetComponentInChildren<Rigidbody>();
         if (rigidbody != null)
         {
-            rigidbody.AddForce(forward * 20f, ForceMode.Acceleration);
+            rigidbody.AddForce(force, ForceMode.Acceleration);
         }
     }
 }

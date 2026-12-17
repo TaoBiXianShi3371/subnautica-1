@@ -12,10 +12,14 @@ namespace PlasmaCannonArm;
 
 internal class PlasmaCannonArmPrefab : CraftableModdedArm
 {
+    /// <summary>Assigned once the prefab is constructed; used by the legacy unlock patch.</summary>
+    internal static TechType ArmTechType { get; private set; }
+
     [SetsRequiredMembers]
     internal PlasmaCannonArmPrefab()
-        : base("ExosuitPlasmaCannonArm", "P.R.A.W.N Plasma Cannon Arm", "Allows P.R.A.W.N suit to firing small plasma bullets.", ArmType.ExosuitArm, ArmTemplate.TorpedoArm, TechType.ExosuitTorpedoArmModule, null)
+        : base("ExosuitPlasmaCannonArm", "P.R.A.W.N Plasma Cannon Arm", "Allows P.R.A.W.N suit to firing small plasma bullets.", ArmType.ExosuitArm, ArmTemplate.TorpedoArm, TechType.Exosuit, null)
     {
+        ArmTechType = Info.TechType;
     }
 
     protected override RegisterArmRequest RegisterArm()
