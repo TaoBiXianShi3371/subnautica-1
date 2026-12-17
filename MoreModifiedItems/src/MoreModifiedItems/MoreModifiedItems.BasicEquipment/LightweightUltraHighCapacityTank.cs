@@ -39,7 +39,7 @@ internal static class LightweightUltraHighCapacityTank
 		{
 			GadgetExtensions.SetPdaGroupCategoryAfter(Instance, val, val2, TechType.HighCapacityTank);
 		}
-		GadgetExtensions.SetUnlock(Instance, TechType.HighCapacityTank, 1).WithAnalysisTech(null, null, null);
+		GadgetExtensions.SetUnlock(Instance, TechType.Workbench, 1).WithAnalysisTech(null, null, null);
 		CloneTemplate gameObject = new CloneTemplate(Instance.Info, TechType.HighCapacityTank)
 		{
 			ModifyPrefab = delegate(GameObject obj)

@@ -14,32 +14,39 @@ internal static class ReinforcedStillsuitMK3
 
 	internal static void CreateAndRegister()
 	{
-		if (!DeathrunCompat.DeathrunLoaded() || !DeathrunCompat.VersionCheck())
+		TechType val2 = ReinforcedStillsuitMK2.Instance != null ? ReinforcedStillsuitMK2.Instance.Info.TechType : TechType.None;
+		if (val2 == TechType.None)
 		{
+			Plugin.Log.LogError("Failed to load Reinforced Water Filtration Suit Mk3 - Reinforced Stillsuit MK2 is not registered");
 			return;
 		}
-		TechType val = default(TechType);
-		TechType val2 = default(TechType);
-		TechType val3 = default(TechType);
-		if (!TechTypeExtensions.FromString("deathrunremade_reinforcedsuit3", out val, true) | !TechTypeExtensions.FromString("rssuitmk2", out val2, true) | !TechTypeExtensions.FromString("deathrunremade_lavalizardscale", out val3, true))
+		// DeathrunRemade is optional: without its suit / scale TechTypes the item still registers,
+		// falling back to a vanilla sprite and slot target and dropping the scale ingredient.
+		TechType val = TechType.ReinforcedDiveSuit;
+		TechType val3 = TechType.None;
+		bool hasDrParts = DeathrunCompat.DeathrunLoaded() && DeathrunCompat.VersionCheck() && TechTypeExtensions.FromString("deathrunremade_reinforcedsuit3", out val, true) && TechTypeExtensions.FromString("deathrunremade_lavalizardscale", out val3, true);
+		if (!hasDrParts)
 		{
-			Plugin.Log.LogError($"Failed to load Reinforced Water Filtration Suit Mk3 - {val}, {val2}, {val3}");
-			return;
+			val = TechType.ReinforcedDiveSuit;
 		}
 		Instance = new CustomPrefab("rssuitmk3", "Reinforced Enhanced Water Filtration Suit Mk3", "An upgraded dive suit capable of protecting the user at all depths and providing heat protection up to 90C while also containing the water recycling feature of the Enhanced Water Filtration Suit", SpriteManager.Get(val));
 		PrefabInfo info = Instance.Info;
 		info.WithSizeInInventory(new Vector2int(2, 3));
 		GadgetExtensions.SetEquipment(Instance, EquipmentType.Body);
+		List<Ingredient> ingredients = new List<Ingredient>
+		{
+			new Ingredient(val2, 1),
+			new Ingredient(TechType.AramidFibers, 1),
+			new Ingredient(TechType.Kyanite, 2)
+		};
+		if (hasDrParts)
+		{
+			ingredients.Add(new Ingredient(val3, 2));
+		}
 		GadgetExtensions.SetRecipe(Instance, new RecipeData
 		{
 			craftAmount = 1,
-			Ingredients = new List<Ingredient>
-			{
-				new Ingredient(val2, 1),
-				new Ingredient(TechType.AramidFibers, 1),
-				new Ingredient(TechType.Kyanite, 2),
-				new Ingredient(val3, 2)
-			}
+			Ingredients = ingredients
 		}).WithCraftingTime(5f).WithFabricatorType(CraftTree.Type.Workbench)
 			.WithStepsToFabricatorTab("BodyMenu".Split('/'));
 		TechGroup val4 = default(TechGroup);
@@ -49,7 +56,7 @@ internal static class ReinforcedStillsuitMK3
 		{
 			GadgetExtensions.SetPdaGroupCategoryAfter(Instance, val4, val5, val2);
 		}
-		GadgetExtensions.SetUnlock(Instance, val, 1).WithAnalysisTech(null, null, null);
+		GadgetExtensions.SetUnlock(Instance, TechType.Workbench, 1).WithAnalysisTech(null, null, null);
 		CloneTemplate gameObject = new CloneTemplate(Instance.Info, TechType.WaterFiltrationSuit)
 		{
 			ModifyPrefab = delegate(GameObject obj)

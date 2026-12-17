@@ -15,17 +15,14 @@ internal static class ReinforcedStillsuitMK2
 
 	internal static void CreateAndRegister()
 	{
-		if (!DeathrunCompat.DeathrunLoaded() || !DeathrunCompat.VersionCheck())
+		// DeathrunRemade is optional: without its suit / scale TechTypes the item still registers,
+		// falling back to a vanilla sprite and slot target and dropping the scale ingredient.
+		TechType val = TechType.ReinforcedDiveSuit;
+		TechType val3 = TechType.None;
+		bool hasDrParts = DeathrunCompat.DeathrunLoaded() && DeathrunCompat.VersionCheck() && TechTypeExtensions.FromString("deathrunremade_reinforcedsuit2", out val, true) && TechTypeExtensions.FromString("deathrunremade_spineeelscale", out val3, true);
+		if (!hasDrParts)
 		{
-			return;
-		}
-		TechType val = default(TechType);
-		TechType val2 = default(TechType);
-		TechType val3 = default(TechType);
-		if (!TechTypeExtensions.FromString("deathrunremade_reinforcedsuit2", out val, true) | !TechTypeExtensions.FromString("deathrunremade_reinforcedfiltrationsuit", out val2, true) | !TechTypeExtensions.FromString("deathrunremade_spineeelscale", out val3, true))
-		{
-			Plugin.Log.LogError($"Failed to load Reinforced Stillsuit MKII - {val}, {val2}, {val3}");
-			return;
+			val = TechType.ReinforcedDiveSuit;
 		}
 		Instance = new CustomPrefab("rssuitmk2", "Reinforced Enhanced Water Filtration Suit Mk2", "An upgraded dive suit capable of protecting the user at depths up to 1300m and providing heat protection up to 75C while also containing the water recycling feature of the Enhanced Water Filtration Suit", SpriteManager.Get(val));
 		PrefabInfo info = Instance.Info;
@@ -41,7 +38,10 @@ internal static class ReinforcedStillsuitMK2
 		list.Add(new Ingredient(info.TechType, 1));
 		list.Add(new Ingredient(TechType.AramidFibers, 1));
 		list.Add(new Ingredient(TechType.AluminumOxide, 2));
-		list.Add(new Ingredient(val3, 2));
+		if (hasDrParts)
+		{
+			list.Add(new Ingredient(val3, 2));
+		}
 		val4.Ingredients = list;
 		GadgetExtensions.SetRecipe(instance, val4).WithCraftingTime(5f).WithFabricatorType(CraftTree.Type.Workbench)
 			.WithStepsToFabricatorTab("BodyMenu".Split('/'));
@@ -57,7 +57,7 @@ internal static class ReinforcedStillsuitMK2
 			info = ReinforcedEnhancedStillsuit.Instance.Info;
 			GadgetExtensions.SetPdaGroupCategoryAfter(instance2, val7, val8, info.TechType);
 		}
-		GadgetExtensions.SetUnlock(Instance, val, 1).WithAnalysisTech(null, null, null);
+		GadgetExtensions.SetUnlock(Instance, TechType.Workbench, 1).WithAnalysisTech(null, null, null);
 		CloneTemplate gameObject = new CloneTemplate(Instance.Info, TechType.WaterFiltrationSuit)
 		{
 			ModifyPrefab = delegate(GameObject obj)

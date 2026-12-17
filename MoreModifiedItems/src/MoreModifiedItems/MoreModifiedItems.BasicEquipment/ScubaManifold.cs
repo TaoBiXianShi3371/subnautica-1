@@ -5,6 +5,7 @@ using Nautilus.Assets;
 using Nautilus.Assets.Gadgets;
 using Nautilus.Assets.PrefabTemplates;
 using Nautilus.Crafting;
+using Nautilus.Handlers;
 using Nautilus.Utility;
 using UnityEngine;
 
@@ -37,7 +38,7 @@ internal static class ScubaManifold
 		{
 			GadgetExtensions.SetPdaGroupCategory(Instance, TechGroup.Personal, TechCategory.Equipment);
 		}
-		GadgetExtensions.SetUnlock(Instance, TechType.Rebreather, 1).WithAnalysisTech(null, null, null);
+		KnownTechHandler.UnlockOnStart(Instance.Info.TechType);
 		GadgetExtensions.SetRecipe(Instance, new RecipeData
 		{
 			Ingredients = new List<Ingredient>

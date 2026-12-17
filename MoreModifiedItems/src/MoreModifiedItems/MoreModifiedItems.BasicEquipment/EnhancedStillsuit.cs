@@ -38,7 +38,7 @@ internal static class EnhancedStillsuit
 		{
 			GadgetExtensions.SetPdaGroupCategoryAfter(Instance, val, val2, TechType.WaterFiltrationSuit);
 		}
-		GadgetExtensions.SetUnlock(Instance, TechType.WaterFiltrationSuit, 1).WithAnalysisTech(null, null, null);
+		GadgetExtensions.SetUnlock(Instance, TechType.Workbench, 1).WithAnalysisTech(null, null, null);
 		CloneTemplate gameObject = new CloneTemplate(Instance.Info, TechType.WaterFiltrationSuit)
 		{
 			ModifyPrefab = delegate(GameObject obj)

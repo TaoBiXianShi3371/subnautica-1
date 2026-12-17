@@ -39,7 +39,7 @@ internal static class UltraGlideSwimChargeFins
 		{
 			GadgetExtensions.SetPdaGroupCategoryAfter(Instance, val, val2, TechType.UltraGlideFins);
 		}
-		GadgetExtensions.SetUnlock(Instance, TechType.UltraGlideFins, 1).WithAnalysisTech(null, null, null);
+		GadgetExtensions.SetUnlock(Instance, TechType.Workbench, 1).WithAnalysisTech(null, null, null);
 		CloneTemplate gameObject = new CloneTemplate(Instance.Info, TechType.UltraGlideFins)
 		{
 			ModifyPrefab = delegate(GameObject obj)
