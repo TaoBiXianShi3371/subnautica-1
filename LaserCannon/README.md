@@ -37,14 +37,14 @@ BepInEx/plugins/LaserCannon/
 
 | | 原版 | MK2 | MK3 |
 |---|---|---|---|
-| 每发伤害 | 50 | 65（+30%） | 80（+60%） |
-| 每发能耗 | 3.5 | 2.45（−30%） | 1.4（−60%） |
+| 每发伤害 | 625 | 812.5（+30%） | 1000（+60%） |
+| 每发能耗 | 25 | 17.5（−30%） | 10（−60%） |
 | 图标 | 橙黄（原版） | 青 | 洋红 |
 | 光束颜色 | 选项统一配置（三个型号一致） | 同左 | 同左 |
 | 配方 | 排斥炮 ×1、推进炮 ×1、动力电池 ×2、高级接线盒 ×2（上游原配方） | 激光炮 ×1、动力电池 ×2、磁铁矿 ×2、锂 ×2、钻石 ×2 | 激光炮 MK2 ×1、氧化铝晶体 ×2、盐酸 ×2、反应堆控制棒 ×2、铀矿石 ×2 |
 
 三个型号共用同一套逻辑，只是数值不同（常量在 `LaserVariant.cs` 顶部的 `BaseDamage` 与各型号的
-`DamageScale` / `EnergyScale`）；**光束颜色由选项统一配置**，三个型号一致。伤害**不再是选项**：原版固定 50，
+`DamageScale` / `EnergyScale`）；**光束颜色由选项统一配置**，三个型号一致。伤害**不再是选项**：原版固定 625，
 两个升级按倍率放大。MK2/MK3 的图标是原版图按型号着色（青 / 洋红），由 `work/gen_icons.py` 生成，构图与分辨率不变。
 
 ## 「模块和蓝图时有时无」的排查结论
@@ -78,7 +78,7 @@ then reappear and then goes off again"）在代码里能对上三条链，任意
 | 9 | `Utils.InstantiateDeactivated` 已从游戏移除 | 自写 `PrefabUtils.InstantiateDeactivated` |
 | 10 | `required` 成员（Nautilus `CustomPrefab.Info`） | `Polyfills.cs` + 构造函数补 `[SetsRequiredMembers]` |
 | 11 | 开火节奏是"每帧结算 + 全局相位闪烁" | 上游在 `isRepeat` 期间**每帧**结算伤害，而 `isRepeat` 由 `Mathf.Repeat(Time.time, 0.4f)` 的相位决定 → 轻点一下能吃到好几帧伤害、连点更是无限缩短攻击间隔；光束只在 0.3/0.4 的相位里亮，点快了就是一闪。现在：**每次点击 = 1 发**（`ShotInterval` 0.5s、`BeamDuration` 0.6s，伤害与能量各结算一次），按住按同一节奏连发，光束可见期内只跟随准星、不重复命中 |
-| 12 | 伤害滑块让基础数值漂移 | 删除 `Damage` 选项与 `Settings.Damage`；基础伤害固定 `LaserVariant.BaseDamage = 50`，MK2/MK3 按 `DamageScale` 放大。旧 cfg 里的 `Damage = 50` 已不再读取，可手动删掉 |
+| 12 | 伤害滑块让基础数值漂移 | 删除 `Damage` 选项与 `Settings.Damage`；基础伤害固定 `LaserVariant.BaseDamage = 625`、基础能耗固定 `BaseEnergy = 25`，MK2/MK3 按 `DamageScale` / `EnergyScale` 放大。旧 cfg 里的 `Damage = 50` 已不再读取，可手动删掉 |
 
 **没动的**：激光命中判定、伤害/力反馈、光束渲染、音效、升级控制台集成、`NautilusExpander` 注册流程。
 

@@ -11,10 +11,10 @@ namespace LaserCannon;
 internal sealed class LaserVariant
 {
     /// <summary>Damage of one shot from the base module. Fixed: the damage slider is gone.</summary>
-    public const float BaseDamage = 50f;
+    public const float BaseDamage = 625f;
 
     /// <summary>Energy of one shot from the base module.</summary>
-    public const float BaseEnergy = 1f + BaseDamage * 0.05f;
+    public const float BaseEnergy = 25f;
 
     public static readonly LaserVariant Base = new LaserVariant(
         "LaserCannon",
