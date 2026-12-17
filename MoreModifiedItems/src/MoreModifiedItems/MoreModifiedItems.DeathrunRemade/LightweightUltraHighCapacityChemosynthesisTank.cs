@@ -19,38 +19,34 @@ internal static class LightweightUltraHighCapacityChemosynthesisTank
 
 	internal static void CreateAndRegister()
 	{
-		// DeathrunRemade is optional: when its chemosynthesis tank isn't installed the item still
-		// registers, only the DeathrunRemade-only ingredient is dropped.
-		bool hasDrTank = EnumHandler.TryGetValue<TechType>("chemosynthesistank", out chemosynthesistank) || EnumHandler.TryGetValue<TechType>("deathrunremade_chemosynthesistank", out chemosynthesistank);
+		if (!EnumHandler.TryGetValue<TechType>("chemosynthesistank", out chemosynthesistank) && !EnumHandler.TryGetValue<TechType>("deathrunremade_chemosynthesistank", out chemosynthesistank))
+		{
+			return;
+		}
 		Instance = new CustomPrefab("lwuhcctank", "Lightweight Ultra High Capacity Chemosynthesis Tank", "Has all the benefits of the Lightweight Ultra High Capacity and the 4x the oxygen production of the Chemosynthesis Tank", SpriteManager.Get(TechType.HighCapacityTank));
 		PrefabInfo info = Instance.Info;
 		info.WithSizeInInventory(new Vector2int(3, 4));
 		GadgetExtensions.SetEquipment(Instance, EquipmentType.Tank);
-		List<Ingredient> ingredients = new List<Ingredient>
-		{
-			new Ingredient(TechType.HighCapacityTank, 1)
-		};
-		if (hasDrTank)
-		{
-			ingredients.Add(new Ingredient(chemosynthesistank, 1));
-		}
-		ingredients.Add(new Ingredient(TechType.Lubricant, 2));
-		ingredients.Add(new Ingredient(TechType.HydrochloricAcid, 1));
 		GadgetExtensions.SetRecipe(Instance, new RecipeData
 		{
 			craftAmount = 1,
-			Ingredients = ingredients
+			Ingredients = new List<Ingredient>
+			{
+				new Ingredient(TechType.HighCapacityTank, 1),
+				new Ingredient(chemosynthesistank, 1),
+				new Ingredient(TechType.Lubricant, 2),
+				new Ingredient(TechType.HydrochloricAcid, 1)
+			}
 		}).WithCraftingTime(5f).WithFabricatorType(CraftTree.Type.Workbench)
 			.WithStepsToFabricatorTab("TankMenu".Split('/'));
 		TechGroup val = default(TechGroup);
 		TechCategory val2 = default(TechCategory);
 		int num = default(int);
-		TechType pdaAnchor = hasDrTank ? chemosynthesistank : TechType.HighCapacityTank;
-		if (CraftData.GetBuilderIndex(pdaAnchor, out val, out val2, out num))
+		if (CraftData.GetBuilderIndex(chemosynthesistank, out val, out val2, out num))
 		{
-			GadgetExtensions.SetPdaGroupCategoryAfter(Instance, val, val2, pdaAnchor);
+			GadgetExtensions.SetPdaGroupCategoryAfter(Instance, val, val2, chemosynthesistank);
 		}
-		GadgetExtensions.SetUnlock(Instance, TechType.Workbench, 1).WithAnalysisTech(null, null, null);
+		GadgetExtensions.SetUnlock(Instance, chemosynthesistank, 1).WithAnalysisTech(null, null, null);
 		CloneTemplate gameObject = new CloneTemplate(Instance.Info, TechType.HighCapacityTank)
 		{
 			ModifyPrefab = delegate(GameObject obj)
@@ -66,7 +62,7 @@ internal static class LightweightUltraHighCapacityChemosynthesisTank
 		Instance.Register();
 		Dictionary<TechType, TechType> overrideMap = EquipmentPatcher.OverrideMap;
 		info = Instance.Info;
-		overrideMap.Add(info.TechType, hasDrTank ? chemosynthesistank : TechType.PlasteelTank);
+		overrideMap.Add(info.TechType, chemosynthesistank);
 		Plugin.Log.LogInfo("Lightweight Ultra High Capacity Chemosynthesis Tank registered");
 	}
 }
