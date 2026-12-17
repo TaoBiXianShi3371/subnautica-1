@@ -9,6 +9,7 @@ public class PlasmaCannonArmHandler : ArmHandler, IExosuitArm
 {
     private const float Cooldown = 1f;
     private const float ChargeInterval = 1f;
+    private const int MaxChargeLevel = 3;
     private const float BaseEnergyCost = 0.5f;
     private const float ChargeEnergyCost = 5f;
 
@@ -76,6 +77,10 @@ public class PlasmaCannonArmHandler : ArmHandler, IExosuitArm
     bool IExosuitArm.OnUseHeld(out float cooldownDuration)
     {
         cooldownDuration = 0f;
+        if (isCharging && Time.time - chargeStartTime >= MaxChargeLevel * ChargeInterval)
+        {
+            Fire();
+        }
         return false;
     }
 
@@ -87,10 +92,15 @@ public class PlasmaCannonArmHandler : ArmHandler, IExosuitArm
         {
             return false;
         }
-        isCharging = false;
-        int chargeLevel = Mathf.FloorToInt((Time.time - chargeStartTime) / ChargeInterval);
-        Shoot(chargeLevel);
+        Fire();
         return true;
+    }
+
+    private void Fire()
+    {
+        isCharging = false;
+        int chargeLevel = Mathf.Min(MaxChargeLevel, Mathf.FloorToInt((Time.time - chargeStartTime) / ChargeInterval));
+        Shoot(chargeLevel);
     }
 
     void IExosuitArm.Update(ref Quaternion aimDirection)

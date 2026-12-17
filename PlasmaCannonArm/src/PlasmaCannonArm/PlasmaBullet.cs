@@ -8,7 +8,6 @@ public class PlasmaBullet : Bullet
     private const float BaseDamage = 100f;
     private const float ChargeDamageBonus = 200f;
     private const float BaseSpeed = 50f;
-    private const float ChargeSpeedBonus = 50f;
     private const float BaseLifeTime = 2f;
     private const float ChargeLifeTimeBonus = 1f;
 
@@ -16,7 +15,7 @@ public class PlasmaBullet : Bullet
 
     protected override bool speedDependsOnEnergy => false;
 
-    /// <summary>Applied before Shoot: each charge level adds +200 damage, +50 m/s, +1 s lifetime.</summary>
+    /// <summary>Applied before Shoot: each charge level adds +200 damage and +1 s lifetime.</summary>
     public void SetChargeLevel(int level)
     {
         chargeLevel = level;
@@ -48,9 +47,7 @@ public class PlasmaBullet : Bullet
 
     public override void Shoot(Vector3 position, Quaternion rotation, float speed, float lifeTime)
     {
-        base.Shoot(position, rotation,
-            BaseSpeed + ChargeSpeedBonus * chargeLevel + speed,
-            BaseLifeTime + ChargeLifeTimeBonus * chargeLevel);
+        base.Shoot(position, rotation, BaseSpeed + speed, BaseLifeTime + ChargeLifeTimeBonus * chargeLevel);
     }
 
     protected override void OnHit(RaycastHit hitInfo)
