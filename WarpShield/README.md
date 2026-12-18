@@ -46,7 +46,7 @@ BepInEx/plugins/WarpShield/
 - **扫描裂空者**：扫描裂空者（`TechType.Warper`）的 PDA 条目解锁。
 - **击杀裂空者**：击杀任意裂空者时解锁（`Warper.OnKill` 前缀）。
 - **关闭「需要击杀」选项时**：首次被裂空者折跃攻击命中（`WarpBall.Warp` 目标为玩家）时解锁。
-- 上游遗留：原 DLL 还调用 `KnownTechHandler.SetAnalysisTechEntry((TechType)4242, ...)`，4242 在当前游戏中是 `PrecursorPrisonIonGenerator`（先遣者监狱离子发生器），即解锁该蓝图时也会连带解锁本模块。本版按行为基线原样保留（见「与上游的差异」）。
+- **分析绑定**：`KnownTechHandler.SetAnalysisTechEntry(TechType.Warper, { WarpShieldModule })`——解锁/分析裂空者条目时连带解锁。上游原 DLL 此处是 `(TechType)4242` = `PrecursorPrisonIonGenerator`（离子发生器），与「扫描/击杀裂空者」对不上，判定为笔误，已改为 `Warper`（见「与上游的差异」）。
 
 ## 效果
 
@@ -77,11 +77,11 @@ BepInEx/plugins/WarpShield/
 | 日志清理 | `Awake` 打印 `"Phasic Stabilizer 1.3.0 loaded."`（带版本号） | 去掉版本号与无意义版本信息，仅保留一行 `Warp Shield loaded.`；无周期/调试日志（上游本来也没有版本检测逻辑） |
 | 死代码 | `MainPatcher` 里 `isSeamothWarpShielded` / `isPrawnWarpShielded` / `isWarperSlain` 三个从未使用的静态字段 | 删除 |
 | 文案 | 物品名带前导空格 `" Phasic Stabilization Module"`；描述拼写错误 `teleportion` | 修正为 `Phasic Stabilization Module` 与 `teleportation` |
-| 枚举可读性 | 反编译字节码中为数字枚举（1501/36/34/56/6/11/9/4242/2549） | 全部换成具名枚举（`HullReinforcementModule`、`Diamond`、`AdvancedWiringKit`、`Polyaniline`、`SeamothUpgrades`、`VehicleUpgrades`、`VehicleModule`、`PrecursorPrisonIonGenerator`、`Warper`），数值与当前游戏一致 |
+| 枚举可读性 | 反编译字节码中为数字枚举（1501/36/34/56/6/11/9/4242/2549） | 全部换成具名枚举（`HullReinforcementModule`、`Diamond`、`AdvancedWiringKit`、`Polyaniline`、`SeamothUpgrades`、`VehicleUpgrades`、`VehicleModule`、`Warper`），数值与当前游戏一致 |
+| 解锁绑定笔误 | `SetAnalysisTechEntry((TechType)4242, ...)` 的 4242 在当前游戏是 `PrecursorPrisonIonGenerator`（离子发生器），与「扫描/击杀裂空者」的描述无关，疑似笔误 | 改为 `TechType.Warper`（裂空者），与扫描/击杀两条解锁路径一致 |
 
 ### 没动的部分及原因
 
-- **`SetAnalysisTechEntry(TechType.PrecursorPrisonIonGenerator, { WarpShieldModule })`**：这是上游 DLL 里写死的 `(TechType)4242` 的实际含义；看上去与「扫描/击杀裂空者」的描述无关，可能是作者笔误或历史遗留。由于行为基线是成品 DLL、且扫描与击杀裂空者的解锁路径已有独立补丁，本版未擅自更改其解锁关系；如确认是 bug 可改为 `TechType.Warper`。
 - **玩法数值与配方**：克隆模板、配方材料/数量、制作位置、装备类型、数据库分类均未改动。
 - **图标资源**：`Assets/WarpShieldModule.png` 原样保留，未重新绘制。
 - **锁定模式判断**：仍只在 `Player.Mode.LockedPiloting` 下保护载具内玩家（原版行为）。

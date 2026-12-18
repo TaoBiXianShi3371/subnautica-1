@@ -45,7 +45,8 @@ public static class WarpShieldModule
         prefab.SetEquipment(EquipmentType.VehicleModule);
         prefab.Register();
 
-        // Kept from upstream: 4242 in the original DLL is TechType.PrecursorPrisonIonGenerator.
-        KnownTechHandler.SetAnalysisTechEntry(TechType.PrecursorPrisonIonGenerator, new[] { TechTypeID });
+        // Upstream bound this to (TechType)4242 = PrecursorPrisonIonGenerator, which does not match the
+        // "scan or kill a Warper" unlock; fixed to Warper so it unlocks with the Warper analysis entry.
+        KnownTechHandler.SetAnalysisTechEntry(TechType.Warper, new[] { TechTypeID });
     }
 }
