@@ -1,0 +1,20 @@
+{
+  "ShowUnlockRequirements": "ShowUnlockRequirements",
+  "<color=#ffc600>Configuration:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>": "<color=#ffc600>Configuration:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>",
+  " • Mark <color=#ffc600>hidden</color> nodes as <color=#ffc600>unknown</color>": " • Mark <color=#ffc600>hidden</color> nodes as <color=#ffc600>unknown</color>",
+  "While this is enabled, every item in the game that is marked 'hidden' becomes 'unknown'.\n\nThis allows almost all items which you don't have unlocked to now appear in crafting and building menus.\n\nRequires a restart to take effect.": "While this is enabled, every item in the game that is marked 'hidden' becomes 'unknown'.\n\nThis allows almost all items which you don't have unlocked to now appear in crafting and building menus.\n\nRequires a restart to take effect.",
+  " • Darken <color=#ffc600>unknown</color> craft nodes (%)": " • Darken <color=#ffc600>unknown</color> craft nodes (%)",
+  "Applies a tint to unknown item nodes, so you can differentiate them from unlocked item nodes.\n\n100% is fully tinted, 0% is no tint.": "Applies a tint to unknown item nodes, so you can differentiate them from unlocked item nodes.\n\n100% is fully tinted, 0% is no tint.",
+  "<color=#ffc600>Vanilla tooltip:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>": "<color=#ffc600>Vanilla tooltip:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>",
+  " • Hide \"<color=#ffc600>Ingredients unknown</color>\" text": " • Hide \"<color=#ffc600>Ingredients unknown</color>\" text",
+  "<color=#ffc600>Modded tooltip:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>": "<color=#ffc600>Modded tooltip:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>",
+  " • Show in <color=#ffc600>crafting</color> menus": " • Show in <color=#ffc600>crafting</color> menus",
+  "This affects: fabricators, workbenches, mobile vehicle bay, etc.": "This affects: fabricators, workbenches, mobile vehicle bay, etc.",
+  " • Show in <color=#ffc600>building</color> menus": " • Show in <color=#ffc600>building</color> menus",
+  "This affects: habitat builder": "This affects: habitat builder",
+  " • Show in <color=#ffc600>PDA</color> menus": " • Show in <color=#ffc600>PDA</color> menus",
+  "This affects: PDA blueprints tab": "This affects: PDA blueprints tab",
+  "<color=#ffc600>Miscellaneous:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>": "<color=#ffc600>Miscellaneous:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>",
+  " • Enable this mod": " • Enable this mod",
+  "Requires a restart to take effect, but allows you to disable the mod without uninstalling it": "Requires a restart to take effect, but allows you to disable the mod without uninstalling it"
+}

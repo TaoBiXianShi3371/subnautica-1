@@ -1,0 +1,20 @@
+{
+  "PrawnDrillArmUpgrades": "海虾号钻臂升级",
+  "PrawnDrillArmMK2": "海虾号钻臂 MK2",
+  "Tooltip_PrawnDrillArmMK2": "升级版海虾号钻臂，钻探效率更高。",
+  "PrawnDrillArmMK3": "海虾号钻臂 MK3",
+  "Tooltip_PrawnDrillArmMK3": "极致强力的终局钻臂，钻探能力大幅提升。",
+  "WorkbenchMenu_PDAU_Tab": "海虾号钻臂升级",
+  "pdau.warning.mismatched_drills": "<color=#ff4444><b>警告：</b></color> 检测到不同等级的钻臂！本模组并非为同时使用两种不同强度的钻臂而设计，可能会产生不可预期的行为。",
+  "Prawn Drill Arm Upgrades": "海虾号钻臂升级",
+  "MK2 speed multiplier": "MK2 速度倍率",
+  "MK3 speed multiplier": "MK3 速度倍率",
+  "MK3 Ultra Mode (50x)": "MK3 极限模式（50 倍）",
+  "MK2 ore yield bonus (%)": "MK2 矿物产量加成（%）",
+  "MK3 ore yield bonus (%)": "MK3 矿物产量加成（%）",
+  "Mining speed multiplier for the MK2 drill arm. Higher values mine resource deposits faster.": "MK2 钻臂的钻探速度倍率，数值越高开采矿藏越快。",
+  "Mining speed multiplier for the MK3 drill arm. Higher values mine resource deposits faster.": "MK3 钻臂的钻探速度倍率，数值越高开采矿藏越快。",
+  "Overrides MK3 speed multiplier with 50x. Restart recommended.": "将 MK3 速度倍率覆盖为 50 倍。建议重启游戏。",
+  "Percentage bonus to ore yielded from deposits mined with the MK2 drill arm.": "使用 MK2 钻臂开采矿藏时的矿石产量加成百分比。",
+  "Percentage bonus to ore yielded from deposits mined with the MK3 drill arm.": "使用 MK3 钻臂开采矿藏时的矿石产量加成百分比。"
+}

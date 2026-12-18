@@ -1,0 +1,20 @@
+{
+  "PrawnDrillArmUpgrades": "Prawn Drill Arm Upgrades",
+  "PrawnDrillArmMK2": "Prawn Drill Arm MK2",
+  "Tooltip_PrawnDrillArmMK2": "Upgraded Prawn drill arm with increased drilling efficiency.",
+  "PrawnDrillArmMK3": "Prawn Drill Arm MK3",
+  "Tooltip_PrawnDrillArmMK3": "Extreme end-game drill arm with massively increased power.",
+  "WorkbenchMenu_PDAU_Tab": "Prawn Drill Arm Upgrades",
+  "pdau.warning.mismatched_drills": "<color=#ff4444><b>Warning:</b></color> Mismatched drill tiers detected! The mod is not designed to use two drills of different strengths simultaneously. This may lead to unexpected behavior.",
+  "Prawn Drill Arm Upgrades": "Prawn Drill Arm Upgrades",
+  "MK2 speed multiplier": "MK2 speed multiplier",
+  "MK3 speed multiplier": "MK3 speed multiplier",
+  "MK3 Ultra Mode (50x)": "MK3 Ultra Mode (50x)",
+  "MK2 ore yield bonus (%)": "MK2 ore yield bonus (%)",
+  "MK3 ore yield bonus (%)": "MK3 ore yield bonus (%)",
+  "Mining speed multiplier for the MK2 drill arm. Higher values mine resource deposits faster.": "Mining speed multiplier for the MK2 drill arm. Higher values mine resource deposits faster.",
+  "Mining speed multiplier for the MK3 drill arm. Higher values mine resource deposits faster.": "Mining speed multiplier for the MK3 drill arm. Higher values mine resource deposits faster.",
+  "Overrides MK3 speed multiplier with 50x. Restart recommended.": "Overrides MK3 speed multiplier with 50x. Restart recommended.",
+  "Percentage bonus to ore yielded from deposits mined with the MK2 drill arm.": "Percentage bonus to ore yielded from deposits mined with the MK2 drill arm.",
+  "Percentage bonus to ore yielded from deposits mined with the MK3 drill arm.": "Percentage bonus to ore yielded from deposits mined with the MK3 drill arm."
+}

@@ -1,0 +1,7 @@
+{
+  "LaserCutterMk2": "激光切割器 Mk2",
+  "Tooltip_LaserCutterMk2": "移除内置安全限制，使激光切割器能够对有机目标使用。",
+  "LaserCutterMk3": "激光切割器 Mk3",
+  "Tooltip_LaserCutterMk3": "提高激光输出功率，使其能够切割多种材料。",
+  "LaserCutterImprovements": "激光切割器改进"
+}

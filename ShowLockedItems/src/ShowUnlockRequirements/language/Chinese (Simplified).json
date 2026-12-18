@@ -1,0 +1,20 @@
+{
+  "ShowUnlockRequirements": "显示未解锁物品",
+  "<color=#ffc600>Configuration:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>": "<color=#ffc600>配置：</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>",
+  " • Mark <color=#ffc600>hidden</color> nodes as <color=#ffc600>unknown</color>": " • 将<color=#ffc600>隐藏</color>节点标记为<color=#ffc600>未知</color>",
+  "While this is enabled, every item in the game that is marked 'hidden' becomes 'unknown'.\n\nThis allows almost all items which you don't have unlocked to now appear in crafting and building menus.\n\nRequires a restart to take effect.": "启用后，游戏中所有标记为“隐藏”的物品都会变为“未知”。\n\n这样一来，几乎你尚未解锁的所有物品都会显示在合成与建造菜单中。\n\n需要重启游戏才能生效。",
+  " • Darken <color=#ffc600>unknown</color> craft nodes (%)": " • 调暗<color=#ffc600>未知</color>合成节点 (%)",
+  "Applies a tint to unknown item nodes, so you can differentiate them from unlocked item nodes.\n\n100% is fully tinted, 0% is no tint.": "为未知物品节点叠加一层色调，便于与已解锁物品节点区分。\n\n100% 为完全着色，0% 为不着色。",
+  "<color=#ffc600>Vanilla tooltip:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>": "<color=#ffc600>原版提示：</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>",
+  " • Hide \"<color=#ffc600>Ingredients unknown</color>\" text": " • 隐藏“<color=#ffc600>配料未知</color>”文本",
+  "<color=#ffc600>Modded tooltip:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>": "<color=#ffc600>模组提示：</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>",
+  " • Show in <color=#ffc600>crafting</color> menus": " • 在<color=#ffc600>合成</color>菜单中显示",
+  "This affects: fabricators, workbenches, mobile vehicle bay, etc.": "作用于：制造机、工作台、载具建造机等。",
+  " • Show in <color=#ffc600>building</color> menus": " • 在<color=#ffc600>建造</color>菜单中显示",
+  "This affects: habitat builder": "作用于：栖息地建造器",
+  " • Show in <color=#ffc600>PDA</color> menus": " • 在<color=#ffc600>PDA</color>菜单中显示",
+  "This affects: PDA blueprints tab": "作用于：PDA 蓝图标签页",
+  "<color=#ffc600>Miscellaneous:</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>": "<color=#ffc600>杂项：</color> <alpha=#00>------------------------------------------------------------------------------------------------------------</alpha>",
+  " • Enable this mod": " • 启用本模组",
+  "Requires a restart to take effect, but allows you to disable the mod without uninstalling it": "需要重启游戏才能生效；无需卸载即可停用本模组"
+}

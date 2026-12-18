@@ -1,0 +1,17 @@
+{
+  "More Aquariums": "更多水族馆",
+  "MoreAquariums_optFloodWater": "观景舱水族馆使用浑浊水体（需重启）",
+  "MoreAquariums_tipFloodWater": "如果不喜欢观景舱水族馆里浑浊的视觉水体效果，可以关闭此项。",
+  "MoreAquariums_optBubbleAudio": "气泡音效（需重启）",
+  "MoreAquariums_tipBubbleAudio": "如果觉得环境气泡声太吵，可以在这里关闭。",
+  "DeskAquarium": "桌面鱼缸",
+  "Tooltip_DeskAquarium": "可摆在书桌、桌子或架子上的迷你鱼缸。",
+  "DoubleAquarium": "加长鱼缸",
+  "Tooltip_DoubleAquarium": "双倍长度的鱼缸，适合放在长房间里。",
+  "CornerAquarium": "转角鱼缸",
+  "Tooltip_CornerAquarium": "双倍长度的转角鱼缸。",
+  "SphericalAquarium": "球形鱼缸",
+  "Tooltip_SphericalAquarium": "可容纳 16 条鱼的球形鱼缸。",
+  "ObservatoryAquarium": "观景舱水族馆",
+  "Tooltip_ObservatoryAquarium": "以观景舱为基础改装的原型水族馆基地部件。"
+}

@@ -1,0 +1,7 @@
+{
+  "LaserCutterMk2": "Laser Cutter Mk2",
+  "Tooltip_LaserCutterMk2": "Removes built-in safety features, allowing the Laser Cutter to be used on organic targets.",
+  "LaserCutterMk3": "Laser Cutter Mk3",
+  "Tooltip_LaserCutterMk3": "Increases laser power output to allow it to cut a variety of materials.",
+  "LaserCutterImprovements": "Laser Cutter Improvements"
+}

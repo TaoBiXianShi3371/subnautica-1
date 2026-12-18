@@ -1,0 +1,5 @@
+{
+  "ramune.sur.unlocktext": "解锁条件：<color=#07fafa>{0}",
+  "ramune.sur.unlockcompoundtext": "解锁条件：<color=#07fafa>{0}",
+  "ramune.sur.unlockfragmenttext": "解锁条件：<color=#07fafa>{0}</color>（{1}/{2}）"
+}

@@ -1,0 +1,10 @@
+{
+  "Moonpool Rotation": "Moonpool Rotation",
+  "Enable feature": "Enable feature",
+  "Use advanced rotation": "Use advanced rotation",
+  "Wait before rotation": "Wait before rotation",
+  "Maximum return rotation duration": "Maximum return rotation duration",
+  "Minimum return rotation duration": "Minimum return rotation duration",
+  "When enabled, the moonpool will rotate to match the vehicle's direction instead of just flipping 180 degrees.": "When enabled, the moonpool will rotate to match the vehicle's direction instead of just flipping 180 degrees.",
+  "Prevents small rotations from being too fast.": "Prevents small rotations from being too fast."
+}

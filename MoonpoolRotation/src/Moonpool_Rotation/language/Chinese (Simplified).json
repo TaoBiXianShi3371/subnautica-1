@@ -1,0 +1,10 @@
+{
+  "Moonpool Rotation": "月池旋转",
+  "Enable feature": "启用功能",
+  "Use advanced rotation": "使用高级旋转",
+  "Wait before rotation": "旋转前等待时间",
+  "Maximum return rotation duration": "最大复位旋转时长",
+  "Minimum return rotation duration": "最小复位旋转时长",
+  "When enabled, the moonpool will rotate to match the vehicle's direction instead of just flipping 180 degrees.": "开启后，月池会旋转以匹配载具的朝向，而不是仅翻转 180 度。",
+  "Prevents small rotations from being too fast.": "防止小幅旋转时速度过快。"
+}

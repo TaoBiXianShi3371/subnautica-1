@@ -55,6 +55,22 @@
 | [UpgradedGrapplingArm](UpgradedGrapplingArm/) | 强化抓钩手臂模块：海虾号抓钩射程 / 速度 / 冷却 / 加速度可调 |
 | [DrillTool](DrillTool/) | 钻头工具：手持钻矿 / 伤害 / 自动收集，耗能 / 间隔 / 伤害可调 |
 | [TrfHabitatBuilder](TrfHabitatBuilder/) | 栖息地建造器：开局解锁的 Terraformer 风格建造枪 + 锁定蓝图 / 标签页 |
+| [PrawnDrillUpgrades](PrawnDrillUpgrades/) | 海虾号钻臂升级：钻臂 MK2 / MK3，钻速 / 产量可调 |
+| [SubnauticaPets2](SubnauticaPets2/) | 深海宠物：宠物控制台 / 制造机、10 种宠物与 DNA |
+| [CyclopsHUDAlwaysOn](CyclopsHUDAlwaysOn/) | 独眼巨人号 HUD 常亮（不依赖 Nautilus） |
+| [CrabsquidModule](CrabsquidModule/) | 蟹鱿防护模块：消耗能量抵挡电磁脉冲瘫痪（依赖 VehicleFramework） |
+| [VanillaExpandedLoreFriendly](VanillaExpandedLoreFriendly/) | 原版扩展（背景友好）：炮塔 / 钻井站 / 传送平台等大量建筑 |
+| [ShoulderFlashlight](ShoulderFlashlight/) | 肩部手电：芯片槽肩灯，按键 L 开关 |
+| [Tessopatherio](Tessopatherio/) | 泰索帕瑟里奥：新增敌对利维坦生物（依赖 ECCLibrary） |
+| [CreatureHealthbars](CreatureHealthbars/) | 生物血条：受击显示血量条，样式可调 |
+| [BuildingTweaks](BuildingTweaks/) | 建造微调：贴附到目标 / 自由摆放 / 覆盖限制 |
+| [LaserCutterImprovements](LaserCutterImprovements/) | 激光切割器改进：Mk2 / Mk3 激光切割器 |
+| [BiggerAquariums](BiggerAquariums/) | 更大水族馆：4 种新鱼缸 + 观景舱水族馆 |
+| [CyclopsWindows](CyclopsWindows/) | 独眼巨人号窗户：终端按钮翻转储物柜 |
+| [PersistentCommands](PersistentCommands/) | 持久化命令：常驻作弊开关 + 不关成就 |
+| [IceDragon](IceDragon/) | 冰龙：冰龙利维坦 + 冰果树 + 冰湖群系（依赖 KalliesPropPack / ECCLibrary） |
+| [MoonpoolRotation](MoonpoolRotation/) | 月池旋转：月池随停靠载具朝向旋转并复位（带 DOTween） |
+| [ShowLockedItems](ShowLockedItems/) | 显示未解锁物品：未解锁蓝图也显示并提示解锁条件 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。
