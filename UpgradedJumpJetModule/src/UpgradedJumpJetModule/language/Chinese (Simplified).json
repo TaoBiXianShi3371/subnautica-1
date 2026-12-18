@@ -1,0 +1,11 @@
+{
+  "UpgradedJumpJetModule": "强化海虾号喷气模块",
+  "Tooltip_UpgradedJumpJetModule": "装备此升级模块后，你可以跳得更高更远！效果不叠加。",
+  "Upgraded Jump Jet Mod Options": "强化喷气背包模块选项",
+  "Jet force": "喷气推力",
+  "Prawn acceleration": "海虾号空中加速度",
+  "Jump force": "跳跃力",
+  "How much force you have while holding the jump button": "按住跳跃键时获得的推力大小。",
+  "How much you accelerate while in the air": "在空中时的加速度大小。",
+  "How much force you push off from the ground with": "从地面起跳时获得的推力大小。"
+}

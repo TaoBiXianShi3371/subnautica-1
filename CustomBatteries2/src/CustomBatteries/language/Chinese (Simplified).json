@@ -1,0 +1,12 @@
+{
+  "DeepBattery": "深层电池",
+  "Tooltip_DeepBattery": "使用稀有材料和更强效的化学物质制成的长效电池。",
+  "DeepPowerCell": "深层动力电池",
+  "Tooltip_DeepPowerCell": "使用稀有材料和更强效的化学物质制成的长效动力电池。",
+  "EnzymeBattery": "酶充电离子电池",
+  "Tooltip_EnzymeBattery": "一种基于孵化酶、辐射与离子晶体之间化学相互作用的新电池。",
+  "EnzymePowerCell": "酶充电离子动力电池",
+  "Tooltip_EnzymePowerCell": "一种基于孵化酶、辐射与离子晶体之间化学相互作用的新动力电池。",
+  "FabricatorMenu_BatteryTab": "电池",
+  "FabricatorMenu_PowCellTab": "动力电池"
+}

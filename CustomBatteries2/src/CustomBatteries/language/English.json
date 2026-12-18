@@ -1,0 +1,12 @@
+{
+  "DeepBattery": "Deep Battery",
+  "Tooltip_DeepBattery": "A longer lasting battery created from rare materials and stronger chemicals.",
+  "DeepPowerCell": "Deep Power Cell",
+  "Tooltip_DeepPowerCell": "A longer lasting power cell created from rare materials and stronger chemicals.",
+  "EnzymeBattery": "Enzyme-Charged Ion Battery",
+  "Tooltip_EnzymeBattery": "A new battery based on the discovery of a chemical interaction between hatching enzymes, radiation, and ion crystals.",
+  "EnzymePowerCell": "Enzyme-Charged Ion Power Cell",
+  "Tooltip_EnzymePowerCell": "A new power cell based on the discovery of a chemical interaction between hatching enzymes, radiation, and ion crystals.",
+  "FabricatorMenu_BatteryTab": "Batteries",
+  "FabricatorMenu_PowCellTab": "Power Cells"
+}

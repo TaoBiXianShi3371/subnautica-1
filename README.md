@@ -41,6 +41,14 @@
 | [NightVision](NightVision/) | 夜视芯片：装备后按 Z 切换夜视 |
 | [TorpedoImprovements](TorpedoImprovements/) | 鱼雷改进：海蛾号 4 槽鱼雷舱 + HUD，冷却 / 储物尺寸可调 |
 | [MoreEngineEfficiencyModules](MoreEngineEfficiencyModules/) | 更多引擎效率模块：引擎效率模块 MK2 / MK3 |
+| [KalliesPropPack](KalliesPropPack/) | 卡莉道具包：实验室构件、珊瑚礁植被与 4 个自定义生态区 |
+| [TechPistol](TechPistol/) | 科技手枪：激光/炮弹/缩放多模式工具（碎片解锁） |
+| [EnhancedGravTrap](EnhancedGravTrap/) | 强化重力陷阱：自带储物、范围 / 引力 / 信标可调 |
+| [NoEpilepsyWarning](NoEpilepsyWarning/) | 去除癫痫警告：跳过启动画面的光敏性癫痫提示 |
+| [SeaglideUpgrades](SeaglideUpgrades/) | 水下推进器升级：MK1 / MK2 / MK3 三级推进器（依赖 Ramune's Workbench） |
+| [AncientSword](AncientSword/) | 远古之剑：高伤害近战武器（随小刀解锁） |
+| [CustomBatteries2](CustomBatteries2/) | 自定义电池（紫版）：深层电池 / 动力电池、酶充电离子电池 |
+| [UpgradedJumpJetModule](UpgradedJumpJetModule/) | 强化喷气背包模块：喷气推力 / 加速度 / 跳跃力可调 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。
