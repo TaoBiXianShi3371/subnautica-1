@@ -35,6 +35,12 @@
 | [StealthModule](StealthModule/) | 隐身模块：载具潜行，超出距离的生物不攻击 |
 | [PlasmaCannonArm](PlasmaCannonArm/) | 海虾号等离子炮机械臂：发射小型等离子弹 |
 | [MoonpoolVehicleRepair](MoonpoolVehicleRepair/) | 月池载具维修：月池停靠自动修复并加速充电 |
+| [DeepEngineMod](DeepEngineMod/) | 深海引擎：户外深度发电机，越深发电越多（配置 / Mods 选项） |
+| [SeaglideBoosting](SeaglideBoosting/) | 水下推进器加速：按住左 Shift 加速，速度/耗能倍率可调 |
+| [WarpShield](WarpShield/) | 折跃护盾：载具内免疫裂空者折跃弹（相位稳定模块） |
+| [NightVision](NightVision/) | 夜视芯片：装备后按 Z 切换夜视 |
+| [TorpedoImprovements](TorpedoImprovements/) | 鱼雷改进：海蛾号 4 槽鱼雷舱 + HUD，冷却 / 储物尺寸可调 |
+| [MoreEngineEfficiencyModules](MoreEngineEfficiencyModules/) | 更多引擎效率模块：引擎效率模块 MK2 / MK3 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。

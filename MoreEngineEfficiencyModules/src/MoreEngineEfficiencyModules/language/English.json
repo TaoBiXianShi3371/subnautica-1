@@ -1,0 +1,8 @@
+{
+  "MoreEngineEfficiencyModules": "MoreEngineEfficiencyModules",
+  "VehiclePowerUpgradeModuleMK2": "Engine Efficiency Module MK2",
+  "Tooltip_VehiclePowerUpgradeModuleMK2": "Boosts engine efficiency by 1.75x the mark 1 variant.",
+  "VehiclePowerUpgradeModuleMK3": "Engine Efficiency Module MK3",
+  "Tooltip_VehiclePowerUpgradeModuleMK3": "Boosts engine efficiency by 2.5x the mark 1 variant.",
+  "WorkbenchMenu_EngineEfficiencyModUpgrades": "Engine Efficiency Modules"
+}
