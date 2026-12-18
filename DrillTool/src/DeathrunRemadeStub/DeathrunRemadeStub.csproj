@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Compile-time reference stub for the optional Deathrun Remade mod (not shipped).
+       DeathrunRecipeChanges binds to the real DeathrunRemade assembly at runtime when that mod is installed. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DeathrunRemade</AssemblyName>
+    <RootNamespace>DeathrunRemade</RootNamespace>
+    <OutputPath>bin\Build\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GameDir>D:\GAME\steam\steamapps\common\Subnautica</GameDir>
+    <ManagedDir>$(GameDir)\Subnautica_Data\Managed</ManagedDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

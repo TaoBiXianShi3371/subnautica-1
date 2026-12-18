@@ -1,0 +1,16 @@
+{
+  "GrapplingArmUpgradeModule": "Prawn suit upgraded grappling arm",
+  "Tooltip_GrapplingArmUpgradeModule": "With this upgrade module all grappling arms on your Prawn will have enhanced capabilities!",
+  "Grappling Arm Upgrade Options": "Grappling Arm Upgrade Options",
+  "Enable": "Enable",
+  "Grappling Use Cooldown": "Grappling Use Cooldown",
+  "Grappling Hook Max Distance": "Grappling Hook Max Distance",
+  "Initial Grappling Hook Speed": "Initial Grappling Hook Speed",
+  "Prawn Grappling Acceleration": "Prawn Grappling Acceleration",
+  "Attached Object Acceleration": "Attached Object Acceleration",
+  "Time in seconds before you can grapple again after grappling": "Time in seconds before you can grapple again after grappling",
+  "Max distance the grappling hook can travel before resetting": "Max distance the grappling hook can travel before resetting",
+  "The amount of force with which the grappling travels is shot through the air": "The amount of force with which the grappling travels is shot through the air",
+  "How much acceleration is given to the Prawn while grappling": "How much acceleration is given to the Prawn while grappling",
+  "How much accleration is given to the object your hook is attached to": "How much accleration is given to the object your hook is attached to"
+}

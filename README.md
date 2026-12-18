@@ -49,6 +49,12 @@
 | [AncientSword](AncientSword/) | 远古之剑：高伤害近战武器（随小刀解锁） |
 | [CustomBatteries2](CustomBatteries2/) | 自定义电池（紫版）：深层电池 / 动力电池、酶充电离子电池 |
 | [UpgradedJumpJetModule](UpgradedJumpJetModule/) | 强化喷气背包模块：喷气推力 / 加速度 / 跳跃力可调 |
+| [DeveloperMenu](DeveloperMenu/) | 开发者菜单：暂停菜单开开发者面板，命令 / 生成物品 / Graphics / 给予 / 传送 |
+| [UITweaks](UITweaks/) | 界面微调：批量制作、PDA 调整、储物调整、信标开关等 |
+| [IncreasedChunkDrops](IncreasedChunkDrops/) | 更多掉落物：可破坏矿块额外掉落数量可调（默认 0） |
+| [UpgradedGrapplingArm](UpgradedGrapplingArm/) | 强化抓钩手臂模块：海虾号抓钩射程 / 速度 / 冷却 / 加速度可调 |
+| [DrillTool](DrillTool/) | 钻头工具：手持钻矿 / 伤害 / 自动收集，耗能 / 间隔 / 伤害可调 |
+| [TrfHabitatBuilder](TrfHabitatBuilder/) | 栖息地建造器：开局解锁的 Terraformer 风格建造枪 + 锁定蓝图 / 标签页 |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。

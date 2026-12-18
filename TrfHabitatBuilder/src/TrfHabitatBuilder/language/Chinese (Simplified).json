@@ -1,0 +1,18 @@
+{
+  "TrfBuilder": "建造枪",
+  "Tooltip_TrfBuilder": "可用于建设基地和基地设施的工具。",
+
+  "Habitat Builder": "栖息地建造器",
+  "Big in inventory": "背包占用 2×2 格",
+  "If enabled, the new builder takes 2x2 slots in the inventory (requires restart).": "开启后，新建造枪在背包中占用 2×2 格（需要重启游戏生效）。",
+  "Remove vanilla builder": "移除原版建造枪",
+  "Hide the vanilla Habitat Builder from crafting menus; already crafted builders are not removed (requires restart).": "从制作菜单中隐藏原版建造枪；已制作的不会移除（需要重启游戏生效）。",
+  "Slow loop animation": "减慢循环动画",
+  "Slows down the builder's rotation loop animation.": "减慢建造枪工作时的旋转循环动画。",
+  "Power consumption": "耗电速度",
+  "Power consumed per second while constructing or deconstructing (vanilla: 0.5).": "建造或拆除时每秒消耗的电量（原版为 0.5）。",
+  "Limit blueprints": "限制蓝图",
+  "Use lockedTabs* and lockedBlueprints* settings from the config file to limit tabs and blueprints for each builder.": "按配置文件中的 lockedTabs* 与 lockedBlueprints* 设置，分别限制两种建造枪可用的标签页和蓝图。",
+  "Tab lock fix": "锁定标签页修复",
+  "Prevent switching to locked tabs with hotkeys or gamepad buttons (requires Limit blueprints).": "禁止用快捷键或手柄按键切换到被锁定的标签页（需开启“限制蓝图”）。"
+}

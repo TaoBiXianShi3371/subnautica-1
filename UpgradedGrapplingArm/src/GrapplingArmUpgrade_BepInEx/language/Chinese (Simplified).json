@@ -1,0 +1,16 @@
+{
+  "GrapplingArmUpgradeModule": "海虾号强化抓钩手臂",
+  "Tooltip_GrapplingArmUpgradeModule": "装备此升级模块后，海虾号所有抓钩手臂的能力都将得到强化！",
+  "Grappling Arm Upgrade Options": "抓钩手臂升级选项",
+  "Enable": "启用",
+  "Grappling Use Cooldown": "抓钩使用冷却",
+  "Grappling Hook Max Distance": "抓钩最大距离",
+  "Initial Grappling Hook Speed": "抓钩初始速度",
+  "Prawn Grappling Acceleration": "海虾号牵引加速度",
+  "Attached Object Acceleration": "被勾物体牵引加速度",
+  "Time in seconds before you can grapple again after grappling": "抓钩收回后再次发射所需的冷却时间（秒）",
+  "Max distance the grappling hook can travel before resetting": "抓钩飞行超过该距离后自动收回（米）",
+  "The amount of force with which the grappling travels is shot through the air": "抓钩射出后在空气中飞行的初始速度",
+  "How much acceleration is given to the Prawn while grappling": "抓钩牵引时海虾号获得的加速度",
+  "How much accleration is given to the object your hook is attached to": "抓钩牵引时被勾住的物体获得的加速度"
+}

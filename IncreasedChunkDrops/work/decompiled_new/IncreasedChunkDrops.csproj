@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>IncreasedChunkDrops</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net472</TargetFramework>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LangVersion>11.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup />
+  <ItemGroup>
+    <Reference Include="BepInEx" />
+    <Reference Include="0Harmony" />
+    <Reference Include="Assembly-CSharp" />
+    <Reference Include="Unity.Addressables" />
+    <Reference Include="UnityEngine.CoreModule" />
+    <Reference Include="Unity.ResourceManager" />
+    <Reference Include="UnityEngine.PhysicsModule" />
+    <Reference Include="Nautilus" />
+    <Reference Include="Newtonsoft.Json" />
+  </ItemGroup>
+</Project>

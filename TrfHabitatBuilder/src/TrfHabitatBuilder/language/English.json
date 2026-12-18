@@ -1,0 +1,18 @@
+{
+  "TrfBuilder": "Habitat builder",
+  "Tooltip_TrfBuilder": "Fabricates habitat compartments and appliances from raw materials.",
+
+  "Habitat Builder": "Habitat Builder",
+  "Big in inventory": "Big in inventory",
+  "If enabled, the new builder takes 2x2 slots in the inventory (requires restart).": "If enabled, the new builder takes 2x2 slots in the inventory (requires restart).",
+  "Remove vanilla builder": "Remove vanilla builder",
+  "Hide the vanilla Habitat Builder from crafting menus; already crafted builders are not removed (requires restart).": "Hide the vanilla Habitat Builder from crafting menus; already crafted builders are not removed (requires restart).",
+  "Slow loop animation": "Slow loop animation",
+  "Slows down the builder's rotation loop animation.": "Slows down the builder's rotation loop animation.",
+  "Power consumption": "Power consumption",
+  "Power consumed per second while constructing or deconstructing (vanilla: 0.5).": "Power consumed per second while constructing or deconstructing (vanilla: 0.5).",
+  "Limit blueprints": "Limit blueprints",
+  "Use lockedTabs* and lockedBlueprints* settings from the config file to limit tabs and blueprints for each builder.": "Use lockedTabs* and lockedBlueprints* settings from the config file to limit tabs and blueprints for each builder.",
+  "Tab lock fix": "Tab lock fix",
+  "Prevent switching to locked tabs with hotkeys or gamepad buttons (requires Limit blueprints).": "Prevent switching to locked tabs with hotkeys or gamepad buttons (requires Limit blueprints)."
+}
