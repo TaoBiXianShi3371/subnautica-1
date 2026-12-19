@@ -4,5 +4,6 @@
   "Warp Shield": "Warp Shield",
   "Require Kill": "Require Kill",
   "Require killing or scanning a Warper to unlock the Phasic Stabilization Module. When disabled, the module is unlocked the first time a Warper's warp attack hits you.": "Require killing or scanning a Warper to unlock the Phasic Stabilization Module. When disabled, the module is unlocked the first time a Warper's warp attack hits you.",
-  "Added blueprint for phasic stabilizer to database": "Added blueprint for phasic stabilizer to database"
+  "Added blueprint for phasic stabilizer to database": "Added blueprint for phasic stabilizer to database",
+  "WarpShield": "Warp Shield"
 }

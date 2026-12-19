@@ -42,7 +42,7 @@ public static class WarpShieldModule
             .WithFabricatorType(CraftTree.Type.SeamothUpgrades)
             .WithStepsToFabricatorTab("CommonModules");
         prefab.SetPdaGroupCategory(TechGroup.VehicleUpgrades, TechCategory.VehicleUpgrades);
-        prefab.SetEquipment(EquipmentType.VehicleModule);
+        prefab.SetEquipment(EquipmentType.VehicleModule).WithQuickSlotType(QuickSlotType.Passive);
         prefab.Register();
 
         // Upstream bound this to (TechType)4242 = PrecursorPrisonIonGenerator, which does not match the

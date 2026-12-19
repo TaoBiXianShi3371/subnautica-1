@@ -4,5 +4,6 @@
   "Warp Shield": "折跃护盾",
   "Require Kill": "需要击杀",
   "Require killing or scanning a Warper to unlock the Phasic Stabilization Module. When disabled, the module is unlocked the first time a Warper's warp attack hits you.": "需要击杀或扫描裂空者才能解锁相位稳定模块。关闭后，首次被裂空者的折跃攻击命中时解锁该模块。",
-  "Added blueprint for phasic stabilizer to database": "已向数据库添加相位稳定器蓝图"
+  "Added blueprint for phasic stabilizer to database": "已向数据库添加相位稳定器蓝图",
+  "WarpShield": "折跃护盾"
 }
