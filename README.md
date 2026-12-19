@@ -93,7 +93,11 @@
 | [SeamothAirBladder](SeamothAirBladder/) | 海蛾号气囊：可制作的气囊模块（浮力可调） |
 | [SeaStraw](SeaStraw/) | 海吸管：手持补水工具 + 补水芯片 |
 | [Cyclone](Cyclone/) | 气旋：动态天气系统（晴 / 雨 / 风暴 / 雾）+ 气象扫描仪 |
-| [模组测试待办](模组测试待办.md) | 子代理重构模组测试清单（58 个，逐个标注测试状态） |
+| [BuilderModule](BuilderModule/) | 建造模块：载具内直接建造 / 拆除基地（海蛾号 / 海虾号） |
+| [UpgradesLIB](UpgradesLIB/) | 升级库（前置库）：手持升级制造机与自定义升级面板 API |
+| [ForcefieldHatches](ForcefieldHatches/) | 力场舱门：可换色的力场基地舱门（自定义模型 / 物理通道） |
+| [ShadowStalkerLeviathan](ShadowStalkerLeviathan/) | 暗影潜行利维坦：利维坦生物 + 生物制造机 / 水晶刀 / 鳞甲潜水服 |
+| [模组测试待办](模组测试待办.md) | 子代理重构模组测试清单（62 个，逐个标注测试状态） |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。

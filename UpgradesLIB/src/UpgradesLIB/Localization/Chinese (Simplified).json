@@ -1,0 +1,13 @@
+{
+  "OptionUpgradesLIBTryPickUp": "拾取物品",
+  "OptionDesc_UpgradesLIBTryPickUp": "手持制造机制作物品时，尝试拾取成品的按键",
+  "OpenFabText": "打开制造机",
+  "GroupEquipment Upgrades": "装备升级模块",
+  "GroupEquipmentUpgrades": "装备升级模块",
+  "TechCategoryUpgradesLIB": "升级库",
+  "HandHeldToolsFabricator": "手持升级制造机",
+  "Tooltip_HandHeldToolsFabricator": "用于制作工具与装备专用升级模块的手持制造机。",
+  "HandHeldToolsFabricatorMenu_Equipment": "装备",
+  "HandHeldToolsFabricatorMenu_Tools": "工具",
+  "UpgradeLIB": "升级库"
+}

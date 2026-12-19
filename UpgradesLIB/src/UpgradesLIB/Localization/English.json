@@ -1,0 +1,13 @@
+{
+  "OptionUpgradesLIBTryPickUp": "Pick up item",
+  "OptionDesc_UpgradesLIBTryPickUp": "Button for trying to pick up an item in the fabricator while crafting it",
+  "OpenFabText": "Open Fabricator",
+  "GroupEquipment Upgrades": "Equipment Upgrade Modules",
+  "GroupEquipmentUpgrades": "Equipment Upgrade Modules",
+  "TechCategoryUpgradesLIB": "UpgradesLIB",
+  "HandHeldToolsFabricator": "Hand Held Upgrades Fabricator",
+  "Tooltip_HandHeldToolsFabricator": "The hand held fabricator for Upgrades that are specific to tools and equipment.",
+  "HandHeldToolsFabricatorMenu_Equipment": "Equipment",
+  "HandHeldToolsFabricatorMenu_Tools": "Tools",
+  "UpgradeLIB": "UpgradeLIB"
+}
