@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "DeepEngineMod"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PLUGIN = "DeepEngineMod"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"深海引擎_Nautilus_v{VERSION}.zip"

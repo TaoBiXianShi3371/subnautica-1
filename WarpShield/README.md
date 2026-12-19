@@ -3,7 +3,7 @@
 为海蛾号（Seamoth）与海虾号（Prawn Suit）增加一个载具升级模块——**相位稳定模块（Phasic Stabilization Module）**：装在载具上后，裂空者（Warper）的折跃弹无法把驾驶员从载具里强行传送出去。作者 Oldark。
 
 - 英文名：Warp Shield / 插件显示名 Phasic Stabilizer
-- 版本：1.3.0（Nexus 1.3）
+- 版本：1.3.1（上游 1.3.0 + 本地修复）
 - 插件 GUID：`com.oldark.subnautica.warpshield.mod`
 - 依赖：**Nautilus**（`com.snmodding.nautilus`，硬依赖）、BepInEx 5 + Harmony
 

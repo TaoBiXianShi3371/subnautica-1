@@ -9,7 +9,7 @@ using Nautilus.Handlers;
 
 namespace DeepEngineMod;
 
-[BepInPlugin(Guid, "Deep Engine Mod", "1.0.0")]
+[BepInPlugin(Guid, "Deep Engine Mod", "1.0.1")]
 [BepInDependency("com.snmodding.nautilus")]
 [BepInProcess("Subnautica.exe")]
 public class QPatch : BaseUnityPlugin

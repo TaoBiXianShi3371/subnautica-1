@@ -5,7 +5,7 @@
 
 > 来源：反编译自 Nexus 成品 `DeepEngineMod-603-1-0-0-1606392542.zip` 的 `DeepEngineMod.dll`（v1.0.0，QModManager + SMLHelper 旧框架），
 > 按真实游戏程序集（`Assembly-CSharp` / `UnityEngine` / `BepInEx` / `Nautilus`）重新编译为 **BepInEx + Nautilus** 插件。
-> 插件 GUID：`com.andreadev3d.deepenginemod`；程序集：`DeepEngineMod.dll`；版本：`1.0.0`。
+> 插件 GUID：`com.andreadev3d.deepenginemod`；程序集：`DeepEngineMod.dll`；版本：`1.0.1`（上游 1.0.0 + 本地修复）。
 
 ## 安装
 
@@ -114,5 +114,5 @@ BepInEx/plugins/DeepEngineMod/
 ## 目录
 
 - `src/DeepEngineMod/`：源码（`QPatch.cs`、`Constant.cs`、`Helper.cs`、`Localization.cs`、`BO/`、`Patch/`、`Polyfills.cs`）、`assets/`（原 `Assets/` 的 bundle 与 manifest）、`language/`、`DeepEngineMod.csproj`
-- `work/package.py`：打包 `DeepEngineMod.dll + Assets + language + LICENSE.txt` 为 `DeepEngineMod/` 结构的 zip，复制到 `release/深海引擎_Nautilus_v1.0.0.zip`
+- `work/package.py`：打包 `DeepEngineMod.dll + Assets + language + LICENSE.txt` 为 `DeepEngineMod/` 结构的 zip，复制到 `release/深海引擎_Nautilus_v1.0.1.zip`
 - `work/original/`：上游原包解压（不入库）；`work/decompiled/`：反编译产物（不入库）；`work/t1.txt` / `work/t2.txt`：旧/新 DLL 类型清单对比（不入库）

@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "WarpShield"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 PLUGIN = "WarpShield"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"折跃护盾_Nautilus_v{VERSION}.zip"
