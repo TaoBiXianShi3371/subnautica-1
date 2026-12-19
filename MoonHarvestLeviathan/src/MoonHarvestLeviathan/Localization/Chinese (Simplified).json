@@ -1,0 +1,13 @@
+{
+  "MoonHarvestLeviathan": "月华利维坦",
+  "Tooltip_MoonHarvestLeviathan": "一种会发光、领地意识极强的利维坦，在沙丘区深处的海域巡游。",
+  "Ency_MoonHarvestLeviathan": "月华利维坦",
+  "EncyDesc_MoonHarvestLeviathan": "一种大型远洋掠食者，其发光的套膜会储存来自月光与生物发光猎物的微量能量。该动物似乎在黑暗周期向浅层迁移，随后在黎明前返回深水。\n\n1. 采光外皮：富含矿物质的甲板将吸收的能量导入明亮的青色斑纹。这种辉光既是警告标志，也是诱饵。\n\n2. 感觉冠：多只眼睛与开放的颅环提供了覆盖大范围视野的出色运动感知能力。载具的突然移动可能触发追击反应。\n\n3. 摄食策略：下颌与面部触须会将猎物引向经过强化的咬合部。成体会守卫广阔的狩猎领地，甚至会挑战体型非常庞大的入侵者。\n\n评估：极度威胁。请与移动的青色轮廓保持距离，并避免驾驶载具穿越其巡逻路线。",
+  "Moon Harvest Leviathan": "月华利维坦",
+  "Enable the natural Dunes spawn": "启用沙丘区自然生成",
+  "Health multiplier": "生命值倍率",
+  "Bite damage multiplier": "咬击伤害倍率",
+  "Player detection range": "玩家侦测范围",
+  "Attack piloted vehicles": "攻击有人驾驶的载具",
+  "Attack the Cyclops": "攻击独眼巨人号"
+}

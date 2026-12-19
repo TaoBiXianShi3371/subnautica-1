@@ -1,0 +1,9 @@
+{
+  "LightSaber": "Ionic Light Saber",
+  "Tooltip_LightSaber": "A saber made of concentrated ionic energy, the high temperature and pressure of the blade make it able to slice through any solid matter.",
+  "Light Saber Mod Options": "Light Saber Mod Options",
+  "Saber Damage Multiplier": "Saber Damage Multiplier",
+  "Saber Distance Multiplier": "Saber Distance Multiplier",
+  "Multiplier applied to the light saber's base damage (80). Default 2 = 160 damage.": "Multiplier applied to the light saber's base damage (80). Default 2 = 160 damage.",
+  "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.": "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m."
+}

@@ -1,0 +1,22 @@
+{
+  "AirBladderCapacityUpgradeMk1": "Air Bladder Capacity Upgrade Mk 1",
+  "Tooltip_AirBladderCapacityUpgradeMk1": "Mk 1 Capacity for the Air Bladder. Doubles the Oxygen Capacity in the Air Bladder",
+  "AirBladderCapacityUpgradeMk2": "Air Bladder Capacity Upgrade Mk 2",
+  "Tooltip_AirBladderCapacityUpgradeMk2": "Mk 2 Capacity for the Air Bladder. Multiples the Oxygen Capacity of the Air Bladder by 4x.",
+  "AirBladderCapacityUpgradeMk3": "Air Bladder Capacity Upgrade Mk 3",
+  "Tooltip_AirBladderCapacityUpgradeMk3": "Mk 3 Capacity for the Air Bladder. Multiples the Oxygen Capacity of the Air Bladder by 7x.",
+  "AirBladderForceUpgradeMk1": "Air Bladder Force Upgrade Mk 1",
+  "Tooltip_AirBladderForceUpgradeMk1": "Mk 1 Force for the Air Bladder. Increases the amount of force the air bladder applies by 2x",
+  "AirBladderForceUpgradeMk2": "Air Bladder Force Upgrade Mk 2",
+  "Tooltip_AirBladderForceUpgradeMk2": "Mk 2 Force for the Air Bladder. Increases the amount of force the air bladder applies by 4x",
+  "AirBladderForceUpgradeMk3": "Air Bladder Force Upgrade Mk 3",
+  "Tooltip_AirBladderForceUpgradeMk3": "Mk 3 Force for the Air Bladder. Increases the amount of force the air bladder applies by 7x",
+  "AirBladderUpgrades": "AirBladderUpgrades",
+  "Air Bladder Upgrades": "Air Bladder Upgrades",
+  "TechCategoryAir Bladder Upgrades": "Air Bladder Upgrades",
+  "AirBladderTabLabel": "Air Bladder",
+  "OptionOpenABUpgrades": "Open Air Bladder Upgrades",
+  "OptionDesc_OpenABUpgrades": "Opens the upgrade panel of the Air Bladder while holding it (default key V, rebindable in the Mod Input settings)",
+  "Tools Upgrades": "Tools Upgrades",
+  "The Air Bladder's ability to do work has been removed to protect you. And the environment": "The Air Bladder's ability to do work has been removed to protect you. And the environment"
+}

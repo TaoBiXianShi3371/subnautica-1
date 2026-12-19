@@ -1,0 +1,9 @@
+{
+  "BurstFinsItem": "爆发脚蹼",
+  "Tooltip_BurstFinsItem": "可短时间爆发冲刺加速，之后进入冷却。",
+  "BurstFins": "爆发脚蹼",
+  "Burst Fins Key": "爆发脚蹼按键",
+  "Press this key while you have the Burst Fins equipped to activate them": "装备爆发脚蹼时按此键发动冲刺",
+  "Held": "按住激活",
+  "Toggles whether the activation key should be pressed or held to use the fins": "开启：按住按键才发动冲刺；关闭：按一下开启、再按一下关闭"
+}

@@ -1,0 +1,21 @@
+{
+  "ArmorSuit": "装甲服",
+  "ArmorSuitItem": "装甲服",
+  "Tooltip_ArmorSuitItem": "高科技自适应装甲服，可对特定伤害类型提供高额减伤",
+  "ArmorGlovesItem": "装甲手套",
+  "Tooltip_ArmorGlovesItem": "高科技自适应装甲手套，可对特定伤害类型提供高额减伤",
+  "IonFiber": "离子纤维",
+  "Tooltip_IonFiber": "以先驱者能源制成的特殊纤维，具有不可思议的适应能力",
+  "Armor Suit Key": "装甲服切换键",
+  "Press this key while you have the the armor suit equipped to switch the current damage type": "装备装甲服时按下此键，切换当前的伤害防御类型",
+  "Automatic": "自动适应",
+  "Toggles whether the armor suit will automatically adapt to the last damage type taken, or if it will simply stay as the type specified": "开启后，装甲服会自动适应最近受到的伤害类型；关闭后则保持手动指定的类型",
+  "Defense type now Physical": "当前防御类型：物理",
+  "Defense type now Electrical": "当前防御类型：电击",
+  "Defense type now Thermal": "当前防御类型：热能",
+  "Defense type now Cold": "当前防御类型：寒冷",
+  "Defense type now Radioactive": "当前防御类型：辐射",
+  "Defense type now Poisonous": "当前防御类型：剧毒",
+  "Defense type now Acidic": "当前防御类型：酸蚀",
+  "Defense type now Explosive": "当前防御类型：爆炸"
+}

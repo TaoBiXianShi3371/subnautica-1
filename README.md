@@ -71,6 +71,21 @@
 | [IceDragon](IceDragon/) | 冰龙：冰龙利维坦 + 冰果树 + 冰湖群系（依赖 KalliesPropPack / ECCLibrary） |
 | [MoonpoolRotation](MoonpoolRotation/) | 月池旋转：月池随停靠载具朝向旋转并复位（带 DOTween） |
 | [ShowLockedItems](ShowLockedItems/) | 显示未解锁物品：未解锁蓝图也显示并提示解锁条件 |
+| [SpyWatch](SpyWatch/) | 间谍手表：芯片槽隐身手表（按 Z 隐身，依赖 EquippableItemIcons） |
+| [SonarChip](SonarChip/) | 声纳芯片：按 J 声纳脉冲（依赖 EquippableItemIcons） |
+| [ShieldSuit](ShieldSuit/) | 护盾服：身体槽护盾，按 F 开启（内置 HUD 图标） |
+| [MiniatureSuit](MiniatureSuit/) | 微缩套装：身体槽缩小到半身（内置 HUD 图标） |
+| [BurstFins](BurstFins/) | 爆发脚蹼：脚蹼槽短时冲刺加速（依赖 EquippableItemIcons） |
+| [ArmorSuit](ArmorSuit/) | 装甲服：身体槽 + 装甲手套自适应减伤 |
+| [EquippableItemIcons](EquippableItemIcons/) | 可装备物品图标（前置库）：HUD 图标 API |
+| [LightSaberMod](LightSaberMod/) | 光剑：离子光剑，伤害 / 距离可调 |
+| [MoonHarvestLeviathan](MoonHarvestLeviathan/) | 月华利维坦：新增利维坦生物（依赖 ECCLibrary） |
+| [RamunesWorkbench](RamunesWorkbench/) | 拉穆恩工作台：带标签页的新工作台（SeaglideUpgrades 等前置库） |
+| [RmHudTweaks](RmHudTweaks/) | HUD 微调：隐藏准星文字 / 按键图标 / 工具提示等 |
+| [AirBladderUpgrades](AirBladderUpgrades/) | 气囊升级：容量 / 推力各 3 级（依赖 UpgradesLIB） |
+| [WarpChip](WarpChip/) | 折跃芯片：点按折跃、长按回城（依赖 EquippableItemIcons） |
+| [TimeControlSuit](TimeControlSuit/) | 时间控制套装：身体槽时间静止力场（依赖 EquippableItemIcons） |
+| [StasisSuit](StasisSuit/) | 停滞服：身体槽暂停饥饿 / 口渴 / 耗氧（依赖 EquippableItemIcons） |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。

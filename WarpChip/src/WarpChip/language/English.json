@@ -1,0 +1,21 @@
+{
+  "WarpChip": "Warp Chip",
+  "Tooltip_WarpChip": "Allows short range teleportation",
+  "UltimateWarpChip": "Ultimate Warp Chip",
+  "Tooltip_UltimateWarpChip": "Allows for much faster short range teleportation with little cooldown",
+  "telepingbeacon": "Teleping beacon",
+  "Tooltip_telepingbeacon": "A beacon combined with precursor technology to allow for teleportation when combined with the warp chip",
+  "TelePingVehicleModule": "Teleping Vehicle Module",
+  "Tooltip_TelePingVehicleModule": "A vehicle upgrade module, used to modify the vehicle's internal beacon into a teleping beacon and allow instant teleportation through the use of a warp chip",
+  "Teleping Beacon": "Teleping Beacon",
+  "synthesized blueprint for warp chip": "synthesized blueprint for warp chip",
+  "Can't find safe base, teleporting to lifepod": "Can't find safe base, teleporting to lifepod",
+  "Teleport failed, no safe location found": "Teleport failed, no safe location found",
+  "Warp Chip": "Warp Chip",
+  "Warp Key": "Warp Key",
+  "Press this key while you have a warp chip equipped to warp forward slightly": "Press this key while you have a warp chip equipped to warp forward slightly",
+  "Can Teleport To Lifepod": "Can Teleport To Lifepod",
+  "Whether the chip can warp you to your lifepod if it can't find a valid base to warp to": "Whether the chip can warp you to your lifepod if it can't find a valid base to warp to",
+  "Teleport To Main Lifepod": "Teleport To Main Lifepod",
+  "By default, can only teleport to lifepod if you have already entered it this play session. If this config is true, you teleport to it regardless": "By default, can only teleport to lifepod if you have already entered it this play session. If this config is true, you teleport to it regardless"
+}

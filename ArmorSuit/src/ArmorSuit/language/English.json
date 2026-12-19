@@ -1,0 +1,21 @@
+{
+  "ArmorSuit": "ArmorSuit",
+  "ArmorSuitItem": "Armor Suit",
+  "Tooltip_ArmorSuitItem": "A high tech adaptive suit which gives high damage reduction to a specific damage type",
+  "ArmorGlovesItem": "Armor Gloves",
+  "Tooltip_ArmorGlovesItem": "A high tech adaptive pair of gloves which gives high damage reduction to a specific damage type",
+  "IonFiber": "Ion Fibers",
+  "Tooltip_IonFiber": "Special fibers made using precursor energy sources which have a miraculous ability to adapt",
+  "Armor Suit Key": "Armor Suit Key",
+  "Press this key while you have the the armor suit equipped to switch the current damage type": "Press this key while you have the the armor suit equipped to switch the current damage type",
+  "Automatic": "Automatic",
+  "Toggles whether the armor suit will automatically adapt to the last damage type taken, or if it will simply stay as the type specified": "Toggles whether the armor suit will automatically adapt to the last damage type taken, or if it will simply stay as the type specified",
+  "Defense type now Physical": "Defense type now Physical",
+  "Defense type now Electrical": "Defense type now Electrical",
+  "Defense type now Thermal": "Defense type now Thermal",
+  "Defense type now Cold": "Defense type now Cold",
+  "Defense type now Radioactive": "Defense type now Radioactive",
+  "Defense type now Poisonous": "Defense type now Poisonous",
+  "Defense type now Acidic": "Defense type now Acidic",
+  "Defense type now Explosive": "Defense type now Explosive"
+}

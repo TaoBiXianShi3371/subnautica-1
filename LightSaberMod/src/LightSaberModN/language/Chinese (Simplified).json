@@ -1,0 +1,9 @@
+{
+  "LightSaber": "离子光剑",
+  "Tooltip_LightSaber": "由浓缩离子能量构成的光剑，剑刃的高温与高压足以切开任何固体物质。",
+  "Light Saber Mod Options": "光剑模组选项",
+  "Saber Damage Multiplier": "光剑伤害倍率",
+  "Saber Distance Multiplier": "光剑攻击距离倍率",
+  "Multiplier applied to the light saber's base damage (80). Default 2 = 160 damage.": "光剑基础伤害（80）的倍率。默认 2 即 160 点伤害。",
+  "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.": "光剑基础攻击距离（5 米）的倍率。默认 2 即 10 米。"
+}

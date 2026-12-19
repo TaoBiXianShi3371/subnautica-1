@@ -1,0 +1,21 @@
+{
+  "WarpChip": "折跃芯片",
+  "Tooltip_WarpChip": "允许短距离折跃传送",
+  "UltimateWarpChip": "终极折跃芯片",
+  "Tooltip_UltimateWarpChip": "大幅加快短距离折跃传送，且冷却时间更短",
+  "telepingbeacon": "折跃信标",
+  "Tooltip_telepingbeacon": "结合了先驱者科技的信标，配合折跃芯片使用时可以进行传送",
+  "TelePingVehicleModule": "载具折跃模块",
+  "Tooltip_TelePingVehicleModule": "载具升级模块，可将载具内置信标改造成折跃信标，配合折跃芯片即可瞬间传送",
+  "Teleping Beacon": "折跃信标",
+  "synthesized blueprint for warp chip": "已合成折跃芯片蓝图",
+  "Can't find safe base, teleporting to lifepod": "未找到安全的基地，正在传送至逃生舱",
+  "Teleport failed, no safe location found": "传送失败：未找到安全的传送地点",
+  "Warp Chip": "折跃芯片",
+  "Warp Key": "折跃按键",
+  "Press this key while you have a warp chip equipped to warp forward slightly": "装备折跃芯片时按下此键，向前方短距离折跃",
+  "Can Teleport To Lifepod": "可传送至逃生舱",
+  "Whether the chip can warp you to your lifepod if it can't find a valid base to warp to": "当找不到可用的基地时，是否允许折跃芯片将你传送至逃生舱",
+  "Teleport To Main Lifepod": "传送至主逃生舱",
+  "By default, can only teleport to lifepod if you have already entered it this play session. If this config is true, you teleport to it regardless": "默认情况下，只有本次游戏会话中进入过逃生舱时才可传送至逃生舱。开启此项后可无视条件直接传送"
+}

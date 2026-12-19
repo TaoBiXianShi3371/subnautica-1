@@ -1,0 +1,22 @@
+{
+  "AirBladderCapacityUpgradeMk1": "气囊容量升级 MK1",
+  "Tooltip_AirBladderCapacityUpgradeMk1": "气囊容量升级 MK1。使气囊的氧气容量翻倍。",
+  "AirBladderCapacityUpgradeMk2": "气囊容量升级 MK2",
+  "Tooltip_AirBladderCapacityUpgradeMk2": "气囊容量升级 MK2。使气囊的氧气容量提升至 4 倍。",
+  "AirBladderCapacityUpgradeMk3": "气囊容量升级 MK3",
+  "Tooltip_AirBladderCapacityUpgradeMk3": "气囊容量升级 MK3。使气囊的氧气容量提升至 7 倍。",
+  "AirBladderForceUpgradeMk1": "气囊推力升级 MK1",
+  "Tooltip_AirBladderForceUpgradeMk1": "气囊推力升级 MK1。使气囊产生的上升推力提升至 2 倍。\n注意：推进时会按倍率加快氧气消耗。",
+  "AirBladderForceUpgradeMk2": "气囊推力升级 MK2",
+  "Tooltip_AirBladderForceUpgradeMk2": "气囊推力升级 MK2。使气囊产生的上升推力提升至 4 倍。\n注意：推进时会按倍率加快氧气消耗。",
+  "AirBladderForceUpgradeMk3": "气囊推力升级 MK3",
+  "Tooltip_AirBladderForceUpgradeMk3": "气囊推力升级 MK3。使气囊产生的上升推力提升至 7 倍。\n注意：推进时会按倍率加快氧气消耗。",
+  "AirBladderUpgrades": "气囊升级",
+  "Air Bladder Upgrades": "气囊升级",
+  "TechCategoryAir Bladder Upgrades": "气囊升级",
+  "AirBladderTabLabel": "气囊升级",
+  "OptionOpenABUpgrades": "打开气囊升级面板",
+  "OptionDesc_OpenABUpgrades": "手持气囊时打开它的升级槽位面板（默认按键 V，可在 Mod 输入设置中修改）",
+  "Tools Upgrades": "工具升级",
+  "The Air Bladder's ability to do work has been removed to protect you. And the environment": "为了保护你和环境，气囊的工作能力已被移除。"
+}
