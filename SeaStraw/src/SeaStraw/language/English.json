@@ -1,0 +1,13 @@
+{
+  "SeaStraw": "SeaStraw",
+  "seastraw": "SeaStraw",
+  "Tooltip_seastraw": "Purifies water around you for consumption.",
+  "refillerchip": "Refiller Chip",
+  "Tooltip_refillerchip": "Automatically fills every SeaStraw in your inventory.",
+  "SeaStraw regeneration rate": "SeaStraw regeneration rate",
+  "Water restored per second while holding right-click underwater with the SeaStraw equipped": "Water restored per second while holding right-click underwater with the SeaStraw equipped",
+  "RefillerChip regeneration rate": "RefillerChip regeneration rate",
+  "Water restored per second for each SeaStraw while the Refiller Chip is equipped underwater": "Water restored per second for each SeaStraw while the Refiller Chip is equipped underwater",
+  "Consume": "Consume",
+  "Maximum water drunk from the SeaStraw per use": "Maximum water drunk from the SeaStraw per use"
+}

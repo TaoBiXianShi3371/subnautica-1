@@ -1,0 +1,7 @@
+{
+  "SeamothAirBladderModule": "Seamoth air bladder",
+  "Tooltip_SeamothAirBladderModule": "A module that increases the Seamoth's buoyancy, allowing it to ascend quickly.",
+  "SeamothAirBladderModule_MaxOneInstalled": "Air bladder system already installed",
+  "Options.SeamothAirBladder_BuoyancyForce": "Buoyancy Force",
+  "Options.SeamothAirBladder_BuoyancyForce.Tooltip": "Adjusts the upward force applied when the Seamoth air bladder is activated. Higher values result in faster ascents."
+}

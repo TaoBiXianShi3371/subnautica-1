@@ -1,0 +1,50 @@
+namespace OggVorbisEncoder.Setup.Templates.BookBlocks.Stereo44.Coupled.Chapter7;
+
+internal class Page9_0 : IStaticCodeBook
+{
+	public int Dimensions { get; } = 2;
+
+
+	public byte[] LengthList { get; } = new byte[169]
+	{
+		1, 3, 3, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 4, 6, 6, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 4, 7, 7, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11, 11,
+		11, 11, 11, 11, 11, 11, 11, 11, 11
+	};
+
+
+	public CodeBookMapType MapType { get; } = CodeBookMapType.Implicit;
+
+
+	public int QuantMin { get; } = -511845376;
+
+
+	public int QuantDelta { get; } = 1630791680;
+
+
+	public int Quant { get; } = 4;
+
+
+	public int QuantSequenceP { get; }
+
+	public int[] QuantList { get; } = new int[13]
+	{
+		6, 5, 7, 4, 8, 3, 9, 2, 10, 1,
+		11, 0, 12
+	};
+
+}

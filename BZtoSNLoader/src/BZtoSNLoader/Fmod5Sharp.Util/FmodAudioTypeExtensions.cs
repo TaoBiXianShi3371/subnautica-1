@@ -1,0 +1,50 @@
+using Fmod5Sharp.FmodTypes;
+
+namespace Fmod5Sharp.Util;
+
+internal static class FmodAudioTypeExtensions
+{
+	public static bool IsSupported(this FmodAudioType @this)
+	{
+		if (1 == 0)
+		{
+		}
+		bool result = @this switch
+		{
+			FmodAudioType.VORBIS => true, 
+			FmodAudioType.PCM8 => true, 
+			FmodAudioType.PCM16 => true, 
+			FmodAudioType.PCM32 => true, 
+			FmodAudioType.GCADPCM => true, 
+			FmodAudioType.IMAADPCM => true, 
+			FmodAudioType.FADPCM => true, 
+			_ => false, 
+		};
+		if (1 == 0)
+		{
+		}
+		return result;
+	}
+
+	public static string? FileExtension(this FmodAudioType @this)
+	{
+		if (1 == 0)
+		{
+		}
+		string result = @this switch
+		{
+			FmodAudioType.VORBIS => "ogg", 
+			FmodAudioType.PCM8 => "wav", 
+			FmodAudioType.PCM16 => "wav", 
+			FmodAudioType.PCM32 => "wav", 
+			FmodAudioType.GCADPCM => "wav", 
+			FmodAudioType.IMAADPCM => "wav", 
+			FmodAudioType.FADPCM => "wav", 
+			_ => null, 
+		};
+		if (1 == 0)
+		{
+		}
+		return result;
+	}
+}

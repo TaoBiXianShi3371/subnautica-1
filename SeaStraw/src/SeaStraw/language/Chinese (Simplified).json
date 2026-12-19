@@ -1,0 +1,13 @@
+{
+  "SeaStraw": "海吸管",
+  "seastraw": "海吸管",
+  "Tooltip_seastraw": "净化周围的水，供你饮用。",
+  "refillerchip": "补水芯片",
+  "Tooltip_refillerchip": "自动为物品栏中的每根海吸管缓慢补水。",
+  "SeaStraw regeneration rate": "海吸管补水速率",
+  "Water restored per second while holding right-click underwater with the SeaStraw equipped": "装备海吸管并在水下按住鼠标右键时，每秒恢复的水量",
+  "RefillerChip regeneration rate": "补水芯片补水速率",
+  "Water restored per second for each SeaStraw while the Refiller Chip is equipped underwater": "在水下装备补水芯片时，每根海吸管每秒恢复的水量",
+  "Consume": "单次饮水量",
+  "Maximum water drunk from the SeaStraw per use": "每次饮用海吸管可喝到的最大水量"
+}

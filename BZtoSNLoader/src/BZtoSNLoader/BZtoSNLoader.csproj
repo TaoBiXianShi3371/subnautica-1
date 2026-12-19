@@ -1,0 +1,164 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>BZtoSNLoader</AssemblyName>
+    <RootNamespace></RootNamespace>
+    <Version>1.2.0</Version>
+    <OutputPath>bin\Build\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <NoWarn>CS0618;CS0649;CS0169;CS0414;CS8632;CS0108;CS0114;CS1591;CS0162;CS0672;CS0219;CS0168;CS1998;CS0067;CS0252;CS0253;CS0472;CS1718;CS0184;CS0420;CS3021;CS1717;MSB3277</NoWarn>
+    <GameDir>D:\GAME\steam\steamapps\common\Subnautica</GameDir>
+    <ManagedDir>$(GameDir)\Subnautica_Data\Managed</ManagedDir>
+    <BepInExDir>$(GameDir)\BepInEx\core</BepInExDir>
+    <PluginsDir>$(GameDir)\BepInEx\plugins</PluginsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="resources\**" />
+    <None Remove="resources\**" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.System.Buffers.dll" LogicalName="BZtoSNLoader.Resources.System.Buffers.dll" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.System.IO.Pipelines.dll" LogicalName="BZtoSNLoader.Resources.System.IO.Pipelines.dll" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.System.Memory.dll" LogicalName="BZtoSNLoader.Resources.System.Memory.dll" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.System.Numerics.Vectors.dll" LogicalName="BZtoSNLoader.Resources.System.Numerics.Vectors.dll" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.System.Text.Encodings.Web.dll" LogicalName="BZtoSNLoader.Resources.System.Text.Encodings.Web.dll" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.System.Text.Json.dll" LogicalName="BZtoSNLoader.Resources.System.Text.Json.dll" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.System.Threading.Tasks.Extensions.dll" LogicalName="BZtoSNLoader.Resources.System.Threading.Tasks.Extensions.dll" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.System.ValueTuple.dll" LogicalName="BZtoSNLoader.Resources.System.ValueTuple.dll" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.assetPathToBundleDeps.json" LogicalName="BZtoSNLoader.Resources.assetPathToBundleDeps.json" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.classdata.tpk" LogicalName="BZtoSNLoader.Resources.classdata.tpk" />
+    <EmbeddedResource Include="resources\BZtoSNLoader.Resources.fmodFilePaths.json" LogicalName="BZtoSNLoader.Resources.fmodFilePaths.json" />
+    <EmbeddedResource Include="resources\Fmod5Sharp.Util.vorbis_headers_converted.json" LogicalName="Fmod5Sharp.Util.vorbis_headers_converted.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(ManagedDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>$(ManagedDir)\Assembly-CSharp-firstpass.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(ManagedDir)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(ManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>$(ManagedDir)\UnityEngine.AssetBundleModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(ManagedDir)\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>$(ManagedDir)\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>$(ManagedDir)\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>$(ManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>$(ManagedDir)\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(ManagedDir)\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>$(ManagedDir)\UnityEngine.AudioModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>$(ManagedDir)\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Addressables">
+      <HintPath>$(ManagedDir)\Unity.Addressables.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.ResourceManager">
+      <HintPath>$(ManagedDir)\Unity.ResourceManager.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>$(ManagedDir)\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(ManagedDir)\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LitJson">
+      <HintPath>$(ManagedDir)\LitJson.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="FMODUnity">
+      <HintPath>$(ManagedDir)\FMODUnity.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExDir)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(BepInExDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Nautilus">
+      <HintPath>$(PluginsDir)\Nautilus\Nautilus.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <HintPath>$(ManagedDir)\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- Compile against the same runtime helper assemblies that are embedded as resources. -->
+    <Reference Include="System.Buffers">
+      <HintPath>resources\BZtoSNLoader.Resources.System.Buffers.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Memory">
+      <HintPath>resources\BZtoSNLoader.Resources.System.Memory.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors">
+      <HintPath>resources\BZtoSNLoader.Resources.System.Numerics.Vectors.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web">
+      <HintPath>resources\BZtoSNLoader.Resources.System.Text.Encodings.Web.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Text.Json">
+      <HintPath>resources\BZtoSNLoader.Resources.System.Text.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions">
+      <HintPath>resources\BZtoSNLoader.Resources.System.Threading.Tasks.Extensions.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System.ValueTuple">
+      <HintPath>resources\BZtoSNLoader.Resources.System.ValueTuple.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

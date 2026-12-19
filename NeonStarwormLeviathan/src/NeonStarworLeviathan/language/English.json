@@ -1,0 +1,22 @@
+{
+  "NeonStarwormLeviathan": "Neon Starworm Leviathan",
+  "Tooltip_NeonStarwormLeviathan": "A gargantuan apex predator inhabiting deep oceanic trenches.",
+  "Ency_NeonStarwormLeviathan": "Neon Starworm Leviathan",
+  "EncyDesc_NeonStarwormLeviathan": "A colossal apex predator inhabiting the twilight and midnight zones of Planet 4546B. Distinguishable by its menacing four-pronged star jaw and deep-purple dermal plating illuminated by pulsating neon cyan veins.\n\n1. Predatory Mandibles:\nFour radiating muscular arms lined with sensory ridges capable of grappling Seamoths, PRAWN suits, and Cyclops submarines, crushing titanium alloy hulls.\n\n2. Bio-Electric Cranial Crystals:\nLuminescent crystalline formations along the creature's skull and jaw ridges function as organic electro-siphons. When clamping onto vehicles, these structures resonate with synthetic power conduits, rapidly siphoning energy from batteries and power cells directly into the leviathan's glowing internal network.\n\n3. Bioluminescent Counter-Illumination:\nThe vivid neon veins along its dorsal crest confuse optic sensors and lure smaller predators directly into its grasp.\n\n4. Ecological Role:\nDominates the upper tiers of the abyss. Highly territorial and aggressive toward electromagnetic signatures and engine acoustics.\n\nAssessment: Extreme danger. Attacks cause rapid vehicle power depletion. Avoid direct engagement; maintain reserve batteries and deploy defensive perimeter fields.",
+  "Neon Starworm Leviathan": "Neon Starworm Leviathan",
+  "Spawn: Dunes": "Spawn: Dunes",
+  "Spawn: Mountains": "Spawn: Mountains",
+  "Spawn: Blood Kelp": "Spawn: Blood Kelp",
+  "Spawn: Crater Edge (Void)": "Spawn: Crater Edge (Void)",
+  "Spawn: Lost River": "Spawn: Lost River",
+  "Spawn: Underwater Islands": "Spawn: Underwater Islands",
+  "Drain Vehicle Energy": "Drain Vehicle Energy",
+  "Energy Drain (% per attack)": "Energy Drain (% per attack)",
+  "Enable or disable spawning in Dunes (-1400, -250, 500)": "Enable or disable spawning in Dunes (-1400, -250, 500)",
+  "Enable or disable spawning in Mountains (1050, -270, 1100)": "Enable or disable spawning in Mountains (1050, -270, 1100)",
+  "Enable or disable spawning in Blood Kelp (-964, -292, -565)": "Enable or disable spawning in Blood Kelp (-964, -292, -565)",
+  "Enable or disable spawning in Crater Edge / Void (-1600, -250, 100)": "Enable or disable spawning in Crater Edge / Void (-1600, -250, 100)",
+  "Enable or disable spawning in Lost River (-317, -685, 255)": "Enable or disable spawning in Lost River (-317, -685, 255)",
+  "Enable or disable spawning in Underwater Islands (-126, -77, 1092)": "Enable or disable spawning in Underwater Islands (-126, -77, 1092)",
+  "When enabled, leviathan attacks on vehicles drain battery power (default: ON)": "When enabled, leviathan attacks on vehicles drain battery power (default: ON)"
+}

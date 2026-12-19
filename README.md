@@ -86,6 +86,14 @@
 | [WarpChip](WarpChip/) | 折跃芯片：点按折跃、长按回城（依赖 EquippableItemIcons） |
 | [TimeControlSuit](TimeControlSuit/) | 时间控制套装：身体槽时间静止力场（依赖 EquippableItemIcons） |
 | [StasisSuit](StasisSuit/) | 停滞服：身体槽暂停饥饿 / 口渴 / 耗氧（依赖 EquippableItemIcons） |
+| [VoidmawLeviathan](VoidmawLeviathan/) | 虚空巨口利维坦：新增利维坦生物（依赖 ECCLibrary） |
+| [NeonStarwormLeviathan](NeonStarwormLeviathan/) | 霓虹星虫利维坦：新增利维坦生物（依赖 ECCLibrary） |
+| [BelowZeroCreatures](BelowZeroCreatures/) | 零度之下生物：35 种 BZ 生物 + 熟食 / 腌制品（依赖 BZtoSNLoader） |
+| [BZtoSNLoader](BZtoSNLoader/) | 零度之下内容加载器（前置库）：从 BZ 加载 bundle / 音频 / 语言 |
+| [SeamothAirBladder](SeamothAirBladder/) | 海蛾号气囊：可制作的气囊模块（浮力可调） |
+| [SeaStraw](SeaStraw/) | 海吸管：手持补水工具 + 补水芯片 |
+| [Cyclone](Cyclone/) | 气旋：动态天气系统（晴 / 雨 / 风暴 / 雾）+ 气象扫描仪 |
+| [模组测试待办](模组测试待办.md) | 子代理重构模组测试清单（58 个，逐个标注测试状态） |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。

@@ -1,0 +1,31 @@
+namespace OggVorbisEncoder.Setup.Templates.BookBlocks.Stereo8.Uncoupled.Chapter0;
+
+internal class Chapter0Single : IStaticCodeBook
+{
+	public int Dimensions { get; } = 2;
+
+
+	public byte[] LengthList { get; } = new byte[64]
+	{
+		4, 7, 11, 9, 12, 8, 7, 10, 6, 4,
+		5, 5, 7, 5, 6, 16, 9, 5, 5, 6,
+		7, 7, 9, 16, 7, 4, 6, 5, 7, 5,
+		7, 17, 10, 7, 7, 8, 7, 7, 8, 18,
+		7, 5, 6, 4, 5, 4, 5, 15, 7, 6,
+		7, 5, 6, 4, 5, 15, 12, 13, 18, 12,
+		17, 11, 9, 17
+	};
+
+
+	public CodeBookMapType MapType { get; }
+
+	public int QuantMin { get; }
+
+	public int QuantDelta { get; }
+
+	public int Quant { get; }
+
+	public int QuantSequenceP { get; }
+
+	public int[] QuantList { get; }
+}

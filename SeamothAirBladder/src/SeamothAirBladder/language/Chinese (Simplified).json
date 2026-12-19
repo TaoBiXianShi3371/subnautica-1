@@ -1,0 +1,7 @@
+{
+  "SeamothAirBladderModule": "海蛾号气囊",
+  "Tooltip_SeamothAirBladderModule": "一个增加海蛾号浮力的模块，使其能够快速上浮。",
+  "SeamothAirBladderModule_MaxOneInstalled": "气囊系统已安装",
+  "Options.SeamothAirBladder_BuoyancyForce": "浮力",
+  "Options.SeamothAirBladder_BuoyancyForce.Tooltip": "调整海蛾号气囊激活时施加的向上力。数值越高，上浮速度越快。"
+}

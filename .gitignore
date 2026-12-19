@@ -56,3 +56,15 @@ __pycache__/
 **/work/gamecls/
 **/work/gh_*.cs
 **/work/gh_*.csproj
+
+# VehicleFramework: 编译期用的 publicized 引用程序集（游戏产物，不入库）
+**/work/publicized/
+**/work/publicizer/bin/
+**/work/publicizer/obj/
+
+# 子代理重构临时产物（仅本地参考，不入库）
+**/work/ref/
+**/work/tmp/
+**/work/new_decompiled/
+**/work/*.err
+**/work/nautilus_*.cs

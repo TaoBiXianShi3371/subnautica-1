@@ -1,0 +1,22 @@
+{
+  "NeonStarwormLeviathan": "霓虹星虫利维坦",
+  "Tooltip_NeonStarwormLeviathan": "栖息在深海海沟中的巨型顶级掠食者。",
+  "Ency_NeonStarwormLeviathan": "霓虹星虫利维坦",
+  "EncyDesc_NeonStarwormLeviathan": "一种栖息在4546B行星暮光带与午夜带的巨型顶级掠食者。其标志性特征是可怖的四叉星形巨颚，以及深紫色皮肤甲板上脉动着的霓虹青色静脉纹路。\n\n1. 掠食性颚肢：\n四条呈放射状排列的肌肉质颚臂，表面布满感觉脊，能够抓握海蛾号、海虾号动力装甲与独眼巨人号潜艇，并碾碎其钛合金船体。\n\n2. 生物电感颅晶：\n分布于头骨与颚脊上的发光晶体结构起着有机电虹吸管的作用。当它夹住载具时，这些晶体会与载具的合成能量导管产生共鸣，迅速将电池与能量电池中的电力直接抽入利维坦发光的内部网络。\n\n3. 生物发光反照明：\n背脊与鳍上的鲜艳霓虹静脉会干扰光学传感器，并将小型掠食者引诱到它的口器之中。\n\n4. 生态位：\n统治深渊上层的食物链。领地意识极强，对电磁信号与引擎声学特征极具攻击性。\n\n评估：极度危险。攻击会迅速耗尽载具电力。避免正面交战；请携带备用电池并部署防御性周界力场。",
+  "Neon Starworm Leviathan": "霓虹星虫利维坦",
+  "Spawn: Dunes": "生成：沙丘区",
+  "Spawn: Mountains": "生成：山脉区",
+  "Spawn: Blood Kelp": "生成：血藻区",
+  "Spawn: Crater Edge (Void)": "生成：火山口边缘（虚空）",
+  "Spawn: Lost River": "生成：失落之河",
+  "Spawn: Underwater Islands": "生成：水下群岛",
+  "Drain Vehicle Energy": "吸取载具能量",
+  "Energy Drain (% per attack)": "能量吸取（每次攻击 %）",
+  "Enable or disable spawning in Dunes (-1400, -250, 500)": "是否在沙丘区 (-1400, -250, 500) 生成",
+  "Enable or disable spawning in Mountains (1050, -270, 1100)": "是否在山脉区 (1050, -270, 1100) 生成",
+  "Enable or disable spawning in Blood Kelp (-964, -292, -565)": "是否在血藻区 (-964, -292, -565) 生成",
+  "Enable or disable spawning in Crater Edge / Void (-1600, -250, 100)": "是否在火山口边缘 / 虚空 (-1600, -250, 100) 生成",
+  "Enable or disable spawning in Lost River (-317, -685, 255)": "是否在失落之河 (-317, -685, 255) 生成",
+  "Enable or disable spawning in Underwater Islands (-126, -77, 1092)": "是否在水下群岛 (-126, -77, 1092) 生成",
+  "When enabled, leviathan attacks on vehicles drain battery power (default: ON)": "开启时，利维坦攻击载具会吸取电池电量（默认：开启）"
+}
