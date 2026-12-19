@@ -110,7 +110,7 @@
     "JasperThalassaceanEgg": "碧玉海生鲸蛋",
     "Tooltip_JasperThalassaceanEgg": "碧玉海生鲸由此孵化。",
     "Ency_JasperThalassacean": "碧玉海生鲸",
-    "EncyDesc_JasperThalassacean": "体型庞大、性情温顺的滤食动物，几乎达到利维坦级别的尺寸。栖息于广阔洞穴系统中。\n\n1. 食性：\n以水层中的小型浮游生物为食。消化系统分析显示其体内含有与周边洞穴系统成分一致的卤水。碧玉海生鲸很可能吞入这种物质，以帮助消化更为坚韧的浮游生物。\n\n2. 体色：\n该生物演化出绿灰相间的体色，似乎有助于与周边植物和洞壁融为一体。\n\n评估：滤食生物，常为其他大型生物所捕食",
+    "EncyDesc_JasperThalassacean": "体型庞大、性情温顺的滤食动物，几乎达到利维坦级别的尺寸。多数个体似乎栖息于广阔洞穴系统中。\n\n1. 食性：\n以水层中的小型浮游生物为食。消化系统分析显示其体内含有与周边洞穴系统成分一致的卤水。碧玉海生鲸很可能吞入这种物质，以帮助消化更为坚韧的浮游生物。\n\n2. 体色：\n该生物演化出绿灰相间的体色，似乎有助于与周边植物和洞壁融为一体。\n\n评估：滤食生物，常为其他大型生物所捕食",
 
     "GrandGlider": "大滑翔者",
     "Tooltip_GrandGlider": "中型的猎物动物，于封闭环境中培育。",
@@ -162,7 +162,12 @@
     "PyrambassisEgg": "金字塔虫卵",
     "Tooltip_PyrambassisEgg": "金字塔虫由此孵化。",
 
-    "SnowThalassacean": "雪海生鲸（未完成）",
+    "SnowThalassacean": "冰川海生鲸",
+    "Tooltip_SnowThalassacean": "大型滤食动物，于封闭环境中培育。",
+    "SnowThalassaceanEgg": "冰川海生鲸蛋",
+    "Tooltip_SnowThalassaceanEgg": "冰川海生鲸由此孵化。",
+    "Ency_SnowThalassacean": "冰川海生鲸",
+    "EncyDesc_SnowThalassacean": "体型庞大、性情温顺的滤食动物，几乎达到利维坦级别的尺寸。多数个体可观察到在寒冷开阔的海洋中漫无目的地游弋。\n\n1. 食性：\n以水层中的小型浮游生物为食。其生物结构简单，缺乏复杂构造，使个体只需消耗满足摄食与繁殖所需的最低能量。\n\n2. 体色：\n该生物演化出一种不同寻常的体色模式，似乎与典型海洋生物的反荫蔽色正好相反。其上半身反射的光线明显多于下半身。这可能是进化遗留的伪装，源自这种体色曾保护过它的栖息环境。\n\n3. 栖息地：\n对于非利维坦级别的生命体而言，冰川海生鲸相对罕见。然而，尽管其在 4546B 上的栖息范围有限，其口腔内微生物组的多样性表明每个个体在其一生中可能迁徙了极其遥远的距离。\n\n评估：迁徙性滤食生物，常为其他大型生物所捕食",
 
     "De-Extinction Creature Spawns": "De-Extinction 生物生成",
     "Only prevents new spawns of creatures. A restart is required after changing this option.": "仅阻止生物的新生成。修改后需重启游戏生效。",

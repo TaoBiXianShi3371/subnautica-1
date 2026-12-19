@@ -2,13 +2,13 @@
 
 为《深海迷航》添加一整套可复用的场景道具预置体：实验室模块化构件（灯具、墙板、地板、玻璃窗、立柱、走道、楼梯、护栏、贴花）、珊瑚礁与植被、接线套件零件、海带根与染色草、单细胞地形、先驱者建筑残件、生物尸体、环境特效和 4 个自定义生态区，并附带对应环境音与触手攻击音效。
 
-> 来源：反编译自上游 `KallieʼsPropPack.dll` v1.3.17 成品 DLL，按真实游戏程序集（Assembly-CSharp + BepInEx + Nautilus）重新编译。依赖 **BepInEx 5.4.23** + **Nautilus**（`com.snmodding.nautilus` ≥ 1.0.0.53）。
+> 来源：反编译自上游 `KallieʼsPropPack.dll` v1.3.18 成品 DLL，按真实游戏程序集（Assembly-CSharp + BepInEx + Nautilus）重新编译。依赖 **BepInEx 5.4.23** + **Nautilus**（`com.snmodding.nautilus` ≥ 1.0.0.53）。
 
 | 项 | 值 |
 |---|---|
 | 中文名 | 卡莉道具包 |
 | 英文名 | Kallie's Prop Pack |
-| 版本 | 1.3.17（保持上游版本号） |
+| 版本 | 1.3.18（保持上游版本号） |
 | 作者 | lee23（命名空间与资源路径署名为 Kallie，据插件 GUID 与程序集命名） |
 | 插件 GUID | `com.lee23.kalliesproppack` |
 | 程序集名 | `KallieʼsPropPack.dll`（`ʼ` 为 U+02BC，沿用上游文件名） |
@@ -53,6 +53,7 @@ BepInEx/plugins/Kallie'sPropPack/
 | 紫松树 | `Kallies_PurplePineTree` |
 | 先驱者建筑残件 | 15 个 `Kallies_Precursor*`（`PrecursorGirder`、`PrecursorCeilingMolding1/2`、`PrecursorCeilingTile1/2/3`、`PrecursorLongCeilingTile1`、`PrecursorWallMod1`、`PrecursorWallMod1_Far`、`PrecursorWallMod2`、`PrecursorFloorTile1`、`PrecursorWarperFactoryBase/Top/Support`、`TeleporterDecoration`）；8 个无碰撞块 `nocollision_precursor_block_deco_glow/square1/2/3/plain/maze1/maze2/weird`；`Obelisk_AnimatedLight` |
 | 生物尸体 | 14 个 `Kallies_Corpse_*`：`Reaper`、`GhostLeviathan`、`SeaDragon`、`Crabsquid`、`Reefback`、`Stalker`、`Gasopod`、`Boneshark`、`Sandshark`、`AlienRobot`、`Warper`、`RiverProwler`、`Ampeel`、`SeaTreader` |
+| 自定义点光源 | 1 个：`EarthenCoralPointLight`（颜色 `(1, 0.655, 0.655)`、强度 `4`、范围 `0.2`、资源路径 `KallieʼsPropPack/Lights`，在 6 张注册表加载后注册） |
 | 特效 / 挂件 / 可碎冰 | `BaseLeakSprayVFX`、`BaseLeakUnderwaterSprayVFX`、`BaseLeakRunOnWallVFX`、`FireExtinguisherHolderDeco`、`Kallies_ShatterableGlacialRock`、`LushCaveBrine` |
 | 资源包 JSON 表格加载 | `Assets/kalliesproppack` 内 6 张注册表：`LabPrefabs`、`CoralPrefabs`、`IcePrefabs`、`ShatteredArchitectPrefabs`、`CavePrefabs`、`WiringKitPrefabs`，由 6 个工厂类（`StaticLabProp`、`CoralFactory`、`IceFactory`、`ShatteredArchitectFactory`、`CaveRockFactory`、`WiringKitFactory`）按变体参数生成 |
 
@@ -120,11 +121,23 @@ BepInEx/plugins/Kallie'sPropPack/
 - `Awake` 的 1 条加载日志 `Plugin com.lee23.kalliesproppack is loaded!`；
 - 资源/实体缺失或注册失败时的 `LogError` / `LogWarning`（`EpicPrefabLoader`、`StaticLabProp`、`BaseLeakVFX`、`ChildPrefabUtils`、`PurplePineTree`、`ChildPrefabUtils`），以及 `Localization` 注册失败时的错误日志。
 
-## 与上游 1.3.17 的差异
+## 1.3.18 合并改动（相对 1.3.17）
+
+上游 1.3.18 相对 1.3.17 的全部改动（经旧/新成品 DLL 反编译逐文件 diff 与类型清单对比确认）：
+
+1. **版本号**：`BepInPlugin` 特性版本、`PluginInfo.PLUGIN_VERSION`、程序集版本 `1.3.17` → `1.3.18`。
+2. **新增 1 个自定义点光源预置体**：`Plugin.InitializePrefabs` 末尾（`WiringKitPrefabs` 注册表加载之后）新增
+   `new LightPrefab("EarthenCoralPointLight", "KallieʼsPropPack/Lights", new Color(1f, 0.655f, 0.655f), 4f, 0.2f).Register();`，并补 `using KallieʼsPropPack.Prefabs;`。
+3. **`KelpRoot.cs`**：反编译结果仅有 `IL_` 注释偏移与 `(name == "model" || name == "models") ? true : false` 化简差异，语义完全相同，本版源码无需改动。
+4. **本地化**：上游 `Localization/English.json` 与 1.3.17 逐字节内容一致（209 条），没有新增/修改/删除键，因此无需新增中文翻译。
+5. **资源包**：`Assets/kalliesproppack` 与 1.3.17 逐字节一致（177,047,041 字节，MD5 `62ffc55c22cb9dae76ebdbe90b795bec`），原样复用。
+6. 无新增/删除/改名任何类或方法（`ilspycmd -l c` 类型清单旧/新完全一致，123 个类型）；无新增版本检测、配置项或日志。
+
+## 与上游 1.3.18 的差异
 
 | 类别 | 上游 | 本版 |
 |---|---|---|
-| 程序集 / GUID / 版本 | `KallieʼsPropPack.dll`，GUID `com.lee23.kalliesproppack`，v1.3.17 | 同名、同 GUID、同版本 1.3.17，按真实游戏程序集重编译 |
+| 程序集 / GUID / 版本 | `KallieʼsPropPack.dll`，GUID `com.lee23.kalliesproppack`，v1.3.18 | 同名、同 GUID、同版本 1.3.18，按真实游戏程序集重编译 |
 | 资源包 | `Assets/kalliesproppack`（177 MB） | 原样复用，未改动一个字节（打包时直接从 `work/original/` 取） |
 | 本地化 | 仅 `Localization/English.json`，`LanguageHandler.RegisterLocalizationFolder("Localization")` | 改为 `language/English.json` + `language/Chinese (Simplified).json`；新增 `Localization.cs` 逐个注册除 `English.json` 外的语言文件；`English.json` 只作键表不注册 |
 | 中文名 | 无中文 | 209 条显示名全部翻译（实验室构件、珊瑚礁/植被、接线套件零件），如 `LabLight_Wall03_Default` → `实验室壁灯 03（默认）`、`Multimeter (wiring kit)` → `万用表（接线套件）` |
@@ -138,6 +151,7 @@ BepInEx/plugins/Kallie'sPropPack/
 **没动的**：
 
 - `Assets/kalliesproppack` 资源包内容、6 张注册表与 6 个工厂类的生成逻辑；
+- 1.3.18 新增的 `EarthenCoralPointLight` 注册位置、类 ID、资源路径与颜色/强度/范围参数（原样保留）；
 - 所有预置体的注册顺序、ClassID、TechType 名称、克隆来源 UUID、生物尸体对应的原版 TechType 数值（2512–2562 等）、单细胞/实验室/珊瑚变体参数；
 - 4 个生态区的吸收/散射/浑浊度/发射/温度等全部数值与天空引用；
 - `DestroyIfIdMatches` 的判定字段（当前比较 `UniqueIdentifier.Id`，仓库内无运行日志可证明其预期目标，按最小改动保留）；
@@ -149,12 +163,12 @@ BepInEx/plugins/Kallie'sPropPack/
 ## 构建与交接
 
 - 构建：`DOTNET_ROOT=D:/TOOL/.NET D:/TOOL/.NET/dotnet.exe build src/KalliesPropPack/KalliesPropPack.csproj -c Release`，结果 **0 错误 0 警告**。
-- 类型对比：`ilspycmd -l c` 旧/新各 123 / 93 个类型；业务类型一一对应，无缺失业务类。旧版独有均为编译器 polyfill（`System.*`、`System.Diagnostics.CodeAnalysis.*`、`System.Runtime.CompilerServices.*`、`RequiresPreviewFeaturesAttribute`）与协程状态机/显示类的旧命名；新版独有 `Localization` 辅助类、新版 `IsExternalInit` polyfill 及同名协程状态机的编译器命名形式。
-- 产物：`release/卡莉道具包_Nautilus_v1.3.17.zip`（159.0 MB，5 个文件）。
+- 类型对比：`ilspycmd -l c` 上游 1.3.18 / 本版各 123 / 93 个类型；业务类型一一对应（1.3.18 类型清单与 1.3.17 完全相同，123 个），无缺失业务类。上游独有均为编译器 polyfill（`System.*`、`System.Diagnostics.CodeAnalysis.*`、`System.Runtime.CompilerServices.*`、`RequiresPreviewFeaturesAttribute`）与协程状态机/显示类的旧命名；本版独有 `Localization` 辅助类及同名协程状态机的编译器命名形式。
+- 产物：`release/卡莉道具包_Nautilus_v1.3.18.zip`（159.0 MB，5 个文件）。
 - 未部署到游戏目录（按任务规则只打包、不安装），未实机运行；上线前需在游戏内验证加载日志与中文显示。
 
 ## 目录
 
 - `src/KalliesPropPack/`：源码、`KalliesPropPack.csproj`（`AssemblyName=KallieʼsPropPack`）、`Polyfills.cs`、`language/English.json`、`language/Chinese (Simplified).json`（**不含大资源包**）
-- `work/`：`package.py`；`original/` 上游原包解压（含 177 MB bundle，不入库）；`decompiled/` 反编译产物（不入库）；`t1.txt` / `t2.txt` 类型清单；构建日志
+- `work/`：`package.py`；`original/` 上游 1.3.18 原包解压（含 177 MB bundle，不入库）；`original_1.3.17/` 旧版 DLL 与 English.json 备份（不入库）；`decompiled/` 反编译产物（不入库）；`t1.txt` / `t2.txt` 类型清单；构建日志
 - 大资源只在 `work/original/` 与打包临时目录 `work/out/`（均被 `.gitignore` 忽略），不进入 `src/` 或 release 之外的跟踪路径。

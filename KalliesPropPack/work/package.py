@@ -15,7 +15,7 @@ ORIGINAL = SERIES / "work" / "original" / "plugins" / "Kallie'sPropPack"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.3.17"
+VERSION = "1.3.18"
 PLUGIN = "Kallie'sPropPack"                 # folder name, matches upstream layout
 DLL_NAME = "Kallie\u02bcsPropPack.dll"      # upstream assembly name uses U+02BC
 BUNDLE_NAME = "kalliesproppack"

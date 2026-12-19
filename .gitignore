@@ -69,3 +69,4 @@ __pycache__/
 **/work/*.err
 **/work/nautilus_*.cs
 **/work/harmony/
+**/work/original_*/

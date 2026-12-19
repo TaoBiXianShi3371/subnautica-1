@@ -4,6 +4,7 @@ using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
 using KallieʼsPropPack.PrefabLoading;
+using KallieʼsPropPack.Prefabs;
 using KallieʼsPropPack.Prefabs.Corpses;
 using KallieʼsPropPack.Prefabs.Grasses;
 using KallieʼsPropPack.Prefabs.Ice;
@@ -27,7 +28,7 @@ using Object = UnityEngine.Object;
 
 namespace KallieʼsPropPack;
 
-[BepInPlugin("com.lee23.kalliesproppack", "Kallie's Prop Pack", "1.3.17")]
+[BepInPlugin("com.lee23.kalliesproppack", "Kallie's Prop Pack", "1.3.18")]
 [BepInDependency("com.snmodding.nautilus", "1.0.0.53")]
 public class Plugin : BaseUnityPlugin
 {
@@ -362,6 +363,7 @@ public class Plugin : BaseUnityPlugin
 			epicPrefabLoader.LoadPrefabs(JsonConvert.DeserializeObject<LoadedPrefabRegistrationData>(Bundle.LoadAsset<TextAsset>("ShatteredArchitectPrefabs").text));
 			epicPrefabLoader.LoadPrefabs(JsonConvert.DeserializeObject<LoadedPrefabRegistrationData>(Bundle.LoadAsset<TextAsset>("CavePrefabs").text));
 			epicPrefabLoader.LoadPrefabs(JsonConvert.DeserializeObject<LoadedPrefabRegistrationData>(Bundle.LoadAsset<TextAsset>("WiringKitPrefabs").text));
+			new LightPrefab("EarthenCoralPointLight", "KallieʼsPropPack/Lights", new Color(1f, 0.655f, 0.655f), 4f, 0.2f).Register();
 		}
 	}
 }

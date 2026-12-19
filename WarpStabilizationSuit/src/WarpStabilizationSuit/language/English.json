@@ -1,0 +1,13 @@
+{
+  "WarpStabilizationSuit": "Warp Stabilization Suit",
+  "Tooltip_WarpStabilizationSuit": "Protects you from being displaced by teleportation technology",
+  "WarpStabilizationGloves": "Warp Stabilization Gloves",
+  "Tooltip_WarpStabilizationGloves": "Protects you from being displaced by teleportation technology. Works with the Warp Stabilization Suit",
+  "Ency_WarpStabilizationSuit": "Warp Stabilization Suit",
+  "EncyDesc_WarpStabilizationSuit": "Using technology scanned from alien \"Warpers\" this suit has been designed to prevent teleportation from unknown sources. \n\n-While wearing this suit warpers' teleportation technology will not be effective. \n-It will not be possible to be warped out of vehicles. \n-Warpers will most likely use other methods to attack.",
+  "Tech/Equipment": "Warp Stabilization Suit",
+  "Warp Stabilization Suit": "Warp Stabilization Suit",
+  "Warp Stabilization Suit Options": "Warp Stabilization Suit Options",
+  "Use harder recipe": "Use harder recipe",
+  "Use the harder recipe for the Warp Stabilization Suit.": "Use the harder recipe for the Warp Stabilization Suit."
+}

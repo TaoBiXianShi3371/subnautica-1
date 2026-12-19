@@ -1,0 +1,15 @@
+{
+  "Stimulant": "Stimulant",
+  "Tooltip_Stimulant": "A single-use emergency stimulant. For 20 seconds it increases swim and run speed by 25% and speeds up tool switching. Does not work in a vehicle or Prawn Suit. After the effect ends, a 30 second cooldown follows.",
+  "The stimulant cannot be used in a vehicle or Prawn Suit.": "The stimulant cannot be used in a vehicle or Prawn Suit.",
+  "A stimulant is already active.": "A stimulant is already active.",
+  "The stimulant is still recharging: {0} s.": "The stimulant is still recharging: {0} s.",
+  "The stimulant is disabled in the mod settings.": "The stimulant is disabled in the mod settings.",
+  "STIMULANT": "STIMULANT",
+  "COOLDOWN": "COOLDOWN",
+  "{0} s": "{0} s",
+  "Enable Stimulant": "Enable Stimulant",
+  "Enables the Stimulant item and its effect.": "Enables the Stimulant item and its effect.",
+  "Fatigue Relief": "Fatigue Relief",
+  "How much FatigueSystem fatigue is reduced when using the stimulant (0-100 scale). Stamina is fully restored.": "How much FatigueSystem fatigue is reduced when using the stimulant (0-100 scale). Stamina is fully restored."
+}

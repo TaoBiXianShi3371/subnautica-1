@@ -10,7 +10,7 @@ OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 ORIGINAL = SERIES / "work" / "original" / "plugins" / "DeExtinction"
 
-VERSION = "2.3.2"
+VERSION = "2.4.0"
 PLUGIN = "DeExtinction"
 LICENSE = ROOT / "LICENSE"
 
@@ -40,7 +40,7 @@ def stage():
 def main():
     zip_path = stage()
     RELEASE.mkdir(exist_ok=True)
-    shutil.copy2(zip_path, RELEASE / f"灭绝重生_Nautilus_v{VERSION}.zip")
+    shutil.copy2(zip_path, RELEASE / f"灭绝重生（增加生物）_Nautilus_v{VERSION}.zip")
 
     with zipfile.ZipFile(zip_path) as z:
         names = z.namelist()

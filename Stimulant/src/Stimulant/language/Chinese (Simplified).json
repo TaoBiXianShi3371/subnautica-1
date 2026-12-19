@@ -1,0 +1,15 @@
+{
+  "Stimulant": "兴奋剂",
+  "Tooltip_Stimulant": "一次性应急兴奋剂。在 20 秒内使游泳和奔跑速度提高 25%，并加快工具切换。在载具或海虾号中无法使用。效果结束后进入 30 秒冷却。",
+  "The stimulant cannot be used in a vehicle or Prawn Suit.": "兴奋剂无法在载具或海虾号中使用。",
+  "A stimulant is already active.": "兴奋剂效果尚未结束。",
+  "The stimulant is still recharging: {0} s.": "兴奋剂仍在恢复中：{0} 秒。",
+  "The stimulant is disabled in the mod settings.": "兴奋剂已在模组设置中被禁用。",
+  "STIMULANT": "兴奋剂",
+  "COOLDOWN": "冷却中",
+  "{0} s": "{0} 秒",
+  "Enable Stimulant": "启用兴奋剂",
+  "Enables the Stimulant item and its effect.": "启用兴奋剂物品及其效果。",
+  "Fatigue Relief": "疲劳缓解量",
+  "How much FatigueSystem fatigue is reduced when using the stimulant (0-100 scale). Stamina is fully restored.": "使用兴奋剂时 FatigueSystem 减少的疲劳值（0-100）。耐力会完全恢复。"
+}

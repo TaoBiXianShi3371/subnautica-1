@@ -1,0 +1,33 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+
+namespace IndigocoderLib;
+
+// Kept for public type compatibility with the upstream assembly. The startup call was removed
+// so the mod no longer scans the game directory or prints console / HUD messages.
+public static class PiracyDetector
+{
+	public static readonly HashSet<string> PiracyFiles = new HashSet<string>
+	{
+		"steam_api64.cdx", "steam_api64.ini", "steam_emu.ini", "valve.ini", "chuj.cdx", "SteamUserID.cfg", "Achievements.bin", "steam_settings", "user_steam_id.txt", "account_name.txt",
+		"ScreamAPI.dll", "ScreamAPI32.dll", "ScreamAPI64.dll", "SmokeAPI.dll", "SmokeAPI32.dll", "SmokeAPI64.dll", "Free Steam Games Pre-installed for PC.url", "Torrent-Igruha.Org.URL", "oalinst.exe"
+	};
+
+	public static bool TryFindPiracy()
+	{
+		foreach (string piracyFile in PiracyFiles)
+		{
+			if (File.Exists(Path.Combine(Environment.CurrentDirectory, piracyFile)))
+			{
+				Console.WriteLine($"{Assembly.GetExecutingAssembly().GetName()} does not support piracy!");
+				ErrorMessage.AddError($"{Assembly.GetExecutingAssembly().GetName()} does not support piracy!");
+				Console.WriteLine("You can purchase the game at discounted prices here: https://isthereanydeal.com/game/subnautica/info/");
+				ErrorMessage.AddError("You can purchase the game at discounted prices here https://isthereanydeal.com/game/subnautica/info/");
+				return true;
+			}
+		}
+		return false;
+	}
+}

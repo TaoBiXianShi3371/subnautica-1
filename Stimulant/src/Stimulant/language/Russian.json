@@ -1,0 +1,15 @@
+{
+  "Stimulant": "Стимулятор",
+  "Tooltip_Stimulant": "Одноразовый стимулятор для экстренных случаев. На 20 секунд увеличивает скорость плавания и бега на 25% и немного ускоряет переключение инструментов. Не действует в транспорте и «КРАБе». После окончания эффекта — 30 секунд восстановления.",
+  "The stimulant cannot be used in a vehicle or Prawn Suit.": "Стимулятор нельзя использовать в транспорте или «КРАБе».",
+  "A stimulant is already active.": "Стимулятор уже действует.",
+  "The stimulant is still recharging: {0} s.": "Стимулятор ещё восстанавливается: {0} с.",
+  "The stimulant is disabled in the mod settings.": "Стимулятор отключён в настройках мода.",
+  "STIMULANT": "СТИМУЛЯНТ",
+  "COOLDOWN": "ВОССТАНОВЛЕНИЕ",
+  "{0} s": "{0} с",
+  "Enable Stimulant": "Включить стимулятор",
+  "Enables the Stimulant item and its effect.": "Включает стимулятор и его эффект.",
+  "Fatigue Relief": "Снятие усталости",
+  "How much FatigueSystem fatigue is reduced when using the stimulant (0-100 scale). Stamina is fully restored.": "Насколько снижается усталость FatigueSystem при использовании стимулятора (шкала 0-100). Выносливость полностью восстанавливается."
+}

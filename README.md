@@ -97,7 +97,15 @@
 | [UpgradesLIB](UpgradesLIB/) | 升级库（前置库）：手持升级制造机与自定义升级面板 API |
 | [ForcefieldHatches](ForcefieldHatches/) | 力场舱门：可换色的力场基地舱门（自定义模型 / 物理通道） |
 | [ShadowStalkerLeviathan](ShadowStalkerLeviathan/) | 暗影潜行利维坦：利维坦生物 + 生物制造机 / 水晶刀 / 鳞甲潜水服 |
-| [模组测试待办](模组测试待办.md) | 子代理重构模组测试清单（62 个，逐个标注测试状态） |
+| [LargeRoomPanoramicWindows](LargeRoomPanoramicWindows/) | 大房间全景窗：相邻原版窗户自动连成全景窗 |
+| [AlterraBinoculars](AlterraBinoculars/) | 阿尔特拉望远镜：手持望远镜（缩放 / 夜视 / 测距） |
+| [VentGardenSpawns](VentGardenSpawns/) | 大型花园水母生成：沙丘区 4 只大型花园水母（纯数据，需 Epic Structure Loader） |
+| [CustomInventoryColors](CustomInventoryColors/) | 物品栏颜色自定义：16 类物品图标背景色 / 自定义图 |
+| [Stimulant](Stimulant/) | 兴奋剂：临时加速 / 减疲劳道具 |
+| [FadeQuickSlots](FadeQuickSlots/) | 快捷栏淡出：一段时间无操作自动淡出 |
+| [WarpStabilizationSuit](WarpStabilizationSuit/) | 折跃稳定套装：防折跃传送（依赖 SuitLib） |
+| [SuitLib](SuitLib/) | 潜水服库（前置库）：潜水服 / 手套注册 API |
+| [模组测试待办](模组测试待办.md) | 子代理重构模组测试清单（70 个新模式 + 2 个合并更新，逐个标注测试状态） |
 | [skill_深海迷航模组重构](skill_深海迷航模组重构/) | 重构方法论：10 步流程、踩坑手册、可直接复制的模板 |
 
 > 除 SlotExtender / SubnauticaMap / EasyCraft / SnapBuilder 只依赖 BepInEx + Harmony 外，其余模组均基于 **Nautilus** + **BepInEx**（5.4.23.5）。全部完成简体中文本地化。

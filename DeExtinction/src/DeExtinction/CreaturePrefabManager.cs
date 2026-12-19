@@ -23,7 +23,7 @@ internal static class CreaturePrefabManager
     public static ClownPincherPrefab CitrineClownPincher { get; private set; }
     public static ThalassaceanPrefab StellarThalassacean { get; private set; }
     public static ThalassaceanPrefab JasperThalassacean { get; private set; }
-    public static ThalassaceanPrefab SnowThalassacean { get; private set; }
+    public static ThalassaceanPrefab GlacialThalassacean { get; private set; }
     public static GrandGliderPrefab GrandGlider { get; private set; }
     public static TwisteelPrefab Twisteel { get; private set; }
     public static TwisteelPrefab TwisteelJuvenile { get; private set; }
@@ -36,6 +36,7 @@ internal static class CreaturePrefabManager
     public static PrefabInfo GrandGliderEgg { get; private set; }
     public static PrefabInfo StellarThalassaceanEgg { get; private set; }
     public static PrefabInfo JasperThalassaceanEgg { get; private set; }
+    public static PrefabInfo GlacialThalassaceanEgg { get; private set; }
     public static PrefabInfo TwisteelEgg { get; private set; }
     public static PrefabInfo GulperLeviathanEgg { get; private set; }
     public static PrefabInfo PyrambassisEgg { get; private set; }
@@ -128,21 +129,21 @@ internal static class CreaturePrefabManager
             "Jasper_Popup");
         JasperThalassaceanEgg = CreateEggPrefab("JasperThalassaceanEgg", "JasperThalassaceanEggPrefab",
             "JasperThalassaceanEgg_Icon", new Vector2int(3, 3), JasperThalassacean.PrefabInfo.TechType, 2, true);
-        JasperThalassacean.EggInfo = StellarThalassaceanEgg;
+        JasperThalassacean.EggInfo = JasperThalassaceanEgg;
         JasperThalassacean.Register();
         CreatureDataUtils.SetAcidImmune(JasperThalassacean.PrefabInfo.TechType);
 
-        SnowThalassacean = new ThalassaceanPrefab(PrefabInfo.WithTechType("SnowThalassacean")
-                //.WithIcon(LoadIcon("Jasper_Item"))
+        GlacialThalassacean = new ThalassaceanPrefab(PrefabInfo.WithTechType("SnowThalassacean")
+                .WithIcon(LoadIcon("SnowThal_Item"))
                 .WithSizeInInventory(new Vector2int(4, 4)),
             () => Plugin.AssetBundle.LoadAsset<GameObject>("SnowThalassaceanPrefab"),
-            "Jasper_Ency", // MUST CHANGEMUST CHANGEMUST CHANGEMUST CHANGEMUST CHANGEMUST CHANGE
-            "Jasper_Popup",
-            true); // MUST CHANGE MUST CHANGEMUST CHANGEMUST CHANGEMUST CHANGEMUST CHANGE
-        //JasperThalassaceanEgg = CreateEggPrefab("JasperThalassaceanEgg", "JasperThalassaceanEggPrefab",
-        //    "JasperThalassaceanEgg_Icon", new Vector2int(3, 3), JasperThalassacean.PrefabInfo.TechType, 2, true);
-        //JasperThalassacean.EggInfo = StellarThalassaceanEgg;
-        SnowThalassacean.Register();
+            "SnowThal_Ency",
+            "SnowThal_Popup",
+            true);
+        GlacialThalassaceanEgg = CreateEggPrefab("SnowThalassaceanEgg", "SnowThalassaceanEggPrefab",
+            "SnowThalassaceanEggIcon", new Vector2int(3, 3), GlacialThalassacean.PrefabInfo.TechType, 2);
+        GlacialThalassacean.EggInfo = GlacialThalassaceanEgg;
+        GlacialThalassacean.Register();
 
         GrandGlider = new GrandGliderPrefab(PrefabInfo.WithTechType("GrandGlider")
             .WithIcon(LoadIcon("GrandGlider_Item"))
@@ -211,7 +212,7 @@ internal static class CreaturePrefabManager
             null,
             null,
             LoadIcon("Filtorb_Cured"),
-            new EdibleData(5, 20, true),
+            new EdibleData(6, 20, true),
             new VFXFabricatingData("CraftModel", -0.3f, 1f, new Vector3(0, 0.14f, 0f), 10, new Vector3(270, 90, 0))
         );
         
@@ -223,7 +224,7 @@ internal static class CreaturePrefabManager
             null,
             null,
             LoadIcon("Filtorb_Cured"),
-            new EdibleData(26, 18, true),
+            new EdibleData(12, 15, true),
             new VFXFabricatingData("CraftModel", -0.3f, 1f, new Vector3(0, 0.14f, 0f), 10, new Vector3(270, 90, 0))
         );
         
@@ -393,6 +394,17 @@ internal static class CreaturePrefabManager
                         material.SetFloat("_MyCullVariable", 0);
                     }
                 }
+            };
+        }
+        else if (classId == "SnowThalassaceanEgg")
+        {
+            eggTemplate.ModifyPrefab += go =>
+            {
+                var renderer = go.GetComponentInChildren<Renderer>();
+                var material = renderer.material;
+                material.color = new Color(0.8f, 0.8f, 0.8f);
+                material.SetFloat("_SpecInt", 1.4f);
+                material.SetFloat("_Shininess", 6f);
             };
         }
 
