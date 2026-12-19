@@ -20,5 +20,6 @@
   "Producing {0} w/sec": "正在发电 {0} 瓦/秒",
   "Deep Engine: ERROR": "深海引擎：错误",
   "Notice: The engine need to be submerged, please relocate": "注意：引擎需要浸没在水下，请重新放置",
-  "True": "开启"
+  "True": "开启",
+  "DeepEngineMod": "深海引擎"
 }

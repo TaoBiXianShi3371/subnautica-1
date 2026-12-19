@@ -20,5 +20,6 @@
   "Producing {0} w/sec": "Producing {0} w/sec",
   "Deep Engine: ERROR": "Deep Engine: ERROR",
   "Notice: The engine need to be submerged, please relocate": "Notice: The engine need to be submerged, please relocate",
-  "True": "True"
+  "True": "True",
+  "DeepEngineMod": "Deep Engine Mod"
 }
