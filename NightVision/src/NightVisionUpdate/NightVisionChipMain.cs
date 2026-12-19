@@ -9,7 +9,7 @@ using UnityEngine;
 
 namespace Night_Vision_Update;
 
-[BepInPlugin(Guid, "Night Vision Chip Update", "1.2.0")]
+[BepInPlugin(Guid, "Night Vision Chip Update", "1.2.1")]
 [BepInDependency("com.snmodding.nautilus")]
 public class NightVisionChipMain : BaseUnityPlugin
 {

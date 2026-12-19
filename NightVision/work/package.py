@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "NightVisionUpdate"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 PLUGIN = "Night Vision Update"          # 目录名 = DLL 名（含空格，沿用原包）
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"夜视芯片_Nautilus_v{VERSION}.zip"

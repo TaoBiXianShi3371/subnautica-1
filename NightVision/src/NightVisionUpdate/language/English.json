@@ -1,5 +1,6 @@
 {
   "NightVisionChip": "Night Vision HUD",
   "Tooltip_NightVisionChip": "Adds night vision capabilities to your scuba HUD.",
-  "Night Vision Toggle Button": "Night Vision Toggle Button"
+  "Night Vision Toggle Button": "Night Vision Toggle Button",
+  "Night Vision Update": "Night Vision Update"
 }

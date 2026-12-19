@@ -3,6 +3,7 @@
 为潜水 HUD 增加夜视功能：装备「夜视芯片」后按 `Z` 切换，开启时把环境光调成高亮度绿色，关闭或卸下芯片后恢复原本的环境光。作者 mrjumpscare（据插件 GUID）。
 
 > 来源：反编译自 Nexus 成品 `Night Vision Update` v1.2.0 的 DLL，按真实游戏程序集（Assembly-CSharp + BepInEx + Nautilus）重新编译。依赖 **BepInEx 5.4.23** + **Nautilus**（`com.snmodding.nautilus`）。
+> 本地修复版：**1.2.1**（上游 1.2.0 + 补 `Night Vision Update` 字幕语言键 + 版本号变更）。
 
 ## 安装
 
