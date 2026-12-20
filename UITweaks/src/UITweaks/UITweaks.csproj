@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>UITweaks</AssemblyName>
     <RootNamespace>UITweaks</RootNamespace>
-    <Version>1.1.1</Version>
+    <Version>1.1.0</Version>
     <DefineConstants>$(DefineConstants);SUBNAUTICA</DefineConstants>
     <OutputPath>bin\Build\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
@@ -63,10 +63,6 @@
     </Reference>
     <Reference Include="Unity.TextMeshPro">
       <HintPath>$(ManagedDir)\Unity.TextMeshPro.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="Unity.InputSystem">
-      <HintPath>$(ManagedDir)\Unity.InputSystem.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="Newtonsoft.Json">

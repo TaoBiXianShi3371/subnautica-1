@@ -120,13 +120,13 @@ namespace UITweaks
 
 		static string getActionText() => actions[(int)getActionHint()];
 
-		static bool changeAmount(int delta)
+		static void changeAmount(int delta)
 		{
 			if (delta == 0 || currentCraftAmount == 0 || originalTechInfo == null)
-				return false;
+				return;
 
 			if ((currentCraftAmount == 1 && delta == -1) || (currentCraftAmount == currentCraftAmountMax && delta == 1))
-				return false;
+				return;
 
 			currentCraftAmount += delta;
 
@@ -136,7 +136,7 @@ namespace UITweaks
 				currentTechInfo = new TechInfo(originalTechInfo);
 				TechInfoUtils.setTechInfo(currentTechType, originalTechInfo);
 				recipeModified = false;
-				return true;
+				return;
 			}
 
 			TechInfo.Ing[] ingsCurrent = originalTechInfo.ingredients.
@@ -150,7 +150,6 @@ namespace UITweaks
 
 			TechInfoUtils.setTechInfo(currentTechType, currentTechInfo);
 			recipeModified = true;
-			return true;
 		}
 	}
 }

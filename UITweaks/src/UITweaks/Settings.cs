@@ -91,21 +91,21 @@ namespace UITweaks
 		{
 			BulkCraftEnabled = config.Bind("Bulk crafting", "Enabled", true,
 				"Ability to change the craft amount for the item using mouse wheel on the crafting tooltip");
-			ChangeCraftDuration = config.Bind("Bulk crafting", "Change craft duration", false,
+			ChangeCraftDuration = config.Bind("Bulk crafting", "Change craft duration", true,
 				"Increase the duration for crafting the items based on the craft amount");
-			ChangePowerConsumption = config.Bind("Bulk crafting", "Change power consumption", false,
+			ChangePowerConsumption = config.Bind("Bulk crafting", "Change power consumption", true,
 				"Increase the power consumption for crafting the items based on the craft amount");
-			FasterAnim = config.Bind("Bulk crafting", "Faster animations for the items", false,
+			FasterAnim = config.Bind("Bulk crafting", "Faster animations for the items", true,
 				"Ingredients for crafting and crafted items will fly from/to inventory faster, based on the craft amount");
 
 			PdaEnabled = config.Bind("PDA tweaks", "Enabled", true, "PDA tweaks");
-			PingTogglesEnabled = config.Bind("PDA tweaks", "Toggles for beacons", false,
+			PingTogglesEnabled = config.Bind("PDA tweaks", "Toggles for beacons", true,
 				"Additional buttons in the Beacon Manager for toggling beacons and signals based on their color");
-			AllowClearNotifications = config.Bind("PDA tweaks", "Allow to clear notifications", false,
+			AllowClearNotifications = config.Bind("PDA tweaks", "Allow to clear notifications", true,
 				"Notifications on the PDA tabs can be cleared with right mouse click");
-			TabHotkeysEnabled = config.Bind("PDA tweaks", "Tab hotkeys", false,
+			TabHotkeysEnabled = config.Bind("PDA tweaks", "Tab hotkeys", true,
 				"Switch between the tabs in the PDA with 1-6 keys (or custom keys)");
-			ShowItemCount = config.Bind("PDA tweaks", "Show item count", false,
+			ShowItemCount = config.Bind("PDA tweaks", "Show item count", true,
 				"Show number of items for the each tab on the tab tooltip");
 			PrimaryPingType = config.Bind("PDA tweaks", "Primary ping type", PingType.Beacon,
 				"Ping type for the first group of beacon manager toggle buttons");
@@ -123,18 +123,18 @@ namespace UITweaks
 			TabHotkeyEncyclopedia = config.Bind("PDA tweaks", "Tab hotkey: Encyclopedia", "Alpha6", "KeyCode name for the Encyclopedia tab");
 
 			StorageEnabled = config.Bind("Storage tweaks", "Enabled", true, "Storage tweaks");
-			AllInOneActions = config.Bind("Storage tweaks", "All-in-one actions", false,
+			AllInOneActions = config.Bind("Storage tweaks", "All-in-one actions", true,
 				"All available storage actions (open, change label, pack up) will be accessible by hovering over the storage rather than over different parts of it");
-			ShowContentsInfo = config.Bind("Storage tweaks", "Show storage contents info", false,
+			ShowContentsInfo = config.Bind("Storage tweaks", "Show storage contents info", true,
 				"Contents of the storage and free slots count will be shown by hovering over the storage");
 			ShowMaxItemCount = config.Bind("Storage tweaks", "Max item count shown", 5,
 				new ConfigDescription("If the storage has different types of items, show first N of them (sorted by the count)",
 					new AcceptableValueRange<int>(0, 10)));
-			ShowSlotsInfo = config.Bind("Storage tweaks", "Show free slots count", false,
+			ShowSlotsInfo = config.Bind("Storage tweaks", "Show free slots count", true,
 				"Number of free slots in the storage (and total number) will be shown by hovering over the storage");
-			MultilineLabels = config.Bind("Storage tweaks", "Multiline labels", false,
+			MultilineLabels = config.Bind("Storage tweaks", "Multiline labels", true,
 				"Allows for storage labels to be multiline. Required for storage auto-naming. To apply it properly restart the game to the main menu.");
-			Autoname = config.Bind("Storage tweaks", "Storage auto-naming", false,
+			Autoname = config.Bind("Storage tweaks", "Storage auto-naming", true,
 				"For storages with labels, change label automatically to reflect the contents.\n" +
 				"<color=#ffffff><b>Doesn't apply to manually changed labels.\n" +
 				"To enable auto-naming for changed labels again, delete the label.</b></color>");
