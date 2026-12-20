@@ -1,6 +1,7 @@
 {
   "GrapplingArmUpgradeModule": "Prawn suit upgraded grappling arm",
   "Tooltip_GrapplingArmUpgradeModule": "With this upgrade module all grappling arms on your Prawn will have enhanced capabilities!",
+  "GrapplingArmUpgrade_BepInEx": "Grappling Arm Upgrade",
   "Grappling Arm Upgrade Options": "Grappling Arm Upgrade Options",
   "Enable": "Enable",
   "Grappling Use Cooldown": "Grappling Use Cooldown",

@@ -13,5 +13,6 @@ internal class UpgradedJumpJet_ModOptions : ModOptions
 		AddItem(Main_Plugin.UpgradedJetForce.ToModSliderOption(step: 1f, floatFormat: "{0}"));
 		AddItem(Main_Plugin.UpgradedJetAcceleration.ToModSliderOption(step: 0.1f, floatFormat: "{0:F1}"));
 		AddItem(Main_Plugin.UpgradedJumpForce.ToModSliderOption(step: 1f, floatFormat: "{0}"));
+		AddItem(Main_Plugin.UpgradedJetCapacity.ToModSliderOption(step: 0.5f, floatFormat: "{0:F1}"));
 	}
 }

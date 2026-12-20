@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
@@ -6,7 +7,7 @@ using HarmonyLib;
 
 namespace UpgradedJumpJetModule;
 
-[BepInPlugin("Indigocoder.UpgradedJumpJetModule", "Upgraded Jump Jet Module", "1.1.5")]
+[BepInPlugin("Indigocoder.UpgradedJumpJetModule", "Upgraded Jump Jet Module", "1.1.6")]
 [BepInDependency("com.snmodding.nautilus")]
 [BepInProcess("Subnautica.exe")]
 public class Main_Plugin : BaseUnityPlugin
@@ -21,6 +22,8 @@ public class Main_Plugin : BaseUnityPlugin
 
 	public static ConfigEntry<float> UpgradedJumpForce;
 
+	public static ConfigEntry<float> UpgradedJetCapacity;
+
 	private void Awake()
 	{
 		logger = Logger;
@@ -34,20 +37,52 @@ public class Main_Plugin : BaseUnityPlugin
 		UpgradedJumpForce = Config.Bind<float>("Upgraded Jump Jet Module", "Jump force", 10f,
 			new ConfigDescription("How much jump force each module gives when pushing off the ground (stacks: total = value x module count)",
 				new AcceptableValueRange<float>(5f, 20f)));
+		UpgradedJetCapacity = Config.Bind<float>("Upgraded Jump Jet Module", "Jet capacity", 2f,
+			new ConfigDescription("How much jet energy capacity each module gives (stacks: total = value x module count; 1 = vanilla capacity)",
+				new AcceptableValueRange<float>(1f, 5f)));
 
 		Localization.Register();
 		UpgradedJetsModule.RegisterModule();
 		new UpgradedJumpJet_ModOptions();
 
-		try
+		ApplyHarmonyPatches();
+
+		Logger.LogInfo("Upgraded Jump Jet Module 1.1.6 loaded.");
+	}
+
+	/// <summary>
+	/// Apply each Harmony patch class independently so one failing patch cannot abort all the others.
+	/// </summary>
+	private static void ApplyHarmonyPatches()
+	{
+		int total = 0;
+		int failed = 0;
+		foreach (Type type in typeof(Main_Plugin).Assembly.GetTypes())
 		{
-			harmony.PatchAll();
-		}
-		catch (Exception ex)
-		{
-			Logger.LogError("Harmony patch failed: " + ex);
+			if (!Attribute.IsDefined(type, typeof(HarmonyPatch), inherit: true))
+			{
+				continue;
+			}
+
+			total++;
+			try
+			{
+				harmony.CreateClassProcessor(type).Patch();
+			}
+			catch (Exception ex)
+			{
+				failed++;
+				logger.LogError($"Harmony patch failed for {type.Name}: {ex}");
+			}
 		}
 
-		Logger.LogInfo("Upgraded Jump Jet Module 1.1.5 loaded.");
+		if (failed > 0)
+		{
+			logger.LogWarning($"Harmony patches: {total - failed}/{total} applied, {failed} failed.");
+		}
+		else
+		{
+			logger.LogInfo($"Harmony patches applied: {total}/{total}.");
+		}
 	}
 }

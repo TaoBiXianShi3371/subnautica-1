@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "DeveloperMenu"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "0.6.3"
+VERSION = "0.6.4"
 PLUGIN = "DeveloperMenu"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"开发者菜单_v{VERSION}.zip"

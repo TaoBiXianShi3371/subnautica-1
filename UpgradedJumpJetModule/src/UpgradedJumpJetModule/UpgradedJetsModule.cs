@@ -25,7 +25,7 @@ internal static class UpgradedJetsModule
 		PrefabInfo info = PrefabInfo.WithTechType(
 				ClassId,
 				"Upgraded Prawn jump jet module",
-				"With this upgrade module you can jump even more! Effects stack: N modules = N times the effect (1 module = normal, 2 = double, 3 = triple).",
+				"With this upgrade module you can jump even more and your jet tank holds more energy! Effects stack: N modules = N times the effect (1 module = configured value, 2 = 2x, 3 = 3x).",
 				"English")
 			.WithIcon(icon);
 		techType = info.TechType;

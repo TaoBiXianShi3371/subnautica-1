@@ -1,6 +1,7 @@
 {
   "GrapplingArmUpgradeModule": "海虾号强化抓钩手臂",
   "Tooltip_GrapplingArmUpgradeModule": "装备此升级模块后，海虾号所有抓钩手臂的能力都将得到强化！",
+  "GrapplingArmUpgrade_BepInEx": "强化抓钩手臂模块",
   "Grappling Arm Upgrade Options": "抓钩手臂升级选项",
   "Enable": "启用",
   "Grappling Use Cooldown": "抓钩使用冷却",

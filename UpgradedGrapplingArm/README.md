@@ -2,7 +2,7 @@
 
 为海虾号新增一个强化版抓钩手臂升级模块：装备到海虾号左 / 右手臂槽后，该手臂成为强化抓钩手臂——抓钩射程更远、飞行初速更快、牵引海虾号与被勾物体的力更大、使用冷却更短，全部数值可在 Mods 选项里实时调节。
 
-英文名 **Grappling Arm Upgrade**，作者 **Indigocoder**，版本 **1.1.3**，插件 GUID `Indigocoder.GrapplingArmUpgrade`，程序集 `GrapplingArmUpgrade_BepInEx.dll`。
+英文名 **Grappling Arm Upgrade**，作者 **Indigocoder**，版本 **1.1.4**，插件 GUID `Indigocoder.GrapplingArmUpgrade`，程序集 `GrapplingArmUpgrade_BepInEx.dll`。
 
 > 来源：反编译自 `Upgraded Grappling Arm.zip` 内的 `GrapplingArmUpgrade_BepInEx/GrapplingArmUpgrade_BepInEx.dll`（BepInEx + Harmony + Nautilus 模组），按真实游戏程序集重新编译。
 > 硬依赖 **Nautilus**（`com.snmodding.nautilus`），前置 BepInEx 5.4.23.x + Harmony（随 BepInEx 自带）。
@@ -96,18 +96,22 @@ BepInEx/plugins/GrapplingArmUpgrade_BepInEx/
 ### 7. 版本检测、死代码与刷屏日志清理
 - 删除 `Awake` 里对 `PiracyDetector.TryFindPiracy()` 的调用：启动时扫描工作目录 19 个疑似盗版文件名、命中就 `Console.WriteLine` + `ErrorMessage.AddError`；类本身保留但不再被调用（与 `Utilities.PatchIfExists` 同为上游从未 / 不再使用的公共辅助类，`IndigocoderLib` 三个类的类型清单保持一致）。
 - 删除无用私有常量 `myGUID` / `pluginName` / `versionString`，删除从未赋值的 `public static bool TabsNeeded` 及 `if (TabsNeeded)` 死分支（恒为 false；若为 true 会重复 `SetRecipe` 再次注册同一配方 Gadget）。
-- 删除启动日志 `"Patching module class"` 与每次 `GetArmPrefab` 命中的 `"Exosuit upgraded grappling arm prefab name = ..."`；只保留一条启动日志 `"Grappling Arm Upgrade 1.1.3 loaded."`，以及 Mods 选项文本首次加载时的一条 `"Loaded Chinese (Simplified) options text (n entries)"`。
+- 删除启动日志 `"Patching module class"` 与每次 `GetArmPrefab` 命中的 `"Exosuit upgraded grappling arm prefab name = ..."`；只保留一条启动日志 `"Grappling Arm Upgrade 1.1.4 loaded."`，以及 Mods 选项文本首次加载时的一条 `"Loaded Chinese (Simplified) options text (n entries)"`。
 - 上游没有版本检测 / 联网检查逻辑；`PiracyDetector` 的检测调用按上述移除。
 
 ### 8. 简体中文本地化
-- 新增 `language/English.json`（键表，不注册进 Nautilus English 行）与 `language/Chinese (Simplified).json`（物品名、tooltip、Mods 菜单标题、6 个选项标签与 5 条 tooltip，共 14 条键完全一致）。
+- 新增 `language/English.json`（键表，不注册进 Nautilus English 行）与 `language/Chinese (Simplified).json`（物品名、tooltip、Mods 菜单标题、6 个选项标签与 5 条 tooltip，以及 1.1.4 补的程序集名键 `GrapplingArmUpgrade_BepInEx`，共 15 条键完全一致）。
 - 新增 `Localization.cs` 注册非 English 语言包；`OptionsLocalization.cs` 用 Harmony 前缀翻译 `uGUI_TabbedControlsPanel.AddHeading` / `AddToggleOption` / `AddSliderOption` 的 label，`uGUI_Controls.AssignTooltip` 后缀翻译 `MenuTooltip.key`。只替换语言文件里存在的字符串，其他模组不受影响。C# 源码中无中文字符串。
+
+## 1.1.4 改动
+
+- 语言包补程序集名键：`language/Chinese (Simplified).json` 增 `"GrapplingArmUpgrade_BepInEx": "强化抓钩手臂模块"`，`language/English.json` 增 `"GrapplingArmUpgrade_BepInEx": "Grappling Arm Upgrade"`（英文包仍仅作键表、不注册）。消除 `Cyclops Nuclear Reactor (Nautilus Edition)` 按程序集名查模组名字幕时的 `Missing language line: GrapplingArmUpgrade_BepInEx` 警告；其余功能与 1.1.3 相同。
 
 ## 与上游 1.1.3 的差异
 
 | 类别 | 上游 1.1.3 成品 DLL | 本版 |
 |---|---|---|
-| 基线 / 标识 | 程序集 `GrapplingArmUpgrade_BepInEx.dll`、GUID `Indigocoder.GrapplingArmUpgrade`、版本 1.1.3 | 不变 |
+| 基线 / 标识 | 程序集 `GrapplingArmUpgrade_BepInEx.dll`、GUID `Indigocoder.GrapplingArmUpgrade`、版本 1.1.3 | 程序集、GUID 不变；本版 1.1.4 |
 | 依赖声明 | 反编译仅见 `[BepInDependency("com.snmodding.nautilus")]`（参数不可解码） | 显式增加 `[BepInDependency("com.snmodding.nautilus")]` 与 `[BepInProcess("Subnautica.exe")]` |
 | `Enable` 选项 | 写 cfg / 显示选项但从不读取，关闭无效 | 所有数值 getter 与冷却补丁检查 `IsEnabled`，关闭即回退原版 |
 | 双臂登记 | `else if`，两臂都装时只登记左臂，且可能加入 null | 两个独立 `if`，`is ExosuitGrapplingArm` 判空后添加 |
@@ -119,7 +123,7 @@ BepInEx/plugins/GrapplingArmUpgrade_BepInEx/
 | 死代码 | `myGUID` / `pluginName` / `versionString` 常量、`TabsNeeded` 恒 false 分支 | 删除 |
 | 反盗版检测 | `Awake` 调用 `PiracyDetector.TryFindPiracy()` 扫 19 个文件，命中打印 Console + ErrorMessage | 移除调用；类保留未调用，不扫描、不输出 |
 | 选项回调 | 6 个多余 `OnChanged` 回调重复写回 cfg | 删除，依赖 Nautilus `ToMod*Option` 自带写回 |
-| 本地化 | 无语言文件，选项 / 物品全英文 | 新增 `English.json` + `Chinese (Simplified).json`（14 条）+ 选项 / 提示词汉化补丁 |
+| 本地化 | 无语言文件，选项 / 物品全英文 | 新增 `English.json` + `Chinese (Simplified).json`（15 条）+ 选项 / 提示词汉化补丁 |
 | 性能 | `FixedUpdate` 每次 `GetComponent` 找标记（每臂 3 次 / 物理帧）；`GetArmPrefab` 每次命中拼字符串日志 | 字符串日志已删；标记查询保持简单 `GetComponent`（每物理帧约 3 次原生调用，量级可忽略，未额外加缓存避免生命周期泄漏风险）；其余热路径为常量比较与静态 `FieldRef` |
 
 **没动的**：
@@ -151,7 +155,7 @@ DOTNET_ROOT="D:/TOOL/.NET" PATH="D:/TOOL/.NET:$PATH" DOTNET_ROLL_FORWARD=Major \
   D:/TOOL/.NET/dotnet.exe build UpgradedGrapplingArm/src/GrapplingArmUpgrade_BepInEx/GrapplingArmUpgrade_BepInEx.csproj -c Release
 ```
 
-打包（输出到 `release/强化抓钩手臂模块_Nautilus_v1.1.3.zip`）：
+打包（输出到 `release/强化抓钩手臂模块_Nautilus_v1.1.4.zip`）：
 
 ```bash
 python UpgradedGrapplingArm/work/package.py

@@ -14,7 +14,7 @@ namespace DeveloperMenu;
 internal static class Localization
 {
     private static Dictionary<string, string> _table;
-    private static bool _loaded;
+    private static string _loadedLanguage;
 
     public static string Translate(string key)
     {
@@ -25,9 +25,22 @@ internal static class Localization
 
         EnsureLoaded();
 
-        if (_table != null && _table.TryGetValue(key, out string value) && !string.IsNullOrEmpty(value))
+        Dictionary<string, string> table = _table;
+        if (table == null)
+        {
+            return key;
+        }
+
+        if (table.TryGetValue(key, out string value) && !string.IsNullOrEmpty(value))
         {
             return value;
+        }
+
+        const string playPrefix = "Play ";
+        if (key.StartsWith(playPrefix, StringComparison.Ordinal)
+            && table.TryGetValue("Play", out string play) && !string.IsNullOrEmpty(play))
+        {
+            return play + " " + key.Substring(playPrefix.Length);
         }
 
         return key;
@@ -35,11 +48,6 @@ internal static class Localization
 
     private static void EnsureLoaded()
     {
-        if (_loaded)
-        {
-            return;
-        }
-
         Language language = Language.main;
         if (language == null)
         {
@@ -47,14 +55,19 @@ internal static class Localization
             return;
         }
 
-        _loaded = true;
-
         string current = language.GetCurrentLanguage();
         if (string.IsNullOrEmpty(current))
         {
-            _loaded = false;
             return;
         }
+
+        if (string.Equals(current, _loadedLanguage, StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        _loadedLanguage = current;
+        _table = null;
 
         if (string.Equals(current, "English", StringComparison.OrdinalIgnoreCase))
         {

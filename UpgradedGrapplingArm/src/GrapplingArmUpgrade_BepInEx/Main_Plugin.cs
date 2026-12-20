@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace GrapplingArmUpgrade_BepInEx;
 
-[BepInPlugin("Indigocoder.GrapplingArmUpgrade", "Grappling Arm Upgrade", "1.1.3")]
+[BepInPlugin("Indigocoder.GrapplingArmUpgrade", "Grappling Arm Upgrade", "1.1.4")]
 [BepInDependency("com.snmodding.nautilus")]
 [BepInProcess("Subnautica.exe")]
 public class Main_Plugin : BaseUnityPlugin
@@ -42,7 +42,7 @@ public class Main_Plugin : BaseUnityPlugin
 		{
 			Logger.LogError("Grappling Arm Upgrade: Harmony patching failed. " + ex);
 		}
-		Logger.LogInfo("Grappling Arm Upgrade 1.1.3 loaded.");
+		Logger.LogInfo("Grappling Arm Upgrade 1.1.4 loaded.");
 	}
 
 	private void SetUpConfigs()

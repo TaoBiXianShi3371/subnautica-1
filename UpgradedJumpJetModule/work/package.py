@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "UpgradedJumpJetModule"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.1.5"
+VERSION = "1.1.6"
 PLUGIN = "UpgradedJumpJetModule"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"强化喷气背包模块_Nautilus_v{VERSION}.zip"

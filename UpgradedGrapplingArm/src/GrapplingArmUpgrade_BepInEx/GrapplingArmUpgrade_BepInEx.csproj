@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>GrapplingArmUpgrade_BepInEx</AssemblyName>
     <RootNamespace>GrapplingArmUpgrade_BepInEx</RootNamespace>
-    <Version>1.1.3</Version>
+    <Version>1.1.4</Version>
     <DefineConstants>$(DefineConstants);SUBNAUTICA</DefineConstants>
     <OutputPath>bin\Build\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

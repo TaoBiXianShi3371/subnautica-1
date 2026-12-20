@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "GrapplingArmUpgrade_BepInEx"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.1.3"
+VERSION = "1.1.4"
 PLUGIN = "GrapplingArmUpgrade_BepInEx"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"强化抓钩手臂模块_Nautilus_v{VERSION}.zip"

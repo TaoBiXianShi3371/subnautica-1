@@ -1,11 +1,13 @@
 {
   "UpgradedJumpJetModule": "Upgraded Prawn jump jet module",
-  "Tooltip_UpgradedJumpJetModule": "With this upgrade module you can jump even more! Effects stack: N modules = N times the effect (1 module = normal, 2 = double, 3 = triple).",
+  "Tooltip_UpgradedJumpJetModule": "With this upgrade module you can jump even more and your jet tank holds more energy! Effects stack: N modules = N times the effect (1 module = configured value, 2 = 2x, 3 = 3x).",
   "Upgraded Jump Jet Mod Options": "Upgraded Jump Jet Mod Options",
   "Jet force": "Jet force",
   "Prawn acceleration": "Prawn acceleration",
   "Jump force": "Jump force",
+  "Jet capacity": "Jet capacity",
   "How much force each module gives while holding the jump button (stacks: total = value x module count)": "How much force each module gives while holding the jump button (stacks: total = value x module count)",
   "How much acceleration each module gives in the air (stacks: total = value x module count)": "How much acceleration each module gives in the air (stacks: total = value x module count)",
-  "How much jump force each module gives when pushing off the ground (stacks: total = value x module count)": "How much jump force each module gives when pushing off the ground (stacks: total = value x module count)"
+  "How much jump force each module gives when pushing off the ground (stacks: total = value x module count)": "How much jump force each module gives when pushing off the ground (stacks: total = value x module count)",
+  "How much jet energy capacity each module gives (stacks: total = value x module count; 1 = vanilla capacity)": "How much jet energy capacity each module gives (stacks: total = value x module count; 1 = vanilla capacity)"
 }

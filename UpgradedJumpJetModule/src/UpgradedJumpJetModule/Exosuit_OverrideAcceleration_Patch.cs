@@ -18,7 +18,15 @@ internal static class Exosuit_OverrideAcceleration_Patch
 			return matcher.InstructionEnumeration();
 		}
 
-		matcher.SetInstructionAndAdvance(new CodeInstruction(OpCodes.Ldarg_0))
+		// The ternary branch jumps straight to this ldc.r4 instruction, so it carries an IL label.
+		// CodeMatcher.SetInstruction replaces the CodeInstruction object without copying labels/blocks;
+		// copy them or the branch target label is never marked and Mono throws "Label #N is not marked".
+		CodeInstruction replacement = new CodeInstruction(matcher.Instruction)
+		{
+			opcode = OpCodes.Ldarg_0,
+			operand = null
+		};
+		matcher.SetInstructionAndAdvance(replacement)
 			.Insert(new CodeInstruction(OpCodes.Call,
 				AccessTools.Method(typeof(Exosuit_OverrideAcceleration_Patch), "GetAccelerationForce", new[] { typeof(Exosuit) })));
 		return matcher.InstructionEnumeration();

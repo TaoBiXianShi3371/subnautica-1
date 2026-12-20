@@ -1,9 +1,9 @@
 # 栖息地建造器（Habitat Builder）
 
-《深海迷航》模组：新增一把**建造枪·改良型（Improved Habitat Builder，TechType `TrfBuilder`）**，使用 Terraformer 的模型与动画，但功能与原版建造枪（`BuilderTool`）一致——可建造、拆除基地设施并消耗手持工具的电量。本版（1.2.1）相对上游 1.2.0：改名为「建造枪·改良型」并更新描述；配方改为 5 种材料（新增钻石 ×5 与原版建造枪 ×1）；蓝图改为**随原版建造枪一起解锁**（不再开局解锁，老存档自动补解锁）；手持本工具建造与解构速度为原版建造枪的 **2 倍**（原版建造枪保持原速）。原版建造枪不会被替换，可以同时在两种建造枪之间分别限制可用的标签页与蓝图。
+《深海迷航》模组：新增一把**建造枪·改良型（Improved Habitat Builder，TechType `TrfBuilder`）**，使用 Terraformer 的模型与动画，但功能与原版建造枪（`BuilderTool`）一致——可建造、拆除基地设施并消耗手持工具的电量。本版（1.2.2）相对上游 1.2.0：改名为「建造枪·改良型」并更新描述；配方改为 5 种材料（新增钻石 ×5 与原版建造枪 ×1）；蓝图改为**随原版建造枪一起解锁**（不再开局解锁，老存档自动补解锁）；手持本工具建造与解构速度为原版建造枪的 **2 倍**（原版建造枪保持原速）。原版建造枪不会被替换，可以同时在两种建造枪之间分别限制可用的标签页与蓝图。
 
-> 来源：反编译自 Nexus 成品 `Habitat Builder 1.2.0`（`TrfHabitatBuilder.dll`），并对照作者仓库 `zorgesho/SubnauticaMods` 的 `TrfHabitatBuilder` 同版本源码，按当前真实游戏程序集（`Assembly-CSharp`、`Assembly-CSharp-firstpass`、BepInEx、Nautilus）重新编译；1.2.1 为用户要求的玩法调整。  
-> 作者：**zorgesho**（上游）；版本 **1.2.1**；程序集 `TrfHabitatBuilder.dll`；插件 GUID `com.zorgesho.trfhabitatbuilder`；发布包 `release/栖息地建造器_Nautilus_v1.2.1.zip`。  
+> 来源：反编译自 Nexus 成品 `Habitat Builder 1.2.0`（`TrfHabitatBuilder.dll`），并对照作者仓库 `zorgesho/SubnauticaMods` 的 `TrfHabitatBuilder` 同版本源码，按当前真实游戏程序集（`Assembly-CSharp`、`Assembly-CSharp-firstpass`、BepInEx、Nautilus）重新编译；1.2.1 为用户要求的玩法调整，1.2.2 补语言包模组名字幕键。  
+> 作者：**zorgesho**（上游）；版本 **1.2.2**；程序集 `TrfHabitatBuilder.dll`；插件 GUID `com.zorgesho.trfhabitatbuilder`；发布包 `release/栖息地建造器_Nautilus_v1.2.2.zip`。  
 > 依赖：**BepInEx 5.4.x** + **Nautilus**（`com.snmodding.nautilus`，硬依赖）。
 
 ## 安装
@@ -117,6 +117,10 @@ BepInEx cfg 段名：`Habitat Builder`。键名沿用上游 `config.json` 字段
 - 锁定效果：标签页图标变暗（`OnLock`）且 `manager=null` 不可点；蓝图图标灰显（`SetChroma(0)`）且 `manager=null` 不可点。与上游一致。
 - 旧版 `config.json` 不会自动迁移（格式/位置不同）；首次启动会生成 BepInEx 默认 cfg。
 - `removeVanillaBuilder`（默认 `false`）：开启后只从 Fabricator 菜单移除原版建造枪的配方节点与蓝图分组，**不影响本模组配方**——本模组配方材料里的「原版建造枪 ×1」是物品本身，已经制作出来的原版建造枪不会被删除，照样可以当材料；只是玩家无法再新造原版建造枪（除非关掉该开关并重启）。
+
+## 1.2.2 改动
+
+- 语言包补程序集名键：`language/Chinese (Simplified).json` 增 `"TrfHabitatBuilder": "栖息地建造器"`，`language/English.json` 增 `"TrfHabitatBuilder": "Habitat Builder"`（英文包仍仅作键表、不注册进 Nautilus English 行）。消除 `Cyclops Nuclear Reactor (Nautilus Edition)` 按程序集名查模组名字幕时的 `Missing language line: TrfHabitatBuilder` 警告；物品、选项与玩法与 1.2.1 完全相同。
 
 ## 1.2.1 改动（相对 1.2.0 重建版）
 

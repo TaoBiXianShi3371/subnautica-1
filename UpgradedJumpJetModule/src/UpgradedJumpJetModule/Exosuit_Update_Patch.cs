@@ -19,7 +19,8 @@ internal class Exosuit_Update_Patch
 		}
 
 		Equipment modules = __instance.modules;
-		if (modules == null || modules.GetCount(UpgradedJetsModule.techType) == 0)
+		int count = modules == null ? 0 : modules.GetCount(UpgradedJetsModule.techType);
+		if (count == 0)
 		{
 			ExosuitAccess.ThrustConsumption(__instance) = NormalThrustConsumption;
 			return;
@@ -30,8 +31,19 @@ internal class Exosuit_Update_Patch
 			? ExosuitAccess.JetsActive(__instance)
 			: !(__instance.transform.position.y < forces.waterDepth + 2f) || __instance.precursorOutOfWater;
 
-		ExosuitAccess.ThrustConsumption(__instance) = aboveWater && ExosuitAccess.JetsActive(__instance)
+		float consumption = aboveWater && ExosuitAccess.JetsActive(__instance)
 			? AirborneThrustConsumption
 			: NormalThrustConsumption;
+
+		// thrustPower is a 0..1 fraction of the jet tank. Dividing thrustConsumption by the total
+		// capacity scales both drain and recharge in normalized units: the tank stores
+		// capacity times more jet energy and lasts that much longer, while the HUD stays 0..1.
+		float capacity = Main_Plugin.UpgradedJetCapacity.Value * count;
+		if (capacity > 1f)
+		{
+			consumption /= capacity;
+		}
+
+		ExosuitAccess.ThrustConsumption(__instance) = consumption;
 	}
 }

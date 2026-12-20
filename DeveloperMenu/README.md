@@ -5,12 +5,13 @@
 无 Nautilus 依赖、无物品、无解锁条件。
 
 - 英文名：DeveloperMenu（显示名 Developer Menu）
-- 版本：0.6.3（基于上游 0.6.2）
+- 版本：0.6.4（基于上游 0.6.2；0.6.3 修正切换键，0.6.4 补全开发者菜单汉化）
 - 作者：Aedenthorn（插件 GUID `aedenthorn.DeveloperMenu`）
 - 依赖：**BepInEx 5.4.23.x**（含 Harmony）。**不依赖 Nautilus**。
 
 > 来源：反编译自上游 v0.6.2 成品 `DeveloperMenu.dll`（BepInEx + Harmony 版，非 QModManager/SMLHelper），
-> 按真实游戏程序集（`Assembly-CSharp` + `BepInEx` + `0Harmony`）重新编译；0.6.3 修正了切换键在当前游戏里对不上的问题（见「修掉的 bug」第 6 节）。
+> 按真实游戏程序集（`Assembly-CSharp` + `BepInEx` + `0Harmony`）重新编译；0.6.3 修正了切换键在当前游戏里对不上的问题（见「修掉的 bug」第 6 节）；
+> 0.6.4 补全开发者菜单（暂停菜单按钮 + 原版 Give / Teleport / Photo Tours / Graphics 页 + 本模组命令页 / 生成页）的全部界面汉化。
 
 ## 安装
 
@@ -35,7 +36,7 @@ Configuration Manager 在游戏内修改）。旧版本留下的 cfg 直接沿�
 
 1. 进入存档后按 `Esc` 打开暂停菜单；
 2. **按住 `空格` 再按 `左Ctrl`**（默认 `ToggleModKeyCode = Space`、`ToggleKeyCode = LeftControl`），切换开发者模式；
-3. 菜单左侧/右侧会出现「Developer」按钮，点开就是开发者面板；
+3. 菜单左侧/右侧会出现「开发者」按钮，点开就是开发者面板；
 4. 再按一次同样的组合键即可关闭开发者模式（按钮隐藏）。
 
 开发者模式开关状态保存在 cfg 的 `DeveloperModeEnabled` 里：直接把它改成 `true`，进游戏打开 ESC 菜单就会自动显示按钮；
@@ -55,11 +56,11 @@ Configuration Manager 在游戏内修改）。旧版本留下的 cfg 直接沿�
 | 标签页 | 来源 | 内容 |
 |---|---|---|
 | **命令** (`Commands`) | 本模组替换为 37 条命令按钮（按命令名排序） | 见下表 |
-| **Give** | 游戏原版 | 游戏自带的 10 个快捷给予/生成按钮（Builder / Tank / Fins / Seamoth / Exosuit / Cyclops / Precursor Keys / Ion Crystal / Mobile Vehicle Bay / Eggs） |
-| **Teleport** | 游戏原版 | `goto` / `biome` 传送点 |
-| **Photo Tours** | 游戏原版 | 原版拍照巡游文件 |
+| **给予物品** (`Give`) | 游戏原版 | 游戏自带的 10 个快捷给予/生成按钮（Builder→建造枪 / Tank→标准氧气罐 / Fins→脚蹼 / Seamoth→海蛾号 / Exosuit→海虾号 / Cyclops→独眼巨人号 / Precursor Keys→先驱者钥匙 / Ion Crystal→离子晶体 / Mobile Vehicle Bay→载具建造舱 / Eggs→生物蛋） |
+| **传送** (`Teleport`) | 游戏原版 | `goto`（79 个）/ `biome`（24 个）传送点，按钮显示中文译名，实际仍发送原英文地点名 |
+| **拍照巡游** (`Photo Tours`) | 游戏原版 | 原版拍照巡游文件（29 个），按钮显示「播放 + 中文巡游名」，实际仍播放原文件 |
 | **生成物品** (`Spawn`) | 本模组新增 | 列举 `TechType` 全部物品（除 `None` 外全部枚举名，按当前语言名称排序）的「item 物品名」按钮；顶部有**搜索框**（输入 ≥2 个字符时按按钮显示文字做不区分大小写的子串过滤，按当前显示语言匹配） |
-| **Graphics** | 本模组调用游戏原版 `AddGraphicsTab` | 画面调试开关（隐藏 Mask/HUD/第一人称模型、帧率/帧时间、Bloom、抗锯齿、环境粒子、深度可视化、天气管理、水体/水面开关、光柱、水滴效果、WBOIT、云/水粒子、垂直同步等） |
+| **画面** (`Graphics`) | 本模组调用游戏原版 `AddGraphicsTab` | 画面调试开关（隐藏遮罩/界面/手持模型、帧率、帧时间图表、泛光、抗锯齿、环境粒子、深度可视化、天气管理器、水体/水面、光柱、水滴效果、WBOIT 合成、云层/水粒子、垂直同步等），全部中文显示 |
 
 **命令标签页的 37 个命令**（按钮显示中文，实际发送原命令）：
 
@@ -137,12 +138,23 @@ Configuration Manager 在游戏内修改）。旧版本留下的 cfg 直接沿�
 
 ## 本地化
 
-- `language/Chinese (Simplified).json`：命令页标签「命令」、生成页标签「生成物品」、37 个命令按钮的中文标签。
+0.6.4 起开发者菜单界面文本 100% 覆盖（简体中文）：
+
+- `language/Chinese (Simplified).json`（310 键，与 `English.json` 一一对应）：
+  - 本模组：标签页「命令」「生成物品」「给予物品」「传送」「拍照巡游」「画面」、37 个命令按钮、暂停菜单「开发者」按钮、生成页搜索框占位提示；
+  - 原版 Give 页 10 个按钮、Teleport 页 79 + 24 个地点名、Photo Tours 页 29 个「播放 + 巡游名」按钮；
+  - 原版 Graphics 页全部开关/下拉标签（隐藏遮罩/界面/手持模型、帧率、帧时间图表、泛光、抗锯齿、环境粒子、深度可视化、天气管理器、水体、水面、光柱、水滴效果、WBOIT 合成、云层粒子、水粒子、垂直同步）及下拉项（关 / 60 赫兹 / 30 赫兹）；
+  - 原版 Testing 页（当前版本未显示，预留）文案；
+  - 游戏中文语言文件缺失的 86 个 `TechType` 枚举名（旧物品/蓝图/占位符）译文，保证生成页不再夹带英文枚举名；其余物品名仍由游戏中文语言提供。
 - `language/English.json`：仅作为键表（值 = 英文原文），不注册进 Nautilus（本模组也不用 Nautilus）；
-  运行时 `Localization` 只按 `Language.main.GetCurrentLanguage()` 读取对应语言文件，英文环境直接返回英文 key。
+  运行时 `Localization` 只按 `Language.main.GetCurrentLanguage()` 读取对应语言文件（切换语言时自动重载），英文环境直接返回英文 key。
 - C# 源码不含任何中文字符串。
-- 说明：游戏原版的 Give / Teleport / Photo Tours 标签页与 Graphics 页内的按钮文案由**游戏本体代码**生成且游戏语言文件里没有这些键，
-  因此仍保持英文；本模组新增/替换的标签与命令按钮已汉化，物品名由游戏语言自动显示中文。
+- 实现方式：`Localization.Translate` 查表；`uGUI_TabbedControlsPanel.AddTab / AddButton / AddToggleOption / AddChoiceOption`
+  四个 Harmony 前缀在实例为 `uGUI_DeveloperPanel` 时翻译 `label`（以及下拉 `items`），其余面板不受影响；
+  暂停菜单在 `IngameMenu.ActivateDeveloperMode` 前缀里同步改写 `developerButton` 的 `TranslationLiveUpdate` 译文；
+  生成页克隆输入框后改写 `placeholder`。
+- 仍保持原文的部分：控制台输入的命令本身、地点/巡游文件标识（只显示中文别名）、游戏命令执行后的控制台输出提示
+  （由游戏本体 `ErrorMessage`/`DevConsole` 生成，不属于开发者菜单界面）。
 
 ## 修掉的 bug / 清理
 
@@ -217,7 +229,7 @@ if (GameInput.GetButtonHeld((Button)17) && GameInput.GetButtonDown((Button)18))
 | **日志** | `IsDebug` 默认开，`Plugin awake` / 每次标签切换 `2 <key>` / 每次切换 `Activating`、`Deactivating` | 删除 `Dbgl`/`IsDebug` 与标签切换日志；仅保留启动一行与手动切换一行 |
 | **补丁健壮性** | `CreateAndPatchAll` 无保护；反射结果直接 `.Invoke`；`Language.main` 未判空；搜索框创建未判空 | `try/catch` 隔离；反射/空引用全部判空并记录错误；排序与输入框创建有回退 |
 | **反射缓存** | `SetVisibleTab` 每次切换用 `AccessTools.Field` 查字段；`AddTabs` 每次用 `AccessTools.Method` | 字段与方法一次性缓存为静态字段 |
-| **汉化** | 标签页 `Commands` / `Spawn` 与 37 个命令按钮均为英文；无语言文件 | 新增 `language/Chinese (Simplified).json` + `English.json`（仅键表）；`Localization` 按游戏当前语言懒加载；`Commands`/`Spawn`/命令按钮标签走译文，按钮仍发送原命令 |
+| **汉化** | 标签页 `Commands` / `Spawn` 与 37 个命令按钮均为英文；无语言文件 | 新增 `language/Chinese (Simplified).json` + `English.json`（仅键表）；`Localization` 按游戏当前语言懒加载；0.6.4 起覆盖暂停菜单「开发者」按钮、全部标签页、命令按钮、Give / Teleport / Photo Tours / Graphics 原版文案与 86 个缺失 `TechType` 名；按钮仍发送原命令/原地点名 |
 | **死代码** | 内嵌未使用的 `AedenthornUtils` 类与私有 `Tab` 结构体 | 删除 |
 | **生成页搜索过滤** | `GetComponentInChildren<TextMeshProUGUI>()`（不包含 inactive） | 改为 `true` 包含 inactive，并跳过输入框自身按钮；空值/小写比较用 `ToLowerInvariant` |
 
@@ -227,7 +239,7 @@ if (GameInput.GetButtonHeld((Button)17) && GameInput.GetButtonDown((Button)18))
   （0.6.3 仅把按键来源从 `GameInput.Button` 换成 `KeyCode` + 旧版 `Input`，见第 6 节）、
   `uGUI_DeveloperPanel.AddTabs` 追加生成页 + 调用 `AddGraphicsTab`、`AddCommandsTab` 的前缀替换（37 条命令清单与排序）、
   `SetVisibleTab` 创建搜索框的位置 `(200, -50)`、过滤阈值 <2 字符、生成页列举全部 `TechType`（除 `None`）。
-- `CommandData` 类名与字段、`BepInExPlugin` 类名、7 个嵌套 Harmony 补丁类名、插件 GUID / 显示名 / 版本号、程序集名 `DeveloperMenu`。
+- `CommandData` 类名与字段、`BepInExPlugin` 类名、原有 7 个嵌套 Harmony 补丁类名（0.6.4 新增 4 个标签/控件翻译补丁）、插件 GUID / 显示名 / 版本号、程序集名 `DeveloperMenu`。
 - 生成页/命令页每次打开开发者面板都会重新构建按钮（游戏 `OnEnable -> AddTabs` 机制，一次性开销，未改）。
 - 没有配置文件 `Configurations/*.json`、无资源 bundle、无图标。
 
@@ -237,12 +249,14 @@ if (GameInput.GetButtonHeld((Button)17) && GameInput.GetButtonDown((Button)18))
 - 相对上游 0.6.2 原 DLL：业务类型 `DeveloperMenu.BepInExPlugin`、`DeveloperMenu.CommandData`、全部 7 个嵌套补丁类一一对应。
   - 仅旧版有：`AedenthornUtils`（死代码，已删除并在上文说明）。
   - 仅新版有：`DeveloperMenu.Localization`（语言文件读取辅助类）、编译器生成的闭包类与 `RefSafetyRules`/`Embedded` 特性（polyfill）。
-- 相对上一重建版（0.6.2）：类型清单完全一致（0.6.3 只调整配置类型与按键读取，未新增/删除任何类型）。
+- 相对上一重建版（0.6.3）：业务类型（`BepInExPlugin`、`CommandData`、`Localization`、原有 7 个嵌套补丁类）全部保留；
+  新增 4 个辅助补丁类：`uGUI_TabbedControlsPanel_AddTab_Patch`、`uGUI_TabbedControlsPanel_AddButton_Patch`、
+  `uGUI_TabbedControlsPanel_AddToggleOption_Patch`、`uGUI_TabbedControlsPanel_AddChoiceOption_Patch`（均嵌套在 `BepInExPlugin` 内）。
 
 ## 目录
 
 - `src/DeveloperMenu/`：源码与 csproj
-  - `BepInExPlugin.cs`：插件入口、配置、7 个 Harmony 补丁
+  - `BepInExPlugin.cs`：插件入口、配置、11 个 Harmony 补丁（7 个原有 + 4 个开发者面板文本翻译补丁）
   - `CommandData.cs`：命令按钮数据
   - `Localization.cs`：`language/<语言>.json` 懒加载与翻译（找不到回退英文 key）
   - `language/Chinese (Simplified).json`、`language/English.json`
@@ -255,5 +269,5 @@ DOTNET_ROOT="D:/TOOL/.NET" DOTNET_ROLL_FORWARD=Major D:/TOOL/.NET/dotnet.exe bui
 python DeveloperMenu/work/package.py
 ```
 
-产物：`release/开发者菜单_v0.6.3.zip`（约 10.3 KB，10,562 字节），解压后为 `DeveloperMenu/`（DLL + `language/` + `LICENSE.txt`）。
-旧版 `release/032 开发者菜单_v0.6.2.zip` 保留未动。
+产物：`release/开发者菜单_v0.6.4.zip`（约 17.6 KB，17,653 字节），解压后为 `DeveloperMenu/`（DLL + `language/` + `LICENSE.txt`）。
+旧版 `release/开发者菜单_v0.6.3.zip` 与 `release/032 开发者菜单_v0.6.2.zip` 保留未动。

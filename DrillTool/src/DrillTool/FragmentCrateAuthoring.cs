@@ -37,6 +37,8 @@ public static class FragmentCrateAuthoring
         static GameObject MakePrefab()
         {
             GameObject root = new GameObject("DrillToolFragment_InCrate");
+            // Keep the prefab inactive during Nautilus setup and caching to avoid duplication issues.
+            root.SetActive(false);
 
             GameObject crateObj = new GameObject("Starship_cargo_damaged_opened_01(Placeholder)");
             crateObj.transform.SetParent(root.transform);

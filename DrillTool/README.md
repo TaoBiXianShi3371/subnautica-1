@@ -1,6 +1,6 @@
 # Drill Tool（钻头工具）
 
-把《深海迷航》里的**手持钻头**加进游戏：不用海虾号也能直接钻大型矿藏，伤害/耗能/命中间隔可调，掉落物可自动吸进背包。作者 cammin，版本 1.2.2（基于上游 1.2.1，新增「随海蛾号一起解锁」）。
+把《深海迷航》里的**手持钻头**加进游戏：不用海虾号也能直接钻大型矿藏，伤害/耗能/命中间隔可调，掉落物可自动吸进背包。作者 cammin，版本 1.2.3（基于上游 1.2.1，新增「随海蛾号一起解锁」）。
 
 > 来源：反编译自上游 1.2.1 成品 DLL（Nautilus 版，`DrillTool.dll`），按真实游戏程序集重新编译。
 > 依赖 **BepInEx 5.4.23** + **Nautilus**；可选软依赖 **Deathrun Remade**（`com.github.tinyhoot.DeathrunRemade`）。
@@ -71,10 +71,11 @@
 | **魔法数字** | `(TechType)514/504/1107/2116/36/16/33/54/34`、`(Button)5/44`、`(IconType)7`、`(DamageType)9`、`(TechGroup)2/(TechCategory)7` 等 | 全部换成枚举名（`TechType.Terraformer`、`GameInput.Button.RightHand`、`DamageType.Drill` 等），数值逐一核对一致 |
 | **编译参考** | 上游直接引用 `DeathrunRemade.dll` | 本机无 DeathrunRemade，新增 `src/DeathrunRemadeStub/`（仅编译期壳，不打包），运行时若装了 Deathrun Remade 会绑定到真实程序集；未装则不执行兼容分支 |
 | **死代码** | `LogDeathrunSets`（public，无调用方） | 按类型清单保留（未改动），仅在 README 说明 |
+| **prefab 激活状态** | 1.2.1 的碎片货箱工厂新建根物体处于激活态即调用 `PrefabUtils.AddBasicComponents` 并交给 Nautilus 缓存 | 1.2.3：`FragmentCrateAuthoring.MakePrefab` 新建根物体后先 `root.SetActive(false)` 再装配并返回；`FragmentAuthoring` / `DrillToolAuthoring` 走 `CloneTemplate`（Nautilus 内部先 `SetActive(false)` 再回调），无需改动。消除 `Calling PrefabUtils.AddBasicComponents ... while it is active` 与 `Adding prefab 'DrillToolFragmentCrate' to cache while it is active` 两条警告，模型与刷点不变 |
 
 **没动的**：
 
-- 钻头本体逻辑（`DrillTool.cs`）、钻头碎片（`DrillToolFragment.cs`）、碎片扫描解锁路径（`FragmentAuthoring.cs` 的 `CreateFragment(DrillTool, 4f, NormalScans=2, ...)`）、三个 prefab 工厂的模型/特效/动画拼装步骤与原版数值（位置、缩放、颜色、耗能、间隔、伤害、2.5m 搜索距离、0.45s 启动延迟、0.1s 丢失缓冲、2m 吸附距离）。
+- 钻头本体逻辑（`DrillTool.cs`）、钻头碎片（`DrillToolFragment.cs`）、碎片扫描解锁路径（`FragmentAuthoring.cs` 的 `CreateFragment(DrillTool, 4f, NormalScans=2, ...)`）、三个 prefab 工厂的模型/特效/动画拼装步骤与原版数值（位置、缩放、颜色、耗能、间隔、伤害、2.5m 搜索距离、0.45s 启动延迟、0.1s 丢失缓冲、2m 吸附距离；1.2.3 仅在碎片货箱工厂开头增加 `root.SetActive(false)`）。
 - 自动收集的 `invalidatedAutoCollect` 开关语义、粒子/表面特效管理、`BashHit` 回退。
 - Mods 选项 4 项的默认值、范围、步长、格式。
 - 汉化沿用上游 `Chinese (Simplified).json`（16 条，key 与英文键表一一对应）。
