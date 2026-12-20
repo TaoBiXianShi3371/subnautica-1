@@ -1,6 +1,6 @@
 # Drill Tool（钻头工具）
 
-把《深海迷航》里的**手持钻头**加进游戏：不用海虾号也能直接钻大型矿藏，伤害/耗能/命中间隔可调，掉落物可自动吸进背包。作者 cammin，版本 1.2.1。
+把《深海迷航》里的**手持钻头**加进游戏：不用海虾号也能直接钻大型矿藏，伤害/耗能/命中间隔可调，掉落物可自动吸进背包。作者 cammin，版本 1.2.2（基于上游 1.2.1，新增「随海蛾号一起解锁」）。
 
 > 来源：反编译自上游 1.2.1 成品 DLL（Nautilus 版，`DrillTool.dll`），按真实游戏程序集重新编译。
 > 依赖 **BepInEx 5.4.23** + **Nautilus**；可选软依赖 **Deathrun Remade**（`com.github.tinyhoot.DeathrunRemade`）。
@@ -9,7 +9,9 @@
 
 ### 解锁
 
-- 扫描 **2 个钻头碎片**（`DrillToolFragment`，每个 4 秒）解锁蓝图。
+- **随海蛾号一起解锁**：解锁海蛾号蓝图（`TechType.Seamoth`）时一并解锁钻头蓝图（Nautilus `SetUnlock(TechType.Seamoth, 1)`，在 `KnownTech` 分析表中挂 `Seamoth → DrillTool`）。
+- 扫描 **2 个钻头碎片**（`DrillToolFragment`，每个 4 秒）解锁蓝图（与海蛾号解锁路径并存，任一满足即可）。
+- 老存档补解锁：`PDAScanner.Deserialize` 后缀（`LegacyUnlockPatch.cs`）在已解锁海蛾号（`KnownTech.Contains(TechType.Seamoth)`）且尚未解锁钻头蓝图时静默 `KnownTech.Add(DrillTool, false)`（不弹通知、幂等、异常吞掉不影响读档）。
 - 碎片出现在残骸货箱（`DrillToolFragmentCrate`，外观是打开的星舰货箱）里，按 `CreateFragment` 的刷点表分布在 8 个技术点/残骸群系：
 
 | 生物群系（BiomeType） | 生成概率 |
@@ -23,7 +25,7 @@
 | CrashZone_Sand | 0.08 |
 | CrashZone_TrenchSand | 0.06 |
 
-- 没有前置 TechType 依赖；开局未解锁，只能靠扫碎片解锁。
+- 没有独立的 TechType 前置；开局未解锁，可通过解锁海蛾号或扫描 2 个碎片解锁。
 
 ### 制作
 
@@ -59,6 +61,7 @@
 | 类别 | 上游 | 本版 |
 |---|---|---|
 | **框架 / 依赖** | BepInEx + Nautilus（硬依赖）+ 可选 Deathrun Remade（软依赖） | 相同；保留 `[BepInDependency(DeathrunRemade, SoftDependency)]` 与 `IgnoresAccessChecksTo("DeathrunRemade")` |
+| **解锁条件** | 仅扫描 2 个 `DrillToolFragment` 碎片（1.2.1） | 保留碎片扫描路径（2 个碎片不变）；新增 `SetUnlock(TechType.Seamoth, 1)`——解锁海蛾号蓝图时一并解锁钻头蓝图；新增 `PDAScanner.Deserialize` 后缀（`LegacyUnlockPatch.cs`），对已解锁海蛾号的老存档静默补解锁（`KnownTech.Add(DrillTool, false)`，幂等、异常不影响读档） |
 | **publicized 访问** | 直接访问 `ArmsController.animator`、`Exosuit.GetArmPrefab`、`Drillable.drillingExo` / `lootPinataObjects` / `renderers` / `GetDominantResourceType` | 改用 `PrivateAccess.cs` 的 `AccessTools`（`FieldRefAccess` / 缓存的 `MethodInfo`），行为一致 |
 | **缺失 Config 目录会崩** | `ConfigFileLoader.LoadConfigFolder` 在 `Config/` 不存在时直接 return，`RecipeJson` 保持 null → 随后 `NormalIngredients()` 抛 NRE | 缺失目录或文件时回退到内置默认表（内置默认值与上游随包 `Config/DeathRunRecipes.json` / `DeathRunScans.json` 逐项一致）；用户仍可自建 `plugins/DrillTool/Config/` 覆盖 |
 | **随包 Config 文件** | zip 内含 `Config/DeathRunRecipes.json`、`Config/DeathRunScans.json` | 不再随包分发（插件目录只留 DLL + Assets + language + LICENSE）；默认配方/扫描数不变 |
@@ -71,7 +74,7 @@
 
 **没动的**：
 
-- 钻头本体逻辑（`DrillTool.cs`）、钻头碎片（`DrillToolFragment.cs`）、三个 prefab 工厂的模型/特效/动画拼装步骤与原版数值（位置、缩放、颜色、耗能、间隔、伤害、2.5m 搜索距离、0.45s 启动延迟、0.1s 丢失缓冲、2m 吸附距离）。
+- 钻头本体逻辑（`DrillTool.cs`）、钻头碎片（`DrillToolFragment.cs`）、碎片扫描解锁路径（`FragmentAuthoring.cs` 的 `CreateFragment(DrillTool, 4f, NormalScans=2, ...)`）、三个 prefab 工厂的模型/特效/动画拼装步骤与原版数值（位置、缩放、颜色、耗能、间隔、伤害、2.5m 搜索距离、0.45s 启动延迟、0.1s 丢失缓冲、2m 吸附距离）。
 - 自动收集的 `invalidatedAutoCollect` 开关语义、粒子/表面特效管理、`BashHit` 回退。
 - Mods 选项 4 项的默认值、范围、步长、格式。
 - 汉化沿用上游 `Chinese (Simplified).json`（16 条，key 与英文键表一一对应）。

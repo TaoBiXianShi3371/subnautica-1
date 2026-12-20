@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "TrfHabitatBuilder"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 PLUGIN = "TrfHabitatBuilder"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"栖息地建造器_Nautilus_v{VERSION}.zip"

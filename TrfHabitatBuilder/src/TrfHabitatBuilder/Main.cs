@@ -13,7 +13,7 @@ namespace TrfHabitatBuilder;
 public class Main : BaseUnityPlugin
 {
     public const string Guid = "com.zorgesho.trfhabitatbuilder";
-    public const string Version = "1.2.0";
+    public const string Version = "1.2.1";
 
     internal static ManualLogSource Log { get; private set; }
     internal static string ModFolder { get; private set; }

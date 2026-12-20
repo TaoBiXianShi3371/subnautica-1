@@ -1,6 +1,6 @@
 {
-  "TrfBuilder": "Habitat builder",
-  "Tooltip_TrfBuilder": "Fabricates habitat compartments and appliances from raw materials.",
+  "TrfBuilder": "Improved Habitat Builder",
+  "Tooltip_TrfBuilder": "Fabricates habitat compartments and appliances from raw materials. Constructs and deconstructs at twice the speed of the vanilla Habitat Builder.",
 
   "Habitat Builder": "Habitat Builder",
   "Big in inventory": "Big in inventory",

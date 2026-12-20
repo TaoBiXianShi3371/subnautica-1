@@ -26,10 +26,10 @@ internal static class TrfBuilder
         Sprite icon = loadIcon();
         PrefabInfo info = PrefabInfo.WithTechType(
             ClassID,
-            "Habitat builder",
-            "Fabricates habitat compartments and appliances from raw materials.",
+            "Improved Habitat Builder",
+            "Fabricates habitat compartments and appliances from raw materials. Constructs and deconstructs at twice the speed of the vanilla Habitat Builder.",
             "English",
-            true,
+            false,
             null);
         if (icon != null)
         {
@@ -45,6 +45,8 @@ internal static class TrfBuilder
         recipe.Ingredients.Add(new Ingredient(TechType.ComputerChip, 1));
         recipe.Ingredients.Add(new Ingredient(TechType.WiringKit, 1));
         recipe.Ingredients.Add(new Ingredient(TechType.Battery, 1));
+        recipe.Ingredients.Add(new Ingredient(TechType.Diamond, 5));
+        recipe.Ingredients.Add(new Ingredient(TechType.Builder, 1));
 
         prefab.SetRecipe(recipe)
             .WithFabricatorType(CraftTree.Type.Fabricator)
@@ -52,6 +54,10 @@ internal static class TrfBuilder
             .WithCraftingTime(7f);
         prefab.SetEquipment(EquipmentType.Hand);
         prefab.SetPdaGroupCategoryAfter(TechGroup.Personal, TechCategory.Tools, TechType.Flare);
+
+        // Unlocked together with the vanilla Habitat Builder blueprint (not at game start).
+        // Existing saves that already unlocked the vanilla Builder are handled by LegacyUnlockPatch.
+        prefab.SetUnlock(TechType.Builder, 1);
 
         prefab.Register();
 

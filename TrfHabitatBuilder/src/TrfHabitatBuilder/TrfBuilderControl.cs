@@ -167,6 +167,29 @@ internal class TrfBuilderControl : MonoBehaviour
     private BuilderTool builderTool;
     private bool inited;
 
+    // Only one tool can be drawn at a time; set/cleared by BuilderToolPatches.OnDraw/OnHolster and OnDisable.
+    private static TrfBuilderControl heldInstance;
+
+    public static bool IsHeldByPlayer => heldInstance != null;
+
+    public void NotifyDrawn()
+    {
+        heldInstance = this;
+    }
+
+    public void NotifyHolstered()
+    {
+        if (heldInstance == this)
+        {
+            heldInstance = null;
+        }
+    }
+
+    private void OnDisable()
+    {
+        NotifyHolstered();
+    }
+
     private void Awake()
     {
         for (int i = 0; i < cpoints.Length; i++)

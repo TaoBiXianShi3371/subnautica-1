@@ -63,6 +63,9 @@ public static class DrillToolAuthoring
         prefab.SetPdaGroupCategory(TechGroup.Personal, TechCategory.Tools)
             .WithAnalysisTech(popupSprite, null, null)
             .WithEncyclopediaEntry("Tech/Equipment", popupSprite, dataBankTexture, null, null);
+        // Unlocking the Seamoth blueprint also unlocks the drill tool blueprint.
+        // SetUnlock is called after WithAnalysisTech so this prefab's own AnalysisTech stays unchanged.
+        prefab.SetUnlock(TechType.Seamoth, 1);
         prefab.SetEquipment(EquipmentType.Hand);
         SetupObj(prefab);
         prefab.Register();

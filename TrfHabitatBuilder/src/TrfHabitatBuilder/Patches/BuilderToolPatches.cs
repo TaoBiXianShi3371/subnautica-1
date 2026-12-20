@@ -48,4 +48,28 @@ internal static class BuilderToolPatches
             toolName = "terraformer";
         }
     }
+
+    // Track whether the held builder is the TrfBuilder so Constructable speed patches stay at vanilla
+    // speed for the vanilla Builder. OnDraw/OnHolster fire once per equip/holster (no per-frame cost).
+    [HarmonyPatch(typeof(BuilderTool), "OnDraw")]
+    [HarmonyPostfix]
+    private static void BuilderTool_OnDraw_Postfix(BuilderTool __instance)
+    {
+        TrfBuilderControl control = __instance.GetComponent<TrfBuilderControl>();
+        if (control != null)
+        {
+            control.NotifyDrawn();
+        }
+    }
+
+    [HarmonyPatch(typeof(BuilderTool), "OnHolster")]
+    [HarmonyPostfix]
+    private static void BuilderTool_OnHolster_Postfix(BuilderTool __instance)
+    {
+        TrfBuilderControl control = __instance.GetComponent<TrfBuilderControl>();
+        if (control != null)
+        {
+            control.NotifyHolstered();
+        }
+    }
 }

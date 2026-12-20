@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>DrillTool</AssemblyName>
     <RootNamespace>DrillTool</RootNamespace>
-    <Version>1.2.1</Version>
+    <Version>1.2.2</Version>
     <OutputPath>bin\Build\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>
