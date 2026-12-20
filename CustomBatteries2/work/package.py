@@ -9,8 +9,9 @@ SRC = SERIES / "src" / "CustomBatteries"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 ORIGINAL = SERIES / "work" / "original" / "plugins" / "CustomBatteries"
+EXTRA_PACKS = SERIES / "extra_packs"
 
-VERSION = "1.0.2"
+VERSION = "1.0.3"
 PLUGIN = "CustomBatteries"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"自定义电池_Nautilus_v{VERSION}.zip"
@@ -24,7 +25,20 @@ def stage():
 
     build = SRC / "bin" / "Build"
     shutil.copy2(build / f"{PLUGIN}.dll", plugin_dir / f"{PLUGIN}.dll")
-    shutil.copytree(ORIGINAL / "Packs", plugin_dir / "Packs")
+    packs_dir = plugin_dir / "Packs"
+    shutil.copytree(ORIGINAL / "Packs", packs_dir)
+    if not EXTRA_PACKS.is_dir():
+        raise FileNotFoundError(f"Extra packs folder not found: {EXTRA_PACKS}")
+    for pack in sorted(EXTRA_PACKS.iterdir()):
+        if not pack.is_dir():
+            continue
+        txt = pack / "CustomBatteriesPlugin.txt"
+        if not txt.is_file():
+            raise FileNotFoundError(f"Pack folder is missing CustomBatteriesPlugin.txt: {pack}")
+        dest = packs_dir / pack.name
+        if dest.exists():
+            raise FileExistsError(f"Pack name conflict: {dest}")
+        shutil.copytree(pack, dest)
     shutil.copytree(build / "language", plugin_dir / "language")
     shutil.copy2(LICENSE, plugin_dir / "LICENSE.txt")
 

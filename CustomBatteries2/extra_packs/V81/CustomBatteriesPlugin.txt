@@ -1,0 +1,18 @@
+CustomBatteriesPack:
+(
+    # Created by Vini Metal Productions #
+    PluginPackName:V81;
+    BatteryCapacity:300;
+    UnlocksWith:BaseBioReactor;
+    BatteryID:V81Battery;
+    BatteryName:"创世纪电池V8";
+    BatteryFlavorText:"与外来矿物结合的结果。电量:300";
+    BatteryParts:powercell,AluminumOxide,AluminumOxide,quartz,quartz,Lithium,Lithium,Lithium,CrashPowder,CrashPowder,CrashPowder,CrashPowder,CrashPowder,Diamond;
+    BatteryIconFile:"V81Battery.png";
+    
+    PowerCellID:V81PowerCell;
+    PowerCellName:"创世纪动力电池V8";
+    PowerCellFlavorText:"一个由外来矿物质浓缩的动力电池。电量:600";
+    PowerCellAdditionalParts:Silicone,Silicone,titanium,titanium,titanium,titanium,titanium;
+    PowerCellIconFile:"V81PowerCell.png";
+);

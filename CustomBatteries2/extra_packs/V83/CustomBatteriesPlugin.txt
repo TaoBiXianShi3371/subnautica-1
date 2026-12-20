@@ -1,0 +1,18 @@
+CustomBatteriesPack:
+(
+    # Created by Vini Metal Productions #
+    PluginPackName:V83;
+    BatteryCapacity:5000;
+    UnlocksWith:precursorionbattery;
+    BatteryID:V83Battery;
+    BatteryName:"核诱变电池V8";
+    BatteryFlavorText:"一种极其强大的能量来源。电量:5000";
+    BatteryParts:ReactorRod,precursorionpowercell,benzene,benzene,benzene,Bleach,Bleach,Bleach,Bleach,Bleach,Lithium,Lithium,Lithium,Lithium,Lithium,Kyanite,Kyanite,Kyanite,Kyanite,Kyanite,AluminumOxide,AluminumOxide,AluminumOxide,AluminumOxide,AluminumOxide,Diamond,Diamond,Diamond,Diamond,Diamond,Magnetite,Magnetite,Magnetite,Magnetite,Magnetite;
+    BatteryIconFile:"V83Battery.png";
+    
+    PowerCellID:V83PowerCell;
+    PowerCellName:"核诱变动力电池V8";
+    PowerCellFlavorText:"两个核诱变电池的完美融合，能够产生前所未有的能量。电量:10000";
+    PowerCellAdditionalParts:hydrochloricacid,hydrochloricacid,hydrochloricacid,hydrochloricacid,hydrochloricacid,titanium,titanium,titanium,titanium,titanium,Silicone,Silicone,Silicone,Silicone,CopperWire,CopperWire,CopperWire,CopperWire,CopperWire,FiberMesh,FiberMesh,FiberMesh,FiberMesh,FiberMesh,FiberMesh,FiberMesh,FiberMesh,FiberMesh,FiberMesh,Glass,Glass,Glass,Glass,Glass;
+    PowerCellIconFile:"V83PowerCell.png";
+);

@@ -1,0 +1,19 @@
+CustomBatteriesPack:
+(
+    # Created by Vini Metal Productions #
+    PluginPackName:V82;
+    BatteryCapacity:1250;
+    UnlocksWith:BaseNuclearReactor;
+    BatteryID:V82Battery;
+    BatteryName:"诱变电池V8";
+    BatteryFlavorText:"V8电池，含有致突变的高能物质。电量:1250";
+    BatteryParts:PowerCell,PowerCell,PowerCell,Bleach,Bleach,Bleach,Lithium,Lithium,Lithium,titanium,titanium,titanium,titanium,titanium,quartz,quartz,quartz,Kyanite,Kyanite,Kyanite,AluminumOxide,AluminumOxide,AluminumOxide,Diamond,Diamond,Diamond,Magnetite,Magnetite,Magnetite;
+    BatteryIconFile:"V82Battery.png";
+    
+    PowerCellID:V82PowerCell;
+    PowerCellName:"诱变动力电池V8";
+    PowerCellFlavorText:"V8动力电池，含有致突变的高能物质。电量:2500";
+    PowerCellAdditionalParts:
+	hydrochloricacid,hydrochloricacid,hydrochloricacid,Silicone,Silicone,titanium,titanium,titanium;
+    PowerCellIconFile:"V82PowerCell.png";
+);

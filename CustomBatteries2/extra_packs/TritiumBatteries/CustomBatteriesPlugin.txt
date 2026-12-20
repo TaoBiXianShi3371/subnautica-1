@@ -1,0 +1,18 @@
+CustomBatteriesPack:
+(
+    # Orginally created by GamesofFreak #
+    PluginPackName:TritiumBatteries;
+    BatteryCapacity:3000;
+    UnlocksWith:BaseNuclearReactor;
+    BatteryID:TritiumBattery;
+    BatteryName:"氚电池";
+    BatteryFlavorText:"锂和铀矿所制成的电池，电量:3000";
+    BatteryParts:
+	Battery,Lithium,Lithium,UraniniteCrystal,UraniniteCrystal,UraniniteCrystal,UraniniteCrystal,UraniniteCrystal;
+    BatteryIconFile:"TritiumBattery.png";
+    PowerCellID:TritiumPowerCell;
+    PowerCellName:"氚动力电池";
+    PowerCellFlavorText:"锂和铀矿所制成的动力电池，电量:6000";
+    PowerCellAdditionalParts:;
+    PowerCellIconFile:"TritiumPowerCell.png";
+);

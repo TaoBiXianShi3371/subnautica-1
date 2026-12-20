@@ -1,0 +1,18 @@
+CustomBatteriesPack:
+(
+    # Originally created by vps2600 #
+    PluginPackName:ChIonBattery;
+    BatteryCapacity:1200;
+    UnlocksWith:PrecursorIonBattery;
+    BatteryID:ChIonBattery;
+    BatteryName:"深槽离子结晶电池";
+    BatteryFlavorText:"用先驱者技术重新布线的离子电池。比普通电池效率高12倍，电量:1200";
+    BatteryParts:PrecursorIonBattery,PrecursorKey_Blue,PrecursorKey_Orange;
+    BatteryIconFile:"ChIonBattery.png";
+    PowerCellID:ChIonPowerCell;
+    PowerCellName:"深槽离子结晶动力电池";
+    PowerCellFlavorText:"用前驱体技术重新布线的离子电池。比普通电池效率高12倍，电量:2400";
+    PowerCellAdditionalParts:PrecursorIonCrystal;
+    PowerCellIconFile:"ChIonPowerCell.png";
+    UseIonCellSkins:true;
+);

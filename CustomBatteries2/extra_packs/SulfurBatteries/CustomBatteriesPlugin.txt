@@ -1,0 +1,19 @@
+CustomBatteriesPack:
+(
+    # Orginally created by vps2600 #
+    PluginPackName:SulfurBattery;
+    BatteryCapacity:175;
+    UnlocksWith:CrashPowder;
+    BatteryID:SulfurBattery;
+    BatteryName:"结晶硫电池";
+    BatteryFlavorText:"一种储存化学能量的电池，基于硫磺植物的运作方式，比普通电池效率高约1.75倍。电量:175";
+    BatteryParts:
+	CrashPowder,Copper;
+    BatteryIconFile:"SulfurBattery.png";
+    PowerCellID:SulfurPowerCell;
+    PowerCellName:"结晶硫动力电池";
+    PowerCellFlavorText:"一种储存化学能量的电池，基于硫磺植物的运作方式，比普通电池效率高约1.75倍。电量:350";
+    PowerCellAdditionalParts:
+	CrashPowder;
+    PowerCellIconFile:"SulfurPowerCell.png";
+);

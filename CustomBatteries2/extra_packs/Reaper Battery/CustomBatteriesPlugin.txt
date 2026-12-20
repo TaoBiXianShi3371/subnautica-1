@@ -1,0 +1,17 @@
+CustomBatteriesPack:
+(
+    PluginPackName: Reaperbattery;
+    BatteryCapacity:30;
+    UnlocksWith:Titanium; # Optional #
+    BatteryID:reaperbattery;
+    BatteryName:"死神电池";
+    BatteryFlavorText:"死神利维坦同人款，应急用，电量:30";
+    BatteryParts: "Titanium";
+    BatteryIconFile:"ReaperBattery.png";
+    PowerCellID:ReaperPowerCell;
+    PowerCellName:"死神动力电池";
+    PowerCellFlavorText:"死神利维坦同人款，应急用，电量:60";
+    PowerCellAdditionalParts:copper;  # Optional #
+    PowerCellIconFile:"ReaperPowerCell.png";
+    UseIonCellSkins:False; # Optional #
+);

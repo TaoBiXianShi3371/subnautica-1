@@ -1,0 +1,17 @@
+CustomBatteriesPack:
+(
+    # Originally created by vps2600 #
+    PluginPackName:BloodBattery;
+    BatteryCapacity:250;
+    UnlocksWith:AluminumOxide;
+    BatteryID:BloodBattery;
+    BatteryName:"血油电池";
+    BatteryFlavorText:"从血油和氧化铝晶体中提取能量的电池，比普通电池效率高2.5倍。电量:250";
+    BatteryParts:BloodOil,AluminumOxide,Titanium;
+    BatteryIconFile:"BloodBattery.png";
+    PowerCellID:BloodPowerCell;
+    PowerCellName:"血油动力电池";
+    PowerCellFlavorText:"从血油和氧化铝晶体中提取能量的电池，比普通电池效率高2.5倍。电量:500";
+    PowerCellAdditionalParts:BloodOil;
+    PowerCellIconFile:"BloodPowerCell.png";
+);

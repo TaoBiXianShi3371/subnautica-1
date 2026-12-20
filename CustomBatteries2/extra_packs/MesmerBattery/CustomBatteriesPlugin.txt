@@ -1,0 +1,18 @@
+CustomBatteriesPack:
+(
+    PluginPackName:MesmerBattery;
+    BatteryCapacity:650;
+    UnlocksWith:AcidMushroom;
+    BatteryID:MesmerBattery;
+    BatteryName:"浅眠者电池";
+    BatteryFlavorText:"这种电池有一种催眠的效果，其实本质上就是一场奇妙的灯光秀，除了没有使用倾斜镜头。它可以显示电池内部的能量。电量：650";
+    BatteryParts:
+	Battery,AcidMushroom,AcidMushroom,AcidMushroom;
+    BatteryIconFile:"MesmerBattery.png";
+    PowerCellID:MesmerPowerCell;
+    PowerCellName:"浅眠者动力电池";
+    PowerCellFlavorText:"用比电池更短的描述的动力电池!电量：1300";
+    PowerCellAdditionalParts:
+	AcidMushroom;
+    PowerCellIconFile:"MesmerPowerCell.png";
+);

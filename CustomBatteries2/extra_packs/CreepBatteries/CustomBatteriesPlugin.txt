@@ -1,0 +1,17 @@
+CustomBatteriesPack:
+(
+    # Originally created by vps2600 #
+    PluginPackName:CreepBattery;
+    BatteryCapacity:140;
+    UnlocksWith:CreepvineSeedCluster;
+    BatteryID:CreepBattery;
+    BatteryName:"海藻种子电池";
+    BatteryFlavorText:"一种从海藻种子的化学成分中吸取能量的电池。比普通电池效率高约1.4倍。电量:140";
+    BatteryParts:CreepvineSeedCluster,CreepvineSeedCluster,Copper;
+    BatteryIconFile:"CreepBattery.png";
+    PowerCellID:CreepPowerCell;
+    PowerCellName:"海藻种子动力电池";
+    PowerCellFlavorText:"一种从海藻种子的化学成分中吸取能量的电池。比普通电池效率高约1.4倍。电量:280";
+    PowerCellAdditionalParts:Lubricant;
+    PowerCellIconFile:"CreepPowerCell.png";
+);

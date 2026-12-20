@@ -1,0 +1,19 @@
+CustomBatteriesPack:
+(
+    # Orginally created by vps2600 #
+    PluginPackName:CrySulfurBattery;
+    BatteryCapacity:400;
+    UnlocksWith:Sulphur;
+    BatteryID:CrySulfurBattery;
+    BatteryName:"洞穴硫磺电池";
+    BatteryFlavorText:"一种从含硫结晶粉尘中吸取能量的电池，比普通电池效率高5.5倍。电量:400";
+    BatteryParts:
+	Sulphur,Titanium,Copper;
+    BatteryIconFile:"CrySulfurBattery.png";
+    PowerCellID:CrySulfurPowerCell;
+    PowerCellName:"洞穴硫磺动力电池";
+    PowerCellFlavorText:"一种从含硫水晶尘埃中吸取能量的能量电池，比普通电池效率高5.5倍。电量:800";
+    PowerCellAdditionalParts:
+	Sulphur;
+    PowerCellIconFile:"CrySulfurPowerCell.png";
+);

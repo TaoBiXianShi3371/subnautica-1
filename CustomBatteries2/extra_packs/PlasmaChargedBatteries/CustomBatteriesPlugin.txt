@@ -1,0 +1,20 @@
+﻿CustomBatteriesPack:
+(
+    # Originally created by GamesofFreak #
+    PluginPackName:PlasmaChargedBatteries;
+    BatteryCapacity:7000;
+    UnlocksWith:BaseNuclearReactor;
+    BatteryID:PlasmaBattery;
+    BatteryName:"南孚7号电池";
+    BatteryFlavorText:"一节更比六节强，电量:7000";
+    BatteryParts:
+		WhiteMushroom,WhiteMushroom,WhiteMushroom,WhiteMushroom,WhiteMushroom,
+		UraniniteCrystal,UraniniteCrystal,UraniniteCrystal,UraniniteCrystal,UraniniteCrystal,
+		ReactorRod,ReactorRod,ReactorRod;
+    BatteryIconFile:"PlasmaBattery.png";
+    PowerCellID:PlasmaPowerCell;
+    PowerCellName:"南孚5号电池";
+    PowerCellFlavorText:"一节更比六节强，电量:14000";
+    PowerCellAdditionalParts:;
+    PowerCellIconFile:"PlasmaPowerCell.png";
+);

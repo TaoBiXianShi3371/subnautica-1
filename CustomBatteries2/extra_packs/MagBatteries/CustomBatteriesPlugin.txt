@@ -1,0 +1,19 @@
+CustomBatteriesPack:
+(
+    # Orginally created by vps2600 #
+    PluginPackName:MagBattery;
+    BatteryCapacity:250;
+    UnlocksWith:Magnetite;
+    BatteryID:MagBattery;
+    BatteryName:"磁铁矿电池";
+    BatteryFlavorText:"从磁铁矿粉中提取能量的电池，比普通电池效率高2.5倍。电量：250";
+    BatteryParts:
+	Magnetite,Titanium,Copper;
+    BatteryIconFile:"MagBattery.png";
+    PowerCellID:MagPowerCell;
+    PowerCellName:"磁铁矿动力电池";
+    PowerCellFlavorText:"从磁铁矿粉中提取能量的电池，比普通电池效率高2.5倍。电量：500";
+    PowerCellAdditionalParts:
+	Magnetite;
+    PowerCellIconFile:"MagPowerCell.png";
+);

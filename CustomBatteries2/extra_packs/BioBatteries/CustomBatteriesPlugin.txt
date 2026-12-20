@@ -1,0 +1,18 @@
+﻿CustomBatteriesPack:
+(
+    # Originally created by Nellia #
+    PluginPackName:BioBatteries;
+    BatteryCapacity:300;
+    UnlocksWith:basebioreactor;
+    BatteryID:BioBattery;
+    BatteryName:"生物电池";
+    BatteryFlavorText:"把有机物转换成能量的电池。电量:300";
+    BatteryParts:
+		Peeper,Boomerang,CreepvinePiece,CreepvineSeedCluster,Copper;
+    BatteryIconFile:"BioBattery.png";
+    PowerCellID:BioPowerCell;
+    PowerCellName:"生物动力电池";
+    PowerCellFlavorText:"把有机物转化成能量的动力电池。电量:600";
+    PowerCellAdditionalParts:Fibermesh;
+    PowerCellIconFile:"BioPowerCell.png";
+);

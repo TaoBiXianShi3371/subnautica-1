@@ -1,0 +1,17 @@
+CustomBatteriesPack:
+(
+    # Originally created by vps2600 #
+    PluginPackName:LanternBattery;
+    BatteryCapacity:170;
+    UnlocksWith:HangingFruit;
+    BatteryID:LanternBattery;
+    BatteryName:"挂果树电池";
+    BatteryFlavorText:"一种从挂果树果实的化学成分中吸取能量的电池。比普通电池效率高1.7倍。电量:170";
+    BatteryParts:HangingFruit,HangingFruit,HangingFruit,HangingFruit,HangingFruit,Copper;
+    BatteryIconFile:"LanternBattery.png";
+    PowerCellID:LanternPowerCell;
+    PowerCellName:"挂果树动力电池";
+    PowerCellFlavorText:"一种从挂果树果实的化学成分中吸取能量的电池。比普通电池效率高1.7倍。电量:340";
+    PowerCellAdditionalParts:HangingFruit,HangingFruit;
+    PowerCellIconFile:"LanternPowerCell.png";
+);

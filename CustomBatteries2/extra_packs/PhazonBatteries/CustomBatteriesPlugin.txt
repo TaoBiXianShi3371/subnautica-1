@@ -1,0 +1,19 @@
+CustomBatteriesPack:
+(
+    # Orginally created by Brandon007 #
+    PluginPackName:PhazonBatteries;
+    BatteryCapacity:1500;
+    UnlocksWith:BaseNuclearReactor;
+    BatteryID:PhazonBattery;
+    BatteryName:"Phazon电池（银河战士联名款）";
+    BatteryFlavorText:"含有高能致突变物质的电池，电量:1500";
+    BatteryParts:
+	Battery,Lithium,Lithium,titanium,titanium,quartz,UraniniteCrystal,UraniniteCrystal;
+    BatteryIconFile:"PhazonBattery.png";
+    PowerCellID:PhazonPowerCell;
+    PowerCellName:"Phazon动力电池（银河战士联名款）";
+    PowerCellFlavorText:"具有高能致突变物质的动力电池。电量:3000";
+    PowerCellAdditionalParts:
+	quartz,UraniniteCrystal;
+    PowerCellIconFile:"PhazonPowerCell.png";
+);

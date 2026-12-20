@@ -1,0 +1,19 @@
+CustomBatteriesPack:
+(
+    # Orginally created by me. Not srsly, its just a joke #
+    PluginPackName:IonKyaniteBatteries;
+    BatteryCapacity:1000;
+    UnlocksWith:PrecursorIonBattery;
+    BatteryID:IonKyaniteBattery;
+    BatteryName:"蓝晶离子电池";
+    BatteryFlavorText:"蓝晶石增强离子能量，比离子电池效率高2倍。电量:1000";
+    BatteryParts:
+	PrecursorIonCrystal, Gold, WiringKit, Kyanite, EnameledGlass;
+    BatteryIconFile:"IonKyaniteBattery.png";
+    PowerCellID:IonKyanitePowerCell;
+    PowerCellName:"蓝晶离子动力电池";
+    PowerCellFlavorText:"蓝晶石增强离子能量，比离子电池效率高2倍。电量:2000";
+    PowerCellAdditionalParts:
+	Kyanite, WiringKit;
+    PowerCellIconFile:"IonKyanitePowerCell.png";
+);

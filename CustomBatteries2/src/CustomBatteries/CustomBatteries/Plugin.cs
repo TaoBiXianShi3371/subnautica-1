@@ -14,7 +14,7 @@ using UnityEngine;
 
 namespace CustomBatteries;
 
-[BepInPlugin("com.mrpurple6411.CustomBatteries", "Custom Batteries (Purple Edition)", "1.0.2")]
+[BepInPlugin("com.mrpurple6411.CustomBatteries", "Custom Batteries (Purple Edition)", "1.0.3")]
 [BepInDependency("com.snmodding.nautilus", "1.0.0.56")]
 [BepInIncompatibility("com.ahk1221.smlhelper")]
 [BepInProcess("Subnautica.exe")]

@@ -1,0 +1,16 @@
+CustomBatteriesPack:
+(
+    PluginPackName:MushroomBatteries;
+    BatteryCapacity:300;
+    UnlocksWith:Treemushroompiece;
+    BatteryID:MushroomBattery;
+    BatteryName:"乳酸菌电池";
+    BatteryFlavorText:"从酸性蘑菇和真菌样品中提取能量的电池，比普通电池效率高3倍，电量:300";
+    BatteryParts: Treemushroompiece, Treemushroompiece, Acidmushroom;
+    BatteryIconFile:"MushroomBattery.png";
+    PowerCellID:MushroomPowerCell;
+    PowerCellName:"乳酸菌动力电池";
+    PowerCellFlavorText:"一个能量电池，提取的酸蘑菇和真菌样品(树蘑菇)，大约是普通电池的三倍效率，电量:600";
+    PowerCellAdditionalParts:Copper;
+    PowerCellIconFile:"MushroomPowerCell.png";
+);
