@@ -1,6 +1,6 @@
 # Drill Tool（钻头工具）
 
-把《深海迷航》里的**手持钻头**加进游戏：不用海虾号也能直接钻大型矿藏，伤害/耗能/命中间隔可调，掉落物可自动吸进背包。作者 cammin，版本 1.2.3（基于上游 1.2.1，新增「随海蛾号一起解锁」）。
+把《深海迷航》里的**手持钻头**加进游戏：不用海虾号也能直接钻大型矿藏，伤害/耗能/命中间隔可调，掉落物可自动吸进背包。作者 cammin，版本 1.2.4（基于上游 1.2.1，新增「随海蛾号一起解锁」，补全 Mods 选项页汉化）。
 
 > 来源：反编译自上游 1.2.1 成品 DLL（Nautilus 版，`DrillTool.dll`），按真实游戏程序集重新编译。
 > 依赖 **BepInEx 5.4.23** + **Nautilus**；可选软依赖 **Deathrun Remade**（`com.github.tinyhoot.DeathrunRemade`）。
@@ -45,7 +45,7 @@
 - 屏幕提示与音效：钻矿时准星显示原版 `DrillResource` 提示 + 钻头图标，播放第一人称钻头动画（替换地球化工具的动作）与钻臂音效/粒子。
 - 控制台命令（F3 → 控制台）：`RestoreDrillable` 恢复 10 米内最近矿藏；`CrumbleDrillable` 打碎 10 米内最近矿藏。
 
-### Mods 选项（选项 → Mods → Drill Tool）
+### Mods 选项（选项 → Mods → 钻头工具）
 
 配置文件：`BepInEx/config/DrillTool/config.json`（Nautilus `ConfigFile` 自动读写）。
 
@@ -65,7 +65,7 @@
 | **publicized 访问** | 直接访问 `ArmsController.animator`、`Exosuit.GetArmPrefab`、`Drillable.drillingExo` / `lootPinataObjects` / `renderers` / `GetDominantResourceType` | 改用 `PrivateAccess.cs` 的 `AccessTools`（`FieldRefAccess` / 缓存的 `MethodInfo`），行为一致 |
 | **缺失 Config 目录会崩** | `ConfigFileLoader.LoadConfigFolder` 在 `Config/` 不存在时直接 return，`RecipeJson` 保持 null → 随后 `NormalIngredients()` 抛 NRE | 缺失目录或文件时回退到内置默认表（内置默认值与上游随包 `Config/DeathRunRecipes.json` / `DeathRunScans.json` 逐项一致）；用户仍可自建 `plugins/DrillTool/Config/` 覆盖 |
 | **随包 Config 文件** | zip 内含 `Config/DeathRunRecipes.json`、`Config/DeathRunScans.json` | 不再随包分发（插件目录只留 DLL + Assets + language + LICENSE）；默认配方/扫描数不变 |
-| **语言目录** | `Localization/`（含 40 种语言，`RegisterLocalizationFolder("Localization")`） | 改为仓库约定的 `language/`，只保留 `Chinese (Simplified).json` + `English.json`（键表）；英文文案由 `Localization.cs` 用 `LanguageHandler.SetLanguageLine(..., "English")` 写入，`English.json` 不注册 |
+| **语言目录** | `Localization/`（含 40 种语言，`RegisterLocalizationFolder("Localization")`） | 改为仓库约定的 `language/`，只保留 `Chinese (Simplified).json` + `English.json`（键表）；英文文案由 `Localization.cs` 用 `LanguageHandler.SetLanguageLine(..., "English")` 写入，`English.json` 不注册。1.2.4 补齐菜单标题键 `"Drill Tool": "钻头工具"`（共 17 键，中英键表一致）；新增 `OptionsLocalization.cs`：`AddHeading`（`Priority.High`，先于 Nautilus 折叠标题前缀）翻标题，`AddToggleOption` / `AddSliderOption`（11 参签名）前缀兜底翻译标签并为 Nautilus 未传递的 `tooltip` 补语言 key，`AssignTooltip` 后缀把 `MenuTooltip.key` 改为中文；所有补丁判空 + `try/catch`，异常回退英文 |
 | **刷屏日志** | `ArmsControllerPatcher` 每次替换 7 条 `LogInfo`；`ConfigFileLoader` 每条配置一条 `LogInfo`；`DeathrunRecipeChanges` 打印 `DeathRun Compatibility: Enabled/Disabled`、`Inserted DrillTool recipes & scans into DeathRun`；私有 `DisplayDeathrunChanges` 整表 `LogInfo` 转储 | 全部移除（`DisplayDeathrunChanges` 为未调用的私有方法一并删除）；只在 Deathrun 兼容生效时保留 1 条 `LogInfo`，语言注册保留 1 条 `LogInfo` |
 | **健壮性** | `ArmsControllerPatcher.Start` 无判空；模型/动画 bundle 缺失时直接 NRE | `Initialize` / `Start` 检查 bundle、animator、动画表；补丁统一包在 `Plugin.Awake` 的 `try/catch` 里，失败时记录错误并让原版逻辑继续 |
 | **魔法数字** | `(TechType)514/504/1107/2116/36/16/33/54/34`、`(Button)5/44`、`(IconType)7`、`(DamageType)9`、`(TechGroup)2/(TechCategory)7` 等 | 全部换成枚举名（`TechType.Terraformer`、`GameInput.Button.RightHand`、`DamageType.Drill` 等），数值逐一核对一致 |
@@ -78,7 +78,7 @@
 - 钻头本体逻辑（`DrillTool.cs`）、钻头碎片（`DrillToolFragment.cs`）、碎片扫描解锁路径（`FragmentAuthoring.cs` 的 `CreateFragment(DrillTool, 4f, NormalScans=2, ...)`）、三个 prefab 工厂的模型/特效/动画拼装步骤与原版数值（位置、缩放、颜色、耗能、间隔、伤害、2.5m 搜索距离、0.45s 启动延迟、0.1s 丢失缓冲、2m 吸附距离；1.2.3 仅在碎片货箱工厂开头增加 `root.SetActive(false)`）。
 - 自动收集的 `invalidatedAutoCollect` 开关语义、粒子/表面特效管理、`BashHit` 回退。
 - Mods 选项 4 项的默认值、范围、步长、格式。
-- 汉化沿用上游 `Chinese (Simplified).json`（16 条，key 与英文键表一一对应）。
+- 汉化沿用上游 `Chinese (Simplified).json` 并补齐 Mods 选项标题键 `Drill Tool`（17 条，key 与英文键表一一对应）；选项标签/提示仍走 Nautilus 的 `LabelLanguageId` / `TooltipLanguageId`，菜单标题由 `OptionsLocalization.cs` 翻译。
 
 ## 说明
 
@@ -91,3 +91,4 @@
 - `src/DrillTool/`：源码、csproj、`language/`（键表与中文）
 - `src/DeathrunRemadeStub/`：Deathrun Remade 的编译期引用壳（不打包）
 - `work/`：`package.py`；`original/` 是上游原包（不入库）；`decompiled/` 是反编译产物（不入库）
+- `release/钻头工具_Nautilus_v1.2.4.zip`：打包成品（`DrillTool.dll` + `Assets/` + `language/` + `LICENSE.txt`，旧版 1.2.3 zip 保留）

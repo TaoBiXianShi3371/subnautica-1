@@ -10,7 +10,7 @@ OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 ORIGINAL = SERIES / "work" / "original" / "DrillTool"
 
-VERSION = "1.2.3"
+VERSION = "1.2.4"
 PLUGIN = "DrillTool"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"钻头工具_Nautilus_v{VERSION}.zip"

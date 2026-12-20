@@ -4,6 +4,7 @@
   "DrillTool.HitIntervalLabel": "命中间隔",
   "DrillTool.HitIntervalTooltip": "资源矿脉的采集间隔。\n\n间隔越小，采集速度越快。\n\n使用默认值以匹配虾式机甲钻臂的采矿速度。",
   "DrillTool": "钻头",
+  "Drill Tool": "钻头工具",
   "Tooltip_DrillTool": "用于大型矿藏的手持式采矿设备。",
   "DrillToolFragment": "钻头碎片",
   "Tooltip_DrillToolFragment": "~",

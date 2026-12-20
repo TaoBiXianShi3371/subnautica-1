@@ -4,6 +4,7 @@
   "DrillTool.HitIntervalLabel": "Hit Interval",
   "DrillTool.HitIntervalTooltip": "Hit interval on a resource deposit.\nSmaller is faster.\nUse the default value to match the mining speed of a Prawn suit drill arm.",
   "DrillTool": "Drill tool",
+  "Drill Tool": "Drill Tool",
   "Tooltip_DrillTool": "Handheld mining apparatus for large deposits.",
   "DrillToolFragment": "Drill tool fragment",
   "Tooltip_DrillToolFragment": "~",
