@@ -3,7 +3,7 @@
 《深海迷航》模组：新增可制造的 **强化重力陷阱（Enhanced Grav Trap）**。它克隆原版重力陷阱，但范围更大、引力更强、可吸引的物体更多，并且自带可自动拾取物品的储物空间（默认 6×6），还能在「全部 / 生物 / 资源 / 蛋」几组允许吸引类型之间切换。
 
 > 来源：反编译自 Nexus 成品 `Enhanced Grav Trap 1.4.3` 压缩包内的 `ImprovedGravTrap.dll`，按真实游戏程序集（`Assembly-CSharp`、`Assembly-CSharp-firstpass`、BepInEx、Nautilus）重新编译。  
-> 作者：Indigocoder（据插件命名空间 / 原包署名）；版本 **1.4.3**；程序集 `ImprovedGravTrap.dll`；插件 GUID `Indigocoder.ImprovedGravTrap`。  
+> 作者：Indigocoder（据插件命名空间 / 原包署名）；版本 **1.4.4**（上游 1.4.3 + 修复）；程序集 `ImprovedGravTrap.dll`；插件 GUID `Indigocoder.ImprovedGravTrap`。  
 > 依赖：**BepInEx 5.4.x** + **Nautilus**（`com.snmodding.nautilus`，硬依赖）。  
 > 不兼容：`GravTrapStorage`（`[BepInIncompatibility("GravTrapStorage")]`）。
 

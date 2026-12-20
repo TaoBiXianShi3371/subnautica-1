@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "ImprovedGravTrap"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.4.3"
+VERSION = "1.4.4"
 PLUGIN = "ImprovedGravTrap"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"强化重力陷阱_Nautilus_v{VERSION}.zip"

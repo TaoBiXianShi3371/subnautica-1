@@ -21,7 +21,6 @@
   "Open Storage": "打开储物",
   "Moved {0} to {1}": "已将 {0} 移动到 {1}",
   "Enhanced grav traps will not work in older saves as of version 1.1.5\nYou can destroy the old one in a trash can and use \"item enhancedgravsphere\" in the debug console to get a new one": "自 1.1.5 版本起，强化重力陷阱在旧存档中将无法正常工作。\n你可以把旧的重力陷阱丢进垃圾桶销毁，然后在调试控制台输入 \"item enhancedgravsphere\" 获取一个新的。",
-
   "Improved Grav Trap Mod Options": "强化重力陷阱 模组选项",
   "Use scroll wheel to advance types": "使用滚轮切换类型",
   "Enhanced grav trap range": "强化重力陷阱范围",
@@ -51,5 +50,6 @@
   "GravTrapPing_Signal": "信号",
   "GravTrapPing_MapRoomCamera": "地图室摄像头",
   "GravTrapPing_Sunbeam": "阳光号",
-  "GravTrapPing_ControlRoom": "控制室"
+  "GravTrapPing_ControlRoom": "控制室",
+  "ImprovedGravTrap": "强化重力陷阱"
 }

@@ -61,6 +61,8 @@ internal static class ImprovedTrap_Craftable
 				Main_Plugin.logger.LogError("Failed to add COI. Unable to attach storage!");
 			}
 			gameObject.GetComponent<LargeWorldEntity>().cellLevel = LargeWorldEntity.CellLevel.Global;
+			// Keep the template inactive for Nautilus' template cache (avoids "adding prefab to cache while active").
+			gameObject.SetActive(false);
 		};
 		RecipeData recipe = new RecipeData
 		{

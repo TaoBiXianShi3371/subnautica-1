@@ -13,7 +13,7 @@ using UnityEngine;
 
 namespace ImprovedGravTrap;
 
-[BepInPlugin("Indigocoder.ImprovedGravTrap", "Improved Grav Trap", "1.4.3")]
+[BepInPlugin("Indigocoder.ImprovedGravTrap", "Improved Grav Trap", "1.4.4")]
 [BepInDependency("com.snmodding.nautilus", BepInDependency.DependencyFlags.HardDependency)]
 [BepInIncompatibility("GravTrapStorage")]
 public class Main_Plugin : BaseUnityPlugin
