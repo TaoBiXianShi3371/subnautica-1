@@ -2,7 +2,7 @@
 
 一把多功能手持工具：可切换**激光**、**爆炸炮弹**、**放大**与**缩小**四种模式，并能在瞄准时显示目标名称与生命值。作者未在 DLL 中署名（Nexus 模组 ID 1141）。
 
-> 来源：反编译自上游 `Tech Pistol` v2.0.0.1 成品 DLL，按真实游戏程序集（Assembly-CSharp + BepInEx + Nautilus 1.0.0.56）重新编译。依赖 **BepInEx 5.4.23** + **Nautilus**（`com.snmodding.nautilus`，最低 1.0.0.47）。上游已经是 BepInEx + Nautilus 插件，无需框架移植。
+> 来源：反编译自上游 `Tech Pistol` v2.0.0.1 成品 DLL，按真实游戏程序集（Assembly-CSharp + BepInEx + Nautilus 1.0.0.56）重新编译。本版发布版本号 `2.0.0.2`（在保留上游行为的基础上新增随工作台解锁与老存档读档补解锁）。依赖 **BepInEx 5.4.23** + **Nautilus**（`com.snmodding.nautilus`，最低 1.0.0.47）。上游已经是 BepInEx + Nautilus 插件，无需框架移植。
 
 ## 安装
 
@@ -33,7 +33,10 @@ BepInEx/plugins/TechPistol/
   - 碎片生成：11 个生物群系，每个群系数量 1、概率 0.05（5%）：
     深海大堡礁废弃基地内部/外部、浮岛废弃基地内部/外部、水母蘑菇洞废弃基地内部/洞穴地面/洞穴沙地、
     失落之河交汇处地面/湖底、失落之河走廊地面/湖底。
-- 解锁链路：扫描 3 个 `TechPistolFragment` → 解锁 `TechPistolFragment` → 解锁 `TechPistol` 蓝图。
+- 解锁链路：
+  - 扫描 3 个 `TechPistolFragment` → 解锁 `TechPistolFragment` → 解锁 `TechPistol` 蓝图（原有路径保留）。
+  - 解锁原版工作台（`TechType.Workbench`）时一并解锁 `TechPistol` 蓝图（Nautilus 分析表条目，合并进原版工作台条目、不覆盖原有解锁）。
+  - 已解锁工作台但尚未解锁 `TechPistol` 的老存档：读档时由 `PDAScanner.Deserialize` 后缀静默补解锁 `TechPistol` 蓝图，并记一条 `LogInfo`；未解锁工作台的老存档不会被提前解锁。
 - 制作：**制造机（Fabricator）→ 个人（Personal）→ 工具（Tools）**，耗时 5 秒，产出 1 个：
   - 钛锭（`TitaniumIngot`）× 1
   - 润滑剂（`Lubricant`）× 1
@@ -140,14 +143,15 @@ private bool PowerCheck => energyMixin.charge > 0f || !GameModeUtils.RequiresPow
 
 - `Harmony.CreateAndPatchAll` 包进 `try/catch`，失败只记错误日志，原版逻辑继续。
 - 4 个 `SubRoot` / `Vehicle` 缩放同步补丁加 `Player.main` / `Utils.GetEntityRoot` 判空。
-- **上游没有版本检测与刷屏日志**（反编译只找到一行 `Logger.LogInfo("TechPistol loaded")`）；本版保留这一行简洁加载日志，未新增任何调试日志。
+- **上游没有版本检测与刷屏日志**（反编译只找到一行 `Logger.LogInfo("TechPistol loaded")`）；本版保留这一行简洁加载日志，仅在老存档补解锁时额外记一条 `LogInfo`，未新增调试日志。
 - 移除了 3 个从未使用的 `Shader.PropertyToID` 死字段（`PistolPrefab` / `PistolFragmentPrefab`）以及 2 个未使用的 `*CompatibleTech` 属性实现（改为 `GameAccess`）。
 
 ## 与上游 2.0.0.1 的差异
 
 | 类别 | 上游 | 本版 |
 |---|---|---|
-| 基线 | 成品 DLL v2.0.0.1 | 同名程序集 `TechPistol.dll`、同 GUID `TechPistol`、同版本 `2.0.0.1`、同依赖 `com.snmodding.nautilus 1.0.0.47` |
+| 基线 | 成品 DLL v2.0.0.1 | 同名程序集 `TechPistol.dll`、同 GUID `TechPistol`、同依赖 `com.snmodding.nautilus 1.0.0.47`；上游基线 `2.0.0.1`，本版 `2.0.0.2` |
+| 解锁方式 | 仅扫描 3 个碎片解锁 | 保留碎片扫描解锁；新增解锁工作台（`TechType.Workbench`）时同时解锁 `TechPistol`；已解锁工作台的老存档读档时静默补解锁（`PDAScanner.Deserialize` 后缀） |
 | 能源判定 | `!IsCheatActive(NoEnergy)` 反转，生存白嫖 / 创造拦截 | 5 处统一 `RequiresPower()`，正常消耗电量、创造模式免费 |
 | 配置默认值 | `LaserDamage` 字段 1f、特性 DefaultValue 2f | 特性同步为 1f |
 | 空引用 | 音效异步加载未完成即 `Play/StartEvent`；粒子/ChildObjectIdentifier 未判空 | 判空保护 |
@@ -164,4 +168,4 @@ private bool PowerCheck => energyMixin.charge > 0f || !GameModeUtils.RequiresPow
 
 - `src/TechPistol/`：源码、`TechPistol.csproj`、`language/`（`Chinese (Simplified).json`、`English.json`）
 - `work/`：`package.py`；`original/` 为上游原包解压（DLL + 2 MB bundle，不入库）；`decompiled/` 为反编译产物（不入库）
-- `release/科技手枪_Nautilus_v2.0.0.1.zip`：打包成品
+- `release/科技手枪_Nautilus_v2.0.0.2.zip`：打包成品

@@ -54,6 +54,20 @@ public class Main : BaseUnityPlugin
 
         try
         {
+            // Also unlock the TechPistol blueprint when the vanilla Workbench is unlocked.
+            TechType pistolTechType = Pistol.Info.TechType;
+            if (pistolTechType != TechType.None)
+            {
+                KnownTechHandler.SetAnalysisTechEntry(TechType.Workbench, new[] { pistolTechType });
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning("Could not bind TechPistol unlock to Workbench: " + ex.Message);
+        }
+
+        try
+        {
             Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), "TechPistol");
         }
         catch (Exception ex)

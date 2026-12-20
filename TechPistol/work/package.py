@@ -10,7 +10,7 @@ OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 ORIGINAL_ASSETS = SERIES / "work" / "original" / "plugins" / "TechPistol" / "Assets"
 
-VERSION = "2.0.0.1"
+VERSION = "2.0.0.2"
 PLUGIN = "TechPistol"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"科技手枪_Nautilus_v{VERSION}.zip"
