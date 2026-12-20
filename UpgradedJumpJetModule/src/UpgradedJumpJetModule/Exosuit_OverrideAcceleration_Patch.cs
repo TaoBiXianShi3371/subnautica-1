@@ -44,7 +44,10 @@ internal static class Exosuit_OverrideAcceleration_Patch
 		int count = exosuit.modules.GetCount(UpgradedJetsModule.techType);
 		if (count > 0)
 		{
-			return Main_Plugin.UpgradedJetAcceleration.Value * count;
+			// 1 module = configured value, each extra module adds +20% of it (6 modules = 2x).
+			// multiplier = 1 + 0.2 * (count - 1)
+			float multiplier = 1f + 0.2f * (count - 1);
+			return Main_Plugin.UpgradedJetAcceleration.Value * multiplier;
 		}
 		if (exosuit.modules.GetCount(TechType.ExosuitJetUpgradeModule) > 0)
 		{

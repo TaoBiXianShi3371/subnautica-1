@@ -1,13 +1,13 @@
 {
   "UpgradedJumpJetModule": "强化海虾号喷气模块",
-  "Tooltip_UpgradedJumpJetModule": "装备此升级模块后，你可以跳得更高更远，喷气能量槽容量也更大！效果可叠加：装 N 个模块即获得 N 倍效果（1 个 = 配置数值，2 个 = 2 倍，3 个 = 3 倍）。",
+  "Tooltip_UpgradedJumpJetModule": "装备此升级模块后，你可以跳得更高更远，喷气能量槽容量也更大！效果可叠加：1 个 = 配置数值，每多装 1 个 +20%，6 个 = 2 倍配置数值（倍率 = 1 + 0.2 × (模块数 − 1)）。",
   "Upgraded Jump Jet Mod Options": "强化喷气背包模块选项",
   "Jet force": "喷气推力",
   "Prawn acceleration": "海虾号空中加速度",
   "Jump force": "跳跃力",
   "Jet capacity": "喷气容量",
-  "How much force each module gives while holding the jump button (stacks: total = value x module count)": "按住跳跃键时每个模块提供的推力（可叠加：总效果 = 数值 × 模块数量）。",
-  "How much acceleration each module gives in the air (stacks: total = value x module count)": "在空中时每个模块提供的加速度（可叠加：总效果 = 数值 × 模块数量）。",
-  "How much jump force each module gives when pushing off the ground (stacks: total = value x module count)": "从地面起跳时每个模块提供的推力（可叠加：总效果 = 数值 × 模块数量）。",
-  "How much jet energy capacity each module gives (stacks: total = value x module count; 1 = vanilla capacity)": "每个模块提供的喷气能量槽容量倍率（可叠加：总容量 = 数值 × 模块数量；1 = 原版容量）。"
+  "How much force each module gives while holding the jump button (stacks: 1 module = value, each extra module adds +20%, 6 modules = 2x value)": "按住跳跃键时每个模块提供的推力（可叠加：1 个 = 数值，每多装 1 个 +20%，6 个 = 2 倍数值）。",
+  "How much acceleration each module gives in the air (stacks: 1 module = value, each extra module adds +20%, 6 modules = 2x value)": "在空中时每个模块提供的加速度（可叠加：1 个 = 数值，每多装 1 个 +20%，6 个 = 2 倍数值）。",
+  "How much jump force each module gives when pushing off the ground (stacks: 1 module = value, each extra module adds +20%, 6 modules = 2x value)": "从地面起跳时每个模块提供的推力（可叠加：1 个 = 数值，每多装 1 个 +20%，6 个 = 2 倍数值）。",
+  "How much jet energy capacity each module gives (stacks: 1 module = value, each extra module adds +20%, 6 modules = 2x value; 1 = vanilla capacity)": "每个模块提供的喷气能量槽容量倍率（可叠加：1 个 = 数值，每多装 1 个 +20%，6 个 = 2 倍数值；1 = 原版容量）。"
 }

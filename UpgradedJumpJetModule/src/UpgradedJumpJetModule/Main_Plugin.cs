@@ -7,7 +7,7 @@ using HarmonyLib;
 
 namespace UpgradedJumpJetModule;
 
-[BepInPlugin("Indigocoder.UpgradedJumpJetModule", "Upgraded Jump Jet Module", "1.1.6")]
+[BepInPlugin("Indigocoder.UpgradedJumpJetModule", "Upgraded Jump Jet Module", "1.1.7")]
 [BepInDependency("com.snmodding.nautilus")]
 [BepInProcess("Subnautica.exe")]
 public class Main_Plugin : BaseUnityPlugin
@@ -29,16 +29,16 @@ public class Main_Plugin : BaseUnityPlugin
 		logger = Logger;
 
 		UpgradedJetForce = Config.Bind<float>("Upgraded Jump Jet Module", "Jet force", 10f,
-			new ConfigDescription("How much force each module gives while holding the jump button (stacks: total = value x module count)",
+			new ConfigDescription("How much force each module gives while holding the jump button (stacks: 1 module = value, each extra module adds +20%, 6 modules = 2x value)",
 				new AcceptableValueRange<float>(8f, 20f)));
 		UpgradedJetAcceleration = Config.Bind<float>("Upgraded Jump Jet Module", "Prawn acceleration", 0.5f,
-			new ConfigDescription("How much acceleration each module gives in the air (stacks: total = value x module count)",
+			new ConfigDescription("How much acceleration each module gives in the air (stacks: 1 module = value, each extra module adds +20%, 6 modules = 2x value)",
 				new AcceptableValueRange<float>(0.3f, 2f)));
 		UpgradedJumpForce = Config.Bind<float>("Upgraded Jump Jet Module", "Jump force", 10f,
-			new ConfigDescription("How much jump force each module gives when pushing off the ground (stacks: total = value x module count)",
+			new ConfigDescription("How much jump force each module gives when pushing off the ground (stacks: 1 module = value, each extra module adds +20%, 6 modules = 2x value)",
 				new AcceptableValueRange<float>(5f, 20f)));
 		UpgradedJetCapacity = Config.Bind<float>("Upgraded Jump Jet Module", "Jet capacity", 2f,
-			new ConfigDescription("How much jet energy capacity each module gives (stacks: total = value x module count; 1 = vanilla capacity)",
+			new ConfigDescription("How much jet energy capacity each module gives (stacks: 1 module = value, each extra module adds +20%, 6 modules = 2x value; 1 = vanilla capacity)",
 				new AcceptableValueRange<float>(1f, 5f)));
 
 		Localization.Register();
@@ -47,7 +47,7 @@ public class Main_Plugin : BaseUnityPlugin
 
 		ApplyHarmonyPatches();
 
-		Logger.LogInfo("Upgraded Jump Jet Module 1.1.6 loaded.");
+		Logger.LogInfo("Upgraded Jump Jet Module 1.1.7 loaded.");
 	}
 
 	/// <summary>

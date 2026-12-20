@@ -1,7 +1,7 @@
 # UpgradedJumpJetModule（强化喷气背包模块）
 
-为海虾号新增一个强化版喷气背包升级模块，装备后可在空中 / 水面持续喷气并获得更高的推力、跳跃力与空中加速度，同时**扩大海虾号喷气能量槽的容量**；四项数值均可在 Mods 选项里调节，**效果按模块数量线性叠加（N 个模块 = N 倍配置值）**。
-英文名 **Upgraded Jump Jet Module**，作者 **Indigocoder**，版本 **1.1.6**，插件 GUID `Indigocoder.UpgradedJumpJetModule`。
+为海虾号新增一个强化版喷气背包升级模块，装备后可在空中 / 水面持续喷气并获得更高的推力、跳跃力与空中加速度，同时**扩大海虾号喷气能量槽的容量**；四项数值均可在 Mods 选项里调节，**效果按模块数量叠加：1 个 = 配置值，每多装 1 个 +20%，6 个 = 2 倍配置值**。
+英文名 **Upgraded Jump Jet Module**，作者 **Indigocoder**，版本 **1.1.7**，插件 GUID `Indigocoder.UpgradedJumpJetModule`。
 
 > 来源：反编译自 `Upgraded Jump Jet Module 1.1.4-1316-1-1-4-1755461046.zip` 内的
 > `UpgradedJumpJetModule.dll`（BepInEx + Harmony + Nautilus 模组），按真实游戏程序集重新编译。
@@ -26,21 +26,22 @@ BepInEx/plugins/UpgradedJumpJetModule/
 
 ## 使用方式与参数
 
-- **物品**：新增 TechType `UpgradedJumpJetModule`（ClassID 同 TechType，显示名“Upgraded Prawn jump jet module” / 中文“强化海虾号喷气模块”，tooltip“With this upgrade module you can jump even more and your jet tank holds more energy! Effects stack: N modules = N times the effect (1 module = configured value, 2 = 2x, 3 = 3x).” / “装备此升级模块后，你可以跳得更高更远，喷气能量槽容量也更大！效果可叠加：装 N 个模块即获得 N 倍效果（1 个 = 配置数值，2 个 = 2 倍，3 个 = 3 倍）。”）。
+- **物品**：新增 TechType `UpgradedJumpJetModule`（ClassID 同 TechType，显示名“Upgraded Prawn jump jet module” / 中文“强化海虾号喷气模块”，tooltip“With this upgrade module you can jump even more and your jet tank holds more energy! Effects stack: 1 module = the configured value, each extra module adds +20%, 6 modules = 2x the configured value (multiplier = 1 + 0.2 x (module count - 1)).” / “装备此升级模块后，你可以跳得更高更远，喷气能量槽容量也更大！效果可叠加：1 个 = 配置数值，每多装 1 个 +20%，6 个 = 2 倍配置数值（倍率 = 1 + 0.2 × (模块数 − 1)）。”）。
 - **装备类型**：`EquipmentType.ExosuitModule`（海虾号升级槽），`QuickSlotType.Passive`；预制体克隆自原版 `ExosuitJetUpgradeModule`（喷气背包升级模块），背景类型 `CraftData.BackgroundType.Normal`，图标 `Assets/upgradedJumpJets.png`。
-- **效果**（按背包中本模块数量 `count = modules.GetCount(UpgradedJetsModule.techType)` 叠加：`生效值 = 配置值 × count`；`count == 1` 时单项逻辑与旧版 1.1.4 一致（但 1.1.4 不叠加）；`count == 0` 时回退原版逻辑——有原版 `ExosuitJetUpgradeModule` 用原版升级值，否则用原版基础值；原版喷气模块与本模块同时存在时，本模块 `count > 0` 优先）：
+- **效果**（按背包中本模块数量 `count = modules.GetCount(UpgradedJetsModule.techType)` 叠加：`生效值 = 配置值 × 倍率`，`倍率 = 1 + 0.2 × (count − 1)`（`count ≥ 1`，等价 `0.8 + 0.2 × count`；1→1.0×，2→1.2×，3→1.4×，4→1.6×，5→1.8×，6→2.0×）；`count == 0` 时回退原版逻辑——有原版 `ExosuitJetUpgradeModule` 用原版升级值，否则用原版基础值；原版喷气模块与本模块同时存在时，本模块 `count > 0` 优先）：
 
-| 项 | 本模块配置值（每个模块） | 默认 1 / 2 / 3 个模块 | 原版数值（升级后 / 未升级） | 作用 |
+| 项 | 本模块配置值（每个模块） | 默认 1 / 2 / 3 / 4 / 5 / 6 个模块 | 原版数值（升级后 / 未升级） | 作用 |
 |---|---|---|---|---|
-| 喷气推力（`Jet force`） | **10** | 10 / 20 / 30 | 8.5 / 6.5 | 按住跳跃键时的持续上升加速度（`Exosuit.FixedUpdate`） |
-| 海虾号空中加速度（`Prawn acceleration`） | **0.5** | 0.5 / 1.0 / 1.5 | 0.3 / 0.22 | 离地时水平推进加速度乘数（`Exosuit.OverrideAcceleration`） |
-| 跳跃力（`Jump force`） | **10** | 10 / 20 / 30 | 7 / 5 | 起跳瞬间的垂直速度冲量（`Exosuit.ApplyJumpForce`） |
-| 喷气能量槽容量（`Jet capacity`） | **2.0** | 2× / 4× / 6× | 1× / 1×（原版无容量升级） | 喷气能量槽总容量倍率（`Exosuit.Update` 的 `thrustPower` 消耗 / 回充 + HUD 比例） |
+| 喷气推力（`Jet force`） | **10** | 10 / 12 / 14 / 16 / 18 / 20 | 8.5 / 6.5 | 按住跳跃键时的持续上升加速度（`Exosuit.FixedUpdate`） |
+| 海虾号空中加速度（`Prawn acceleration`） | **0.5** | 0.5 / 0.6 / 0.7 / 0.8 / 0.9 / 1.0 | 0.3 / 0.22 | 离地时水平推进加速度乘数（`Exosuit.OverrideAcceleration`） |
+| 跳跃力（`Jump force`） | **10** | 10 / 12 / 14 / 16 / 18 / 20 | 7 / 5 | 起跳瞬间的垂直速度冲量（`Exosuit.ApplyJumpForce`） |
+| 喷气能量槽容量（`Jet capacity`） | **2.0** | 2.0× / 2.4× / 2.8× / 3.2× / 3.6× / 4.0× | 1× / 1×（原版无容量升级） | 喷气能量槽总容量倍率（`Exosuit.Update` 的 `thrustPower` 消耗 / 回充 + HUD 比例） |
 
-> 叠加公式：`生效值 = 配置值 × count`（float × int 后按 float 使用）。四项数值各自独立按同一规则叠加，
-> 配置滑块仍只调“每个模块”的基准值，改变滑块后所有已装模块的生效值立即按 `× count` 重算。
-> 例（默认配置）：1 个模块 = Jet force 10 / Prawn acceleration 0.5 / Jump force 10 / Jet capacity 2×；
-> 2 个模块 = 20 / 1.0 / 20 / 4×；3 个模块 = 30 / 1.5 / 30 / 6×。仅作用于实际持有本模块的海虾号。
+> 叠加公式：`生效值 = 配置值 × (1 + 0.2 × (count − 1))`（float × int 后按 float 使用）。四项数值各自独立按同一规则叠加，
+> 配置滑块仍只调“每个模块”的基准值（即 1 个模块时的数值），改变滑块后所有已装模块的生效值立即按当前倍率重算。
+> 例（默认配置）：1 个模块 = Jet force 10 / Prawn acceleration 0.5 / Jump force 10 / Jet capacity 2.0×；
+> 2 个 = 12 / 0.6 / 12 / 2.4×；3 个 = 14 / 0.7 / 14 / 2.8×；4 个 = 16 / 0.8 / 16 / 3.2×；
+> 5 个 = 18 / 0.9 / 18 / 3.6×；6 个 = 20 / 1.0 / 20 / 4.0×。仅作用于实际持有本模块的海虾号。
 
 - 装备后 `Exosuit.IsUnderwater()` 视为恒为 `true`，因此在水面以上 / 陆地上也能喷气；离开水体（超过水面 +2 米或 `precursorOutOfWater`）且喷气激活时基础耗能系数 `thrustConsumption` 为 **0.35**，在水中或其他情况为原版 **0.09**；实际写入的系数再除以容量倍率（见下）。
 - **解锁条件**：前置 TechType 为 `TechType.Exosuit`（海虾号蓝图）。解锁海虾号蓝图时一并解锁本模块蓝图；老存档若已解锁海虾号，读档时自动补齐（见下）。
@@ -73,33 +74,39 @@ BepInEx/plugins/UpgradedJumpJetModule/
 
 1.1.6 修复：替换时用 `new CodeInstruction(matcher.Instruction) { opcode = OpCodes.Ldarg_0, operand = null }` 保留原指令的 `labels` / `blocks`（并把遗留的 float operand 清空）；同时 `Awake` 改为**按类型逐个** `CreateClassProcessor(type).Patch()` + 各自 `try/catch`，单个补丁失败不再拖垮其它补丁，并在日志汇总 `Harmony patches applied: N/N.`。
 
-### 修复后的数值对照（默认配置）
+### 修复后的数值对照（默认配置，按 1.1.7 叠加曲线）
 
 | 状态 | Jump force（起跳速度冲量） | Jet force（持续推力） | Prawn acceleration（空中乘数） | Jet capacity（喷气槽容量） |
 |---|---|---|---|---|
 | 无模块、无原版升级 | 5 | 6.5 | 0.22 | 1× |
 | 仅原版 `ExosuitJetUpgradeModule` | 7 | 8.5 | 0.3 | 1× |
-| 本模块 ×1 | 10 | 10 | 0.5 | 2× |
-| 本模块 ×2 | 20 | 20 | 1.0 | 4× |
-| 本模块 ×3 | 30 | 30 | 1.5 | 6× |
+| 本模块 ×1 | 10 | 10 | 0.5 | 2.0× |
+| 本模块 ×2 | 12 | 12 | 0.6 | 2.4× |
+| 本模块 ×3 | 14 | 14 | 0.7 | 2.8× |
+| 本模块 ×4 | 16 | 16 | 0.8 | 3.2× |
+| 本模块 ×5 | 18 | 18 | 0.9 | 3.6× |
+| 本模块 ×6 | 20 | 20 | 1.0 | 4.0× |
 
-与原版升级模块相比：默认 1 个本模块的 Jump force 是 7→10（约 1.43 倍）、Jet force 是 8.5→10（约 1.18 倍）、Prawn acceleration 是 0.3→0.5（约 1.67 倍）、容量是 1×→2×；再按 `× 模块数` 叠加。注意 1.1.5 的 tooltip / 选项里“1 个 = 当前数值”已不够准确：默认配置下 1 个模块的数值是每模块配置值（对原版基础值 / 升级值均有提升，不是“等于原版”）。
+与原版升级模块相比：默认 1 个本模块的 Jump force 是 7→10（约 1.43 倍）、Jet force 是 8.5→10（约 1.18 倍）、Prawn acceleration 是 0.3→0.5（约 1.67 倍）、容量是 1×→2×；之后每多装 1 个 +20%（6 个 = 2 倍）。默认配置下 1 个模块的数值就是每模块配置值（对原版基础值 / 升级值均有提升，不是“等于原版”）。
 
 ## 喷气能量槽容量（1.1.6 新增）
 
 - **上游 / 1.1.5 情况**：1.1.4 原包（`work/original/UpgradedJumpJetModule/UpgradedJumpJetModule.dll`）与 1.1.5 重建版都**没有**任何容量相关逻辑；`Exosuit` 的 `thrustPower` 是原版 `0..1` 的归一化喷气量，`Update` 里 `thrustConsumption` 只改 0.09 / 0.35，没有容量上限字段。因此按用户预期在 1.1.6 新增此能力。
-- **设计**：`thrustPower` 继续表示“喷气槽剩余比例 0..1”（HUD 的 `uGUI_ExosuitHUD` 直接把 `GetHUDValues` 的 `thrust = thrustPower` 写入 `_Amount`，必须是 0..1）。容量倍率 `capacity = UpgradedJetCapacity.Value × count`（`count > 0`；无本模块时 = 1，完全走原版 0.09 / 0.35 消耗）。把 `Exosuit.Update` 使用的 `thrustConsumption` 除以 `capacity`：
+- **设计**：`thrustPower` 继续表示“喷气槽剩余比例 0..1”（HUD 的 `uGUI_ExosuitHUD` 直接把 `GetHUDValues` 的 `thrust = thrustPower` 写入 `_Amount`，必须是 0..1）。容量倍率 `capacity = UpgradedJetCapacity.Value × (1 + 0.2 × (count − 1))`（`count > 0`；无本模块时 = 1，完全走原版 0.09 / 0.35 消耗）。把 `Exosuit.Update` 使用的 `thrustConsumption` 除以 `capacity`：
   - 消耗：`thrustPower -= dt * (基础消耗 / capacity)` → 满槽可喷时间 = `capacity / 基础消耗`（线性 × capacity）；
   - 回充：`num = dt * (基础消耗 / capacity) * (0.7 水下 / 4 着地)` → 单位能量的回充速率不变，空槽回满时间 = `capacity × 原版`；
   - `FixedUpdate` 的 `0.8f + thrustPower * 0.2f`、`thrustPower > 0`、HUD 比例全部天然保持 0..1 原版语义，无需新 Transpiler / 不改 HUD 显示范围。
-- **默认数值**（`Jet capacity = 2.0` 每模块）：
+- **默认数值**（`Jet capacity = 2.0` 每模块，按 `1 + 0.2 × (count − 1)` 叠加）：
 
 | 模块数 | capacity | 水中实际消耗系数 | 空中实际消耗系数 | 水中满槽喷射 | 空中满槽喷射 | 水中空槽回满 | 着地空槽回满 |
 |---|---|---|---|---|---|---|---|
 | 0（或仅原版升级） | 1× | 0.09 | 0.35 | 11.1 s | 2.86 s | 15.9 s | 2.78 s |
-| 1 | 2× | 0.045 | 0.175 | 22.2 s | 5.71 s | 31.7 s | 5.56 s |
-| 2 | 4× | 0.0225 | 0.0875 | 44.4 s | 11.4 s | 63.5 s | 11.1 s |
-| 3 | 6× | 0.015 | 0.0583 | 66.7 s | 17.1 s | 95.2 s | 16.7 s |
+| 1 | 2.0× | 0.045 | 0.175 | 22.2 s | 5.71 s | 31.7 s | 5.56 s |
+| 2 | 2.4× | 0.0375 | 0.146 | 26.7 s | 6.86 s | 38.1 s | 6.67 s |
+| 3 | 2.8× | 0.0321 | 0.125 | 31.1 s | 8.00 s | 44.4 s | 7.78 s |
+| 4 | 3.2× | 0.0281 | 0.109 | 35.6 s | 9.14 s | 50.8 s | 8.89 s |
+| 5 | 3.6× | 0.025 | 0.0972 | 40.0 s | 10.3 s | 57.1 s | 10.0 s |
+| 6 | 4.0× | 0.0225 | 0.0875 | 44.4 s | 11.4 s | 63.5 s | 11.1 s |
 
   （`thrustConsumption` 的 0.35 仅在离开水体且喷气激活时使用；容量与 `thrustConsumption` 的缩放都在现有 `Exosuit_Update_Patch` 前缀里完成，模块卸下 / 换数量后下一帧自动按新 `count` 重算，无残留状态。）
 
@@ -109,13 +116,13 @@ BepInEx/plugins/UpgradedJumpJetModule/
 
 | cfg 键 / 中文标签 | 范围 | 默认（每个模块） | 步长 | 说明 |
 |---|---|---|---|---|
-| `Jet force` / 喷气推力 | 8 – 20 | 10 | 1 | 按住跳跃键时每个模块提供的推力；总效果 = 数值 × 模块数量 |
-| `Prawn acceleration` / 海虾号空中加速度 | 0.3 – 2 | 0.5 | 0.1 | 在空中时每个模块提供的加速度；总效果 = 数值 × 模块数量 |
-| `Jump force` / 跳跃力 | 5 – 20 | 10 | 1 | 从地面起跳时每个模块提供的推力；总效果 = 数值 × 模块数量 |
-| `Jet capacity` / 喷气容量 | 1 – 5 | 2.0 | 0.5 | 每个模块提供的喷气能量槽容量倍率；总容量 = 数值 × 模块数量（1 = 原版容量） |
+| `Jet force` / 喷气推力 | 8 – 20 | 10 | 1 | 按住跳跃键时每个模块提供的推力；1 个 = 数值，每多装 1 个 +20%，6 个 = 2 倍数值 |
+| `Prawn acceleration` / 海虾号空中加速度 | 0.3 – 2 | 0.5 | 0.1 | 在空中时每个模块提供的加速度；1 个 = 数值，每多装 1 个 +20%，6 个 = 2 倍数值 |
+| `Jump force` / 跳跃力 | 5 – 20 | 10 | 1 | 从地面起跳时每个模块提供的推力；1 个 = 数值，每多装 1 个 +20%，6 个 = 2 倍数值 |
+| `Jet capacity` / 喷气容量 | 1 – 5 | 2.0 | 0.5 | 每个模块提供的喷气能量槽容量倍率；1 个 = 数值，每多装 1 个 +20%，6 个 = 2 倍数值（1 = 原版容量） |
 
-- 配置项描述（tooltip）同步注明叠加规则：`... (stacks: total = value x module count)` / 中文“···（可叠加：总效果 = 数值 × 模块数量）。”；容量描述为 `How much jet energy capacity each module gives (stacks: total = value x module count; 1 = vanilla capacity)` / “每个模块提供的喷气能量槽容量倍率（可叠加：总容量 = 数值 × 模块数量；1 = 原版容量）。”
-- 配置在运行时每次读取 `ConfigEntry.Value`，拖动滑块后立即生效（容量在下一帧 `Update` 生效），无需重启；生效值再乘以当前模块数量 `count`。
+- 配置项描述（tooltip）同步注明叠加规则：`... (stacks: 1 module = value, each extra module adds +20%, 6 modules = 2x value)` / 中文“···（可叠加：1 个 = 数值，每多装 1 个 +20%，6 个 = 2 倍数值）。”；容量描述为 `How much jet energy capacity each module gives (stacks: 1 module = value, each extra module adds +20%, 6 modules = 2x value; 1 = vanilla capacity)` / “每个模块提供的喷气能量槽容量倍率（可叠加：1 个 = 数值，每多装 1 个 +20%，6 个 = 2 倍数值；1 = 原版容量）。”
+- 配置在运行时每次读取 `ConfigEntry.Value`，拖动滑块后立即生效（容量在下一帧 `Update` 生效），无需重启；生效值再乘以当前倍率 `1 + 0.2 × (count − 1)`。
 - 中文标签 / 提示由 `language/Chinese (Simplified).json` + Harmony 本地化补丁提供；`English.json` 仅作键表，**不注册**进 Nautilus 的 English 行。
 
 ## 修掉的 bug / 清理
@@ -138,7 +145,7 @@ BepInEx/plugins/UpgradedJumpJetModule/
 
 ### 3. 卸下模块后 `thrustConsumption` 残留 0.35
 - 现象：在空中喷气时卸下本模块，`Update` 前缀直接 `return`，`thrustConsumption` 停在 0.35（原版 0.09），此后无模块也按 4 倍速度耗能。
-- 修法：模块数量为 0 时把 `thrustConsumption` 复位为原版 0.09（1.1.6 起有模块时同时按 `Jet capacity × count` 缩放）。
+- 修法：模块数量为 0 时把 `thrustConsumption` 复位为原版 0.09（1.1.6 起有模块时同时按 `Jet capacity × (1 + 0.2 × (count − 1))` 缩放）。
 
 ### 4. 老存档看不到蓝图
 - 现象：已解锁海虾号（`TechType.Exosuit`）的老存档装模组后，工作台没有本模块蓝图。
@@ -157,17 +164,17 @@ BepInEx/plugins/UpgradedJumpJetModule/
 - 添加 `[BepInDependency("com.snmodding.nautilus")]` 与 `[BepInProcess("Subnautica.exe")]`（上游只有 `BepInPlugin`，加载顺序无保证）。
 
 ### 7. 日志与死代码清理
-- 删除刷屏 / 调试日志：`OnUpgradeModuleChange` 每次模块变化都打的 `"Jump jets upgraded = ..."`、注册时的 `"Registering module"` 两条 `LogInfo` 全部移除；保留启动日志 `"Upgraded Jump Jet Module 1.1.6 loaded."`、补丁应用摘要（`Harmony patches applied: N/N.`，失败时 `Harmony patch failed for <Type>` + 警告汇总），以及 Mods 选项文本首次加载时的一条 `Loaded Chinese (Simplified) options text (N entries)`。
+- 删除刷屏 / 调试日志：`OnUpgradeModuleChange` 每次模块变化都打的 `"Jump jets upgraded = ..."`、注册时的 `"Registering module"` 两条 `LogInfo` 全部移除；保留启动日志 `"Upgraded Jump Jet Module 1.1.7 loaded."`、补丁应用摘要（`Harmony patches applied: N/N.`，失败时 `Harmony patch failed for <Type>` + 警告汇总），以及 Mods 选项文本首次加载时的一条 `Loaded Chinese (Simplified) options text (N entries)`。
 - 上游没有版本检测 / 联网检查逻辑。
 - 删除从未赋值的 `Main_Plugin.TabsNeeded` 及 `if (TabsNeeded)` 死分支（恒为 false；若为 true 会重复调用 `SetRecipe` 产生重复 Gadget）。
 
 ### 8. 简体中文本地化
 - 新增 `language/English.json`（键表，不注册进 Nautilus English）与 `language/Chinese (Simplified).json`（物品名、tooltip、Mods 菜单标题、四个滑块标签与 tooltip）。C# 源码中无中文字符串；两份 JSON 键集合一致。
 
-### 9. 1.1.5：效果按模块数量叠加（用户需求）
+### 9. 1.1.5：效果按模块数量叠加（用户需求；1.1.7 起倍率曲线已调整，见 §11）
 - 旧版：`GetJumpForce` / `GetJetForce` / `GetAccelerationForce` 只判断 `GetCount(UpgradedJetsModule.techType) > 0`，装多个模块仍只返回一份配置值；tooltip 写着 `Effects do not stack` / “效果不叠加”。
 - 新版：三项均改为 `int count = exosuit.modules.GetCount(UpgradedJetsModule.techType); return 配置值 * count;`（`count > 0` 分支内），即 `生效值 = 配置值 × count`；`count == 0` 时原版分支不变（有原版升级模块 = 升级值，否则基础值）。`count == 1` 时数值与 1.1.4 完全一致。
-- 默认配置示例（`Jet force = 10`、`Prawn acceleration = 0.5`、`Jump force = 10`）：1 个模块 = 10 / 0.5 / 10；2 个 = 20 / 1.0 / 20；3 个 = 30 / 1.5 / 30。
+- 默认配置示例（`Jet force = 10`、`Prawn acceleration = 0.5`、`Jump force = 10`）：1 个模块 = 10 / 0.5 / 10；2 个 = 20 / 1.0 / 20；3 个 = 30 / 1.5 / 30。（1.1.7 起改为 1 个 = 10 / 0.5 / 10，每多 1 个 +20%，6 个 = 20 / 1.0 / 20。）
 - 同步更新物品 tooltip（中英）、三个配置项 Description 与中英语言文件、README 数值与说明。
 
 ### 10. 1.1.6：修复 Harmony `IL Compile Error`（三个 Transpiler 丢 label，全部补丁失效）+ 新增喷气能量槽容量
@@ -194,17 +201,31 @@ BepInEx/plugins/UpgradedJumpJetModule/
   matcher.SetInstructionAndAdvance(replacement).Insert(new CodeInstruction(OpCodes.Call, ...));
   ```
   并把 `Main_Plugin.Awake` 从 `harmony.PatchAll()` 改为按类型逐个 `CreateClassProcessor(type).Patch()` + 每类 `try/catch`（失败只记录该类型错误），最后汇总 `Harmony patches applied: N/N.`。
-- 新增容量：见上面「喷气能量槽容量（1.1.6 新增）」一节；`Exosuit_Update_Patch` 前缀在原有 0.09 / 0.35 基础上除以 `Jet capacity × count`，不新增 Transpiler，避免再次引入 IL 改写风险。
+- 新增容量：见上面「喷气能量槽容量（1.1.6 新增）」一节；`Exosuit_Update_Patch` 前缀在原有 0.09 / 0.35 基础上除以 `Jet capacity × count`（1.1.7 起改为除以 `Jet capacity × (1 + 0.2 × (count − 1))`），不新增 Transpiler，避免再次引入 IL 改写风险。
 - 物品 tooltip、四个配置项描述 / 滑块标签与中英语言文件、README 同步更新；版本号 1.1.5 → 1.1.6。
+
+### 11. 1.1.7：调整叠加曲线——每多装 1 个 +20%，6 个 = 2 倍（用户需求）
+- 需求：装 6 个模块时，参数达到“原来”（单个模块时的配置值 / 基准值）的 2 倍；1 个模块的数值保持不变。
+- 计算：1 个 = 1.0×；到 6 个要 2.0×，还差 1.0×，分给第 2~6 个共 5 次 → 每多装 1 个 +20%（0.2×）。
+  - 公式：`倍率 = 1 + 0.2 × (count − 1)`（`count ≥ 1`，等价 `0.8 + 0.2 × count`）；`生效值 = 配置值 × 倍率`。
+  - 验证：count 1→1.0×，2→1.2×，3→1.4×，4→1.6×，5→1.8×，6→2.0×。
+- 实现（只改数值计算，**未动 Transpiler 结构**，1.1.6 的 label 复制修复原样保留）：
+  - `Exosuit_ApplyJumpForce_Patch.GetJumpForce`：`UpgradedJumpForce.Value * (1f + 0.2f * (count - 1))`
+  - `Exosuit_FixedUpdate_Patch.GetJetForce`：`UpgradedJetForce.Value * (1f + 0.2f * (count - 1))`
+  - `Exosuit_OverrideAcceleration_Patch.GetAccelerationForce`：`UpgradedJetAcceleration.Value * (1f + 0.2f * (count - 1))`
+  - `Exosuit_Update_Patch`：`capacity = UpgradedJetCapacity.Value * (1f + 0.2f * (count - 1))`（随后仍 `if (capacity > 1f) consumption /= capacity;`）
+  - `count == 0` 分支不变（原版升级值 8.5 / 7 / 0.3 或基础值 6.5 / 5 / 0.22，容量系数 1）。
+- 默认配置数值（1/2/3/4/5/6 个模块）：Jet force 10 / 12 / 14 / 16 / 18 / 20；Jump force 10 / 12 / 14 / 16 / 18 / 20；Prawn acceleration 0.5 / 0.6 / 0.7 / 0.8 / 0.9 / 1.0；Jet capacity 2.0× / 2.4× / 2.8× / 3.2× / 3.6× / 4.0×（即 6 个 = 4 倍原版消耗比）。
+- 物品 tooltip、四个配置项 Description / 选项 tooltip、中英语言文件、README 的旧说明（“N 个 = N 倍 / 总效果 = 数值 × 模块数量”）全部改为新规则；版本号 1.1.6 → 1.1.7（`Main_Plugin.cs` 的 `[BepInPlugin]`、启动日志、csproj `<Version>`、`work/package.py` 的 `VERSION`）。
 
 ## 与上游 1.1.4 的差异
 
-| 类别 | 上游 1.1.4 成品 DLL | 本版 1.1.6 |
+| 类别 | 上游 1.1.4 成品 DLL | 本版 1.1.7 |
 |---|---|---|
 | 加载依赖声明 | 仅 `[BepInPlugin]`，未声明 Nautilus 依赖 | 增加 `[BepInDependency("com.snmodding.nautilus")]`、`[BepInProcess("Subnautica.exe")]` |
 | Mods 选项回调 | 三个额外 `OnChanged` 回调接错，滑块互相覆盖加速度 | 删除多余回调，由 `ToModSliderOption` 自带写回 |
 | `jumpJetsUpgraded` | 仅添加本模块时置 true | 每次模块变化按本模块 / 原版模块数量重算 |
-| `thrustConsumption` | 无模块时早退，残留 0.35 | 无模块时复位 0.09；有模块时再除以 `Jet capacity × count` |
+| `thrustConsumption` | 无模块时早退，残留 0.35 | 无模块时复位 0.09；有模块时再除以 `Jet capacity × (1 + 0.2 × (count − 1))` |
 | 老存档蓝图 | 仅在解锁海虾号时由 AnalysisTech 发放 | 增加 `PDAScanner.Deserialize` 后缀补发 |
 | 私有成员访问 | publicized 程序集直接访问 | `AccessTools.FieldRefAccess`（`ExosuitAccess`） |
 | 枚举 | 数字强转 | 全部改为当前游戏枚举名 |
@@ -214,9 +235,9 @@ BepInEx/plugins/UpgradedJumpJetModule/
 | 死代码 | `TabsNeeded` 恒 false 分支 | 删除 |
 | 本地化 | 无语言文件 | 新增 `English.json` + `Chinese (Simplified).json` 与选项本地化 Harmony 补丁 |
 | 本地化选项 | — | 中文标签 / 提示，实时读取 cfg |
-| 多模块叠加 | `count > 0` 即返回一份配置值，多装不叠加（tooltip 写 `Effects do not stack`） | `生效值 = 配置值 × count`，1/2/3 个模块 = 1/2/3 倍；tooltip 改述叠加规则 |
-| 喷气能量槽容量 | 无（仅 `thrustConsumption` 0.09 / 0.35） | 新增 `Jet capacity`（默认 2.0 每模块，范围 1–5，步长 0.5）：`thrustPower` 保持 0..1 归一化，`thrustConsumption /= (Jet capacity × count)`，满槽喷射 / 回充时间随容量线性放大，HUD 比例不变 |
-| 版本号 | 1.1.4 | 1.1.6（中间 1.1.5 为叠加重构，因 label bug 实际未生效） |
+| 多模块叠加 | `count > 0` 即返回一份配置值，多装不叠加（tooltip 写 `Effects do not stack`） | `生效值 = 配置值 × (1 + 0.2 × (count − 1))`，1 个 = 1×、每多 1 个 +20%、6 个 = 2×；tooltip / 选项 / 语言文件改述叠加规则 |
+| 喷气能量槽容量 | 无（仅 `thrustConsumption` 0.09 / 0.35） | 新增 `Jet capacity`（默认 2.0 每模块，范围 1–5，步长 0.5）：`thrustPower` 保持 0..1 归一化，`thrustConsumption /= (Jet capacity × (1 + 0.2 × (count − 1)))`，满槽喷射 / 回充时间随容量倍率放大，HUD 比例不变 |
+| 版本号 | 1.1.4 | 1.1.7（1.1.5 叠加重构因 label bug 实际未生效；1.1.6 修复 label 并新增容量；1.1.7 调整叠加曲线为每多 1 个 +20%、6 个 = 2×） |
 
 **没动的**：物品 ClassID / TechType `UpgradedJumpJetModule`、显示名、图标、克隆模板 `ExosuitJetUpgradeModule`、装备类型 `ExosuitModule`、配方材料与数量、制作站 `Workbench` 与 5 秒制作时间、解锁前置 `TechType.Exosuit`、PDA 分组、原有三项配置的 section / key / 默认值 / 范围 / 步长、`GetJetForce` / `GetJumpForce` / `GetAccelerationForce` 的优先级逻辑（本模块 `count > 0` 优先，否则原版升级值 / 基础值）、`IsUnderwater` 只看模块数量是否 > 0（不随数量变化）且不影响原版无本模块时的行为。`thrustPower` 归一化语义与 `GetHUDValues` / `uGUI_ExosuitHUD` 未改（容量通过 `thrustConsumption` 缩放实现）。
 
@@ -241,7 +262,7 @@ DOTNET_ROOT="D:/TOOL/.NET" PATH="D:/TOOL/.NET:$PATH" DOTNET_ROLL_FORWARD=Major \
   D:/TOOL/.NET/dotnet.exe build UpgradedJumpJetModule/src/UpgradedJumpJetModule/UpgradedJumpJetModule.csproj -c Release
 ```
 
-打包（输出到 `release/强化喷气背包模块_Nautilus_v1.1.6.zip`）：
+打包（输出到 `release/强化喷气背包模块_Nautilus_v1.1.7.zip`）：
 
 ```bash
 python UpgradedJumpJetModule/work/package.py
