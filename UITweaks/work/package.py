@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "UITweaks"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 PLUGIN = "UITweaks"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"界面微调_Nautilus_v{VERSION}.zip"

@@ -17,7 +17,7 @@ public class BepInExPlugin : BaseUnityPlugin
 {
     public const string PluginGuid = "aedenthorn.DeveloperMenu";
     public const string PluginName = "DeveloperMenu";
-    public const string PluginVersion = "0.6.2";
+    public const string PluginVersion = "0.6.3";
 
     private const string SpawnTabInputName = "SpawnTabInput";
 
@@ -79,9 +79,9 @@ public class BepInExPlugin : BaseUnityPlugin
 
     public static ConfigEntry<string> spawnTabLabel;
 
-    public static ConfigEntry<GameInput.Button> toggleKey;
+    public static ConfigEntry<KeyCode> toggleKey;
 
-    public static ConfigEntry<GameInput.Button> toggleModKey;
+    public static ConfigEntry<KeyCode> toggleModKey;
 
     public static ConfigEntry<KeyCode> ingredientsModKey;
 
@@ -91,8 +91,8 @@ public class BepInExPlugin : BaseUnityPlugin
 
         modEnabled = Config.Bind("General", "Enabled", true, "Enable this mod");
         developerModeEnabled = Config.Bind("Options", "DeveloperModeEnabled", false, "Whether developer mode is enabled");
-        toggleKey = Config.Bind("Options", "ToggleKey", GameInput.Button.MoveDown, "Key to press to toggle dev menu.");
-        toggleModKey = Config.Bind("Options", "ToggleModKey", GameInput.Button.MoveUp, "Key to hold while pressing the toggle key.");
+        toggleKey = Config.Bind("Options", "ToggleKeyCode", KeyCode.LeftControl, "KeyCode name to press to toggle dev menu. Legacy ToggleKey is ignored.");
+        toggleModKey = Config.Bind("Options", "ToggleModKeyCode", KeyCode.Space, "KeyCode name to hold while pressing the toggle key. Legacy ToggleModKey is ignored.");
         ingredientsModKey = Config.Bind("Options", "IngredientsModKey", KeyCode.LeftShift, "Key to hold when pressing give button to give ingredients instead.");
         spawnTabLabel = Config.Bind("Options", "SpawnTabLabel", "Spawn", "Spawn tab label.");
 
@@ -158,7 +158,7 @@ public class BepInExPlugin : BaseUnityPlugin
                 return;
             }
 
-            if (GameInput.GetButtonHeld(toggleModKey.Value) && GameInput.GetButtonDown(toggleKey.Value))
+            if (toggleModKey != null && toggleKey != null && Input.GetKey(toggleModKey.Value) && Input.GetKeyDown(toggleKey.Value))
             {
                 developerModeEnabled.Value = !developerModeEnabled.Value;
                 Log.LogInfo(developerModeEnabled.Value ? "Developer mode enabled." : "Developer mode disabled.");

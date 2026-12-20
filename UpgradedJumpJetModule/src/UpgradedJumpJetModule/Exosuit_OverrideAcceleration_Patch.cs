@@ -28,9 +28,15 @@ internal static class Exosuit_OverrideAcceleration_Patch
 	{
 		const float baseAcceleration = 0.22f;
 		const float upgradedAcceleration = 0.3f;
-		if (exosuit.modules.GetCount(UpgradedJetsModule.techType) > 0)
+		if (exosuit == null || exosuit.modules == null)
 		{
-			return Main_Plugin.UpgradedJetAcceleration.Value;
+			return baseAcceleration;
+		}
+
+		int count = exosuit.modules.GetCount(UpgradedJetsModule.techType);
+		if (count > 0)
+		{
+			return Main_Plugin.UpgradedJetAcceleration.Value * count;
 		}
 		if (exosuit.modules.GetCount(TechType.ExosuitJetUpgradeModule) > 0)
 		{

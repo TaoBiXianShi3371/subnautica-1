@@ -99,7 +99,7 @@ namespace Common
 		// BepInEx plugin GUID of this port (upstream mod.json has no GUID)
 		public const string GUID = "com.zorgesho.uitweaks";
 		public const string Name = "UI Tweaks";
-		public const string Version = "1.1.0";
+		public const string Version = "1.1.1";
 	}
 
 	internal static class ObjectAndComponentExtensions
@@ -233,7 +233,37 @@ namespace Common
 
 	internal static class InputHelper
 	{
-		public static int getMouseWheelDir() => Math.Sign(Input.GetAxis("Mouse ScrollWheel"));
+		static bool inputSystemErrorLogged;
+
+		// Unity Input System is the game's input backend; legacy Input is still enabled (used by FPSInputModule)
+		// and serves as a fallback if InputSystem is not available for any reason.
+		public static int getMouseWheelDir()
+		{
+			float scroll = 0f;
+
+			try
+			{
+				var mouse = UnityEngine.InputSystem.Mouse.current;
+				if (mouse != null)
+					scroll = mouse.scroll.ReadValue().y;
+			}
+			catch (Exception e)
+			{
+				if (!inputSystemErrorLogged)
+				{
+					inputSystemErrorLogged = true;
+					Log.msg(e, "Reading mouse wheel via Input System failed");
+				}
+			}
+
+			if (Math.Abs(scroll) < 0.001f)
+			{
+				try { scroll = Input.mouseScrollDelta.y; }
+				catch (Exception) { }
+			}
+
+			return Math.Abs(scroll) < 0.001f ? 0 : Math.Sign(scroll);
+		}
 	}
 
 	internal static class GameUtils

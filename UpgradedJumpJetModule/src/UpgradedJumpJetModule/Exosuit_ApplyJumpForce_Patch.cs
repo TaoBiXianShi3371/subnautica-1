@@ -28,9 +28,15 @@ internal static class Exosuit_ApplyJumpForce_Patch
 	{
 		const float baseJumpForce = 5f;
 		const float upgradedJumpForce = 7f;
-		if (exosuit.modules.GetCount(UpgradedJetsModule.techType) > 0)
+		if (exosuit == null || exosuit.modules == null)
 		{
-			return Main_Plugin.UpgradedJumpForce.Value;
+			return baseJumpForce;
+		}
+
+		int count = exosuit.modules.GetCount(UpgradedJetsModule.techType);
+		if (count > 0)
+		{
+			return Main_Plugin.UpgradedJumpForce.Value * count;
 		}
 		if (exosuit.modules.GetCount(TechType.ExosuitJetUpgradeModule) > 0)
 		{

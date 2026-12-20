@@ -5,12 +5,12 @@
 无 Nautilus 依赖、无物品、无解锁条件。
 
 - 英文名：DeveloperMenu（显示名 Developer Menu）
-- 版本：0.6.2（沿用上游）
+- 版本：0.6.3（基于上游 0.6.2）
 - 作者：Aedenthorn（插件 GUID `aedenthorn.DeveloperMenu`）
 - 依赖：**BepInEx 5.4.23.x**（含 Harmony）。**不依赖 Nautilus**。
 
 > 来源：反编译自上游 v0.6.2 成品 `DeveloperMenu.dll`（BepInEx + Harmony 版，非 QModManager/SMLHelper），
-> 按真实游戏程序集（`Assembly-CSharp` + `BepInEx` + `0Harmony`）重新编译。
+> 按真实游戏程序集（`Assembly-CSharp` + `BepInEx` + `0Harmony`）重新编译；0.6.3 修正了切换键在当前游戏里对不上的问题（见「修掉的 bug」第 6 节）。
 
 ## 安装
 
@@ -34,12 +34,19 @@ Configuration Manager 在游戏内修改）。旧版本留下的 cfg 直接沿�
 ### 1. 开启开发者模式
 
 1. 进入存档后按 `Esc` 打开暂停菜单；
-2. **按住 `空格`（MoveUp）再按 `左Ctrl`（MoveDown）**，切换开发者模式；
+2. **按住 `空格` 再按 `左Ctrl`**（默认 `ToggleModKeyCode = Space`、`ToggleKeyCode = LeftControl`），切换开发者模式；
 3. 菜单左侧/右侧会出现「Developer」按钮，点开就是开发者面板；
 4. 再按一次同样的组合键即可关闭开发者模式（按钮隐藏）。
 
 开发者模式开关状态保存在 cfg 的 `DeveloperModeEnabled` 里：直接把它改成 `true`，进游戏打开 ESC 菜单就会自动显示按钮；
-改回 `false` 会在菜单里自动隐藏。按键都是 `GameInput.Button` 枚举名（默认 `MoveUp` / `MoveDown`），键位可在 cfg 里改。
+改回 `false` 会在菜单里自动隐藏。按键配置为 `KeyCode` 枚举名（默认 `ToggleKeyCode = LeftControl` / `ToggleModKeyCode = Space`），键位可在 cfg 里改。
+
+**旧 cfg 迁移（0.6.2 → 0.6.3）**：0.6.2 的 `[Options] ToggleKey = MoveDown` / `ToggleModKey = MoveUp` 是旧的 `GameInput.Button` 枚举名，
+而当前游戏里 `MoveDown` 绑定的是 `C` 键而不是左 Ctrl。0.6.3 改用新键名 `ToggleKeyCode` / `ToggleModKeyCode`（类型 `KeyCode`），
+**旧键完全忽略**：已有 cfg 无需任何修改，加载后直接使用新的默认值 `LeftControl` / `Space`，按 `空格 + 左Ctrl` 即可触发。
+旧 cfg 里的 `ToggleKey` / `ToggleModKey` 两行会被 BepInEx 当作未知键原样保留，不影响加载也不会报错，可手动删除。
+如果旧 cfg 里曾把 `ToggleKey` / `ToggleModKey` 改成别的 `GameInput.Button` 值，该值同样不会迁移，
+请在 `ToggleKeyCode` / `ToggleModKeyCode` 里填写 `KeyCode` 枚举名（如 `C`、`LeftControl`、`Space`、`F1`）。
 
 ### 2. 开发者面板（uGUI_DeveloperPanel）
 
@@ -111,16 +118,19 @@ Configuration Manager 在游戏内修改）。旧版本留下的 cfg 直接沿�
 
 ## 配置项（`BepInEx/config/aedenthorn.DeveloperMenu.cfg`）
 
-无 Mods 选项页（本模组只依赖 BepInEx；可用 Configuration Manager 在游戏内编辑）。cfg 键与上游保持一致：
+无 Mods 选项页（本模组只依赖 BepInEx；可用 Configuration Manager 在游戏内编辑）。除切换键改名外，cfg 键与上游保持一致：
 
 | 段 / 键 | 类型 | 默认值 | 说明 |
 |---|---|---|---|
 | `[General] Enabled` | bool | `true` | 总开关。`false` 时所有补丁直接放行原版逻辑（开发者按钮与扩展页都不出现） |
-| `[Options] DeveloperModeEnabled` | bool | `false` | 是否启用开发者模式（决定开发者按钮是否显示）。可用游戏内 `ToggleModKey + ToggleKey` 切换，也可直接编辑 cfg；运行中每帧同步 |
-| `[Options] ToggleKey` | `GameInput.Button` | `MoveDown`（左Ctrl，枚举值 18） | 触发切换时按下的键 |
-| `[Options] ToggleModKey` | `GameInput.Button` | `MoveUp`（空格，枚举值 17） | 触发切换时需按住的键 |
+| `[Options] DeveloperModeEnabled` | bool | `false` | 是否启用开发者模式（决定开发者按钮是否显示）。可用游戏内 `ToggleModKeyCode + ToggleKeyCode` 切换，也可直接编辑 cfg；运行中每帧同步 |
+| `[Options] ToggleKeyCode` | `KeyCode` | `LeftControl`（左 Ctrl） | 触发切换时按下的键（0.6.3 新增键名，填 `KeyCode` 枚举名） |
+| `[Options] ToggleModKeyCode` | `KeyCode` | `Space`（空格） | 触发切换时需按住的键（0.6.3 新增键名，填 `KeyCode` 枚举名） |
 | `[Options] IngredientsModKey` | `KeyCode` | `LeftShift`（304） | 执行 `item` 命令时按住此键 = 只给配方材料 |
 | `[Options] SpawnTabLabel` | string | `Spawn` | 生成页标签 / 翻译查找键（中文语言下显示「生成物品」；自定义成其他字符串则原样显示） |
+
+旧 0.6.2 cfg 里的 `[Options] ToggleKey` / `ToggleModKey`（`GameInput.Button` 类型）已废弃并被忽略，保留在文件里无影响；
+新键 `ToggleKeyCode` / `ToggleModKeyCode` 首次加载时自动生成默认值，无需手动编辑 cfg。
 
 上游还有两个失效项：`[General] IsDebug`（默认 true，只控制调试日志）与从未初始化的 `range` 字段（没有对应 cfg 键）；
 本版已移除（见「与上游的差异」）。
@@ -143,7 +153,9 @@ Configuration Manager 在游戏内修改）。旧版本留下的 cfg 直接沿�
 if (GameInput.GetButtonHeld((Button)17) && GameInput.GetButtonDown((Button)18))
 ```
 
-本版改为读取 `toggleModKey.Value` / `toggleKey.Value`（默认值等价，改为具名枚举 `MoveUp` / `MoveDown`，不写死数字）。
+本版改为读取 `toggleModKey.Value` / `toggleKey.Value`（上游默认值等价，改为具名枚举 `MoveUp` / `MoveDown`，不写死数字）。
+> 0.6.3 又发现 `MoveDown` 在当前游戏绑定为 `C` 而非左 Ctrl，因此再把切换键改为 `KeyCode` 类型的新键 `ToggleModKeyCode` / `ToggleKeyCode`，
+> 默认 `Space` / `LeftControl`，并改用旧版 `Input.GetKey` / `Input.GetKeyDown` 读取，详见第 6 节。
 
 ### 2. 按住 Shift 给材料时，无配方物品会被「吃掉」命令
 上游 `OnConsoleCommand_item` 前缀在 `TechData.GetIngredients` 返回 `null` 时仍 `return false`，导致按住 Shift + 对无配方物品
@@ -173,11 +185,34 @@ if (GameInput.GetButtonHeld((Button)17) && GameInput.GetButtonDown((Button)18))
   本模组全程未调用）。
 - 删除从未使用的私有 `Tab` 结构体（含 `container` / `tabButton` / `firstSelectable` 等旧版游戏字段）与未绑定过的 `range` 字段。
 
+### 6. 默认切换组合「空格 + 左Ctrl」在当前游戏里没有反应（0.6.3）
+**现象**：0.6.2 加载正常（日志 `Loading [DeveloperMenu 0.6.2]` → `Developer Menu loaded.`，无报错），
+但在暂停菜单里按住空格再按左 Ctrl 没有任何反应。
+
+**根因**：0.6.2 沿用了上游默认值 `ToggleKey = GameInput.Button.MoveDown`、`ToggleModKey = GameInput.Button.MoveUp`。
+当前游戏的默认键盘绑定是（`Assembly-CSharp` 反编译 `GameInputSystem.cs`）：
+- `MoveUp` → `<Keyboard>/space`（空格）；
+- `MoveDown` → `<Keyboard>/c`（`C` 键），而**不是**旧版游戏的左 Ctrl。
+
+所以 0.6.2 实际生效的组合是「按住空格 + 按 `C`」，用户按「空格 + 左Ctrl」自然无反应。
+
+**改法**：
+- 配置类型改为 `KeyCode`，改用新键名 `ToggleKeyCode`（默认 `KeyCode.LeftControl`）与 `ToggleModKeyCode`（默认 `KeyCode.Space`）；
+  旧 cfg 的 `ToggleKey` / `ToggleModKey` 直接忽略（不改 cfg 也能拿到新默认值；且避免旧值 `MoveDown` 被当作非法 `KeyCode` 解析报错）。
+- `IngameMenu.Update` 后缀的检测改为 `Input.GetKey(toggleModKey.Value) && Input.GetKeyDown(toggleKey.Value)`。
+  当前游戏自身仍在大量使用旧版 `UnityEngine.Input`（例如 `DevConsole.Update` 的 `Input.GetKeyDown(KeyCode.BackQuote)`、
+  `uGUI_InputGroup.Update` 的 `Input.GetKeyDown(KeyCode.Escape)`、`FPSInputModule.Update`、`FreecamController`），
+  说明游戏启用了兼容旧版 Input；且 `Input.GetKey/GetKeyDown` 按真实渲染帧刷新，不受暂停菜单 `Time.timeScale = 0` 影响。
+- 切换链路核对：`IngameMenu.Update()` 在暂停菜单打开期间每帧执行；`__instance.ActivateDeveloperMode()` 会进入本模组的
+  `IngameMenu_ActivateDeveloperMode_Patch` 前缀，按 `developerModeEnabled` 写回私有字段 `developerMode` 并切换 `developerButton` 显隐；
+  `PlatformUtils.GetDevToolsEnabled` 已被前缀固定为 `true`。原版 Update 里自带的「仅手柄（`IsPrimaryDeviceGamepad()`）」限制不影响本模组后缀，桌面键盘可正常触发。
+- 仍可通过 cfg 自定义任意 `KeyCode`（例如把 `ToggleKeyCode` 改回 `C` 就恢复「空格 + C」）。
+
 ## 与上游 0.6.2 的差异
 
 | 类别 | 上游 0.6.2 | 本版 |
 |---|---|---|
-| **配置绑定** | `ToggleKey` / `ToggleModKey` 绑定但代码写死 17/18；另有未使用的 `range` 字段 | 改用 cfg 值；删除 `range`；默认值写成具名枚举（数值不变） |
+| **配置绑定** | `ToggleKey` / `ToggleModKey` 绑定 `GameInput.Button` 但代码写死 17/18；另有未使用的 `range` 字段 | 改用 cfg 值；删除 `range`；0.6.3 起切换键改为 `KeyCode` 新键 `ToggleKeyCode` / `ToggleModKeyCode`（默认 `LeftControl` / `Space`，用旧版 `Input` 读取），旧的 `GameInput.Button` 键忽略（当前游戏 `MoveDown=C`，不再沿用） |
 | **给材料逻辑** | 无配方物品返回 false 吞掉命令 | 无配方回退原版 `item` 命令；加强参数判空 |
 | **日志** | `IsDebug` 默认开，`Plugin awake` / 每次标签切换 `2 <key>` / 每次切换 `Activating`、`Deactivating` | 删除 `Dbgl`/`IsDebug` 与标签切换日志；仅保留启动一行与手动切换一行 |
 | **补丁健壮性** | `CreateAndPatchAll` 无保护；反射结果直接 `.Invoke`；`Language.main` 未判空；搜索框创建未判空 | `try/catch` 隔离；反射/空引用全部判空并记录错误；排序与输入框创建有回退 |
@@ -188,7 +223,8 @@ if (GameInput.GetButtonHeld((Button)17) && GameInput.GetButtonDown((Button)18))
 
 **没动的**：
 
-- 玩法核心：`PlatformUtils.GetDevToolsEnabled` 前缀、`IngameMenu.ActivateDeveloperMode` 前缀、`IngameMenu.Update` 后缀的组合键逻辑、
+- 玩法核心：`PlatformUtils.GetDevToolsEnabled` 前缀、`IngameMenu.ActivateDeveloperMode` 前缀、`IngameMenu.Update` 后缀的组合键切换与开关状态同步
+  （0.6.3 仅把按键来源从 `GameInput.Button` 换成 `KeyCode` + 旧版 `Input`，见第 6 节）、
   `uGUI_DeveloperPanel.AddTabs` 追加生成页 + 调用 `AddGraphicsTab`、`AddCommandsTab` 的前缀替换（37 条命令清单与排序）、
   `SetVisibleTab` 创建搜索框的位置 `(200, -50)`、过滤阈值 <2 字符、生成页列举全部 `TechType`（除 `None`）。
 - `CommandData` 类名与字段、`BepInExPlugin` 类名、7 个嵌套 Harmony 补丁类名、插件 GUID / 显示名 / 版本号、程序集名 `DeveloperMenu`。
@@ -197,9 +233,11 @@ if (GameInput.GetButtonHeld((Button)17) && GameInput.GetButtonDown((Button)18))
 
 ## 类型对比（旧 0.6.2 vs 本版）
 
-`ilspycmd -l c` 对比：业务类型 `DeveloperMenu.BepInExPlugin`、`DeveloperMenu.CommandData`、全部 7 个嵌套补丁类一一对应。
-- 仅旧版有：`AedenthornUtils`（死代码，已删除并在上文说明）。
-- 仅新版有：`DeveloperMenu.Localization`（语言文件读取辅助类）、编译器生成的闭包类与 `RefSafetyRules`/`Embedded` 特性（polyfill）。
+`ilspycmd -l c` 对比：
+- 相对上游 0.6.2 原 DLL：业务类型 `DeveloperMenu.BepInExPlugin`、`DeveloperMenu.CommandData`、全部 7 个嵌套补丁类一一对应。
+  - 仅旧版有：`AedenthornUtils`（死代码，已删除并在上文说明）。
+  - 仅新版有：`DeveloperMenu.Localization`（语言文件读取辅助类）、编译器生成的闭包类与 `RefSafetyRules`/`Embedded` 特性（polyfill）。
+- 相对上一重建版（0.6.2）：类型清单完全一致（0.6.3 只调整配置类型与按键读取，未新增/删除任何类型）。
 
 ## 目录
 
@@ -217,4 +255,5 @@ DOTNET_ROOT="D:/TOOL/.NET" DOTNET_ROLL_FORWARD=Major D:/TOOL/.NET/dotnet.exe bui
 python DeveloperMenu/work/package.py
 ```
 
-产物：`release/开发者菜单_v0.6.2.zip`（约 10.3 KB），解压后为 `DeveloperMenu/`（DLL + `language/` + `LICENSE.txt`）。
+产物：`release/开发者菜单_v0.6.3.zip`（约 10.3 KB，10,562 字节），解压后为 `DeveloperMenu/`（DLL + `language/` + `LICENSE.txt`）。
+旧版 `release/032 开发者菜单_v0.6.2.zip` 保留未动。
