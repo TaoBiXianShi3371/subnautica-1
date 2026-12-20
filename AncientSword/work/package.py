@@ -14,7 +14,7 @@ OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 LICENSE = ROOT / "LICENSE"
 
-VERSION = "1.9"
+VERSION = "1.10"
 PLUGIN = "AncientSword"
 RELEASE_NAME = f"远古之剑_Nautilus_v{VERSION}.zip"
 

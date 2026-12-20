@@ -22,7 +22,7 @@ internal class SwordPrefab : ModPrefab_Craftable
 		: base(
 			"AncientSword",
 			"Ancient Sword",
-			"An ancient sword from Earth.\nFound in an ancient Precursor facility.",
+			"An ancient sword from Earth.\nFound in an ancient Precursor facility.\nDamage: 100\nAttack distance: 6 m\nNo power consumption\nNo durability",
 			TechType.None,
 			"WorldEntities/Doodads/Precursor/Prison/Relics/Alien_relic_08.prefab",
 			TechType.Knife,
@@ -41,17 +41,17 @@ internal class SwordPrefab : ModPrefab_Craftable
 		LanguageHandler.RegisterLocalization("German", new Dictionary<string, string>
 		{
 			{ "AncientSword", "Altes Schwert" },
-			{ "Tooltip_AncientSword", "Ein uraltes Schwert von der Erde.\nGefunden in einer alten Precursor-Anlage." }
+			{ "Tooltip_AncientSword", "Ein uraltes Schwert von der Erde.\nGefunden in einer alten Precursor-Anlage.\nSchaden: 100\nAngriffsreichweite: 6 m\nKein Stromverbrauch\nKeine Haltbarkeit" }
 		});
 		LanguageHandler.RegisterLocalization("French", new Dictionary<string, string>
 		{
 			{ "AncientSword", "Épée ancienne" },
-			{ "Tooltip_AncientSword", "Une ancienne épée de la Terre.\nTrouvé dans une ancienne installation des Précurseurs." }
+			{ "Tooltip_AncientSword", "Une ancienne épée de la Terre.\nTrouvé dans une ancienne installation des Précurseurs.\nDégâts : 100\nPortée d'attaque : 6 m\nAucune consommation d'énergie\nAucune durabilité" }
 		});
 		LanguageHandler.RegisterLocalization("Hungarian", new Dictionary<string, string>
 		{
 			{ "AncientSword", "Ősi kard" },
-			{ "Tooltip_AncientSword", "Egy ősi kard a Földről.\nEgy ősi idegen létesítményben találták." }
+			{ "Tooltip_AncientSword", "Egy ősi kard a Földről.\nEgy ősi idegen létesítményben találták.\nSebzés: 100\nTámadási távolság: 6 m\nNincs energiafogyasztás\nNincs tartósság" }
 		});
 	}
 

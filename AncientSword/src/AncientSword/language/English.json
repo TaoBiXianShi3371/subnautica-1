@@ -1,5 +1,5 @@
 {
   "AncientSword": "Ancient Sword",
-  "Tooltip_AncientSword": "An ancient sword from Earth.\nFound in an ancient Precursor facility.",
+  "Tooltip_AncientSword": "An ancient sword from Earth.\nFound in an ancient Precursor facility.\nDamage: 100\nAttack distance: 6 m\nNo power consumption\nNo durability",
   "Ancient Sword blueprint discovered!": "Ancient Sword blueprint discovered!"
 }

@@ -13,7 +13,7 @@ public class AncientSwordHandler : PlayerTool
 
 	public DamageType damageType;
 
-	public float damage = 50f;
+	public float damage = 100f;
 
 	public float attackDist = 6f;
 

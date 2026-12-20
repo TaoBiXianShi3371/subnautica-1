@@ -12,7 +12,7 @@ internal class AncientSword : BaseUnityPlugin
 
 	private const string MODNAME = "AncientSword";
 
-	private const string VERSION = "1.9";
+	private const string VERSION = "1.10";
 
 	internal static ManualLogSource Log { get; private set; }
 

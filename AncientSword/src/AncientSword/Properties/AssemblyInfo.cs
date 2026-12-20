@@ -10,5 +10,5 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTrademark("Senna")]
 [assembly: ComVisible(false)]
 [assembly: Guid("7723914c-1e34-4c61-9965-7f00fb55a12d")]
-[assembly: AssemblyFileVersion("1.9")]
-[assembly: AssemblyVersion("1.9.0.0")]
+[assembly: AssemblyFileVersion("1.10")]
+[assembly: AssemblyVersion("1.10.0.0")]
