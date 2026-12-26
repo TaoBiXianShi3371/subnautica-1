@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "cyclone",
+  "name": "气旋",
+  "nameEn": "Cyclone",
+  "author": "wenyicoder",
+  "version": "0.1.7",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "气旋：动态天气系统（晴 / 雨 / 风暴 / 雾）+ 气象扫描仪",
+  "description": "## 气旋\n\n为《深海迷航》4546B 星球表面添加持续演变的动态天气系统：气压、气温、湿度、风、降水随游戏日循环变化，包含晴天 / 雨天 / 风暴 / 雾四种天气，以及闪电、雷声延迟、水龙卷、红色精灵、热闪电、彩虹、水面涟漪、镜头雨滴、晨雾、流星雨与「气象扫描仪」芯片；按 `Delete` 可打开游戏内天气控制面板。 上游 Nexus 页面：<https://www.nexusmods.com/subnautica/mods/4272>。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "0.1.7",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/Cyclone"
+}

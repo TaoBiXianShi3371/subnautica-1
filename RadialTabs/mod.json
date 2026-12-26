@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "radialtabs",
+  "name": "圈形蓝图配方",
+  "nameEn": "RadialTabs",
+  "author": "wenyicoder",
+  "version": "2.0.1",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "制作配方页从网格改为环形展示，每层缩小比例可调",
+  "description": "## 圈形蓝图配方\n\n把制作界面（制造机 / 工作台 / 建造器的配方页）从原版的**网格**换成**环形**展示：第一层配方围成 外圈，点开一个后它的子配方在里一圈展开，像齿轮一样。图标带飞入动画。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/RadialTabs"
+}

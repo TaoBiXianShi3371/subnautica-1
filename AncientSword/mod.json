@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "ancientsword",
+  "name": "远古之剑",
+  "nameEn": "AncientSword",
+  "author": "wenyicoder",
+  "version": "1.10",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "远古之剑：高伤害近战武器（随小刀解锁）",
+  "description": "## 远古之剑\n\n在制造器里制作一把高伤害的近战古剑「远古之剑」：克隆先驱者监狱遗物 `Alien_relic_08` 的模型， 伤害 100（原版小刀 25）、攻击距离 6 米（原版小刀 2 米），动作、音效、采集判定沿用原版小刀。 作者 Senna，需要 **Nautilus**。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.10",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/AncientSword"
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "fcsstoragesolutions",
+  "name": "FCS 存储（StorageSolutions）",
+  "nameEn": "FCS Storage Solutions (Nautilus Edition)",
+  "author": "wenyicoder",
+  "version": "1.0.1.26",
+  "tags": [
+    "基地与建造",
+    "新内容"
+  ],
+  "shortDescription": "FCS 系列存储设备：C48 终端、服务器机架、服务器、数据磁盘、收发器、天线。",
+  "description": "## FCS 存储（StorageSolutions）\n\nFCS 系列存储设备插件：C48 终端、落地/挂壁服务器机架、服务器、数据磁盘、收发器、天线。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "fcsalterrahub"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1.26",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/FCS/src/FCS_StorageSolutions"
+}

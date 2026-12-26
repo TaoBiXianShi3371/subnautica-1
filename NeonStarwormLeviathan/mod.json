@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "neonstarwormleviathan",
+  "name": "霓虹星虫利维坦",
+  "nameEn": "NeonStarwormLeviathan",
+  "author": "wenyicoder",
+  "version": "1.0.4.25",
+  "tags": [
+    "新内容"
+  ],
+  "shortDescription": "霓虹星虫利维坦：新增利维坦生物（依赖 ECCLibrary）",
+  "description": "## 霓虹星虫利维坦\n\n在深海加入一只巨型利维坦级掠食者 **Neon Starworm Leviathan（霓虹星虫利维坦）**： 拥有星形四颚、可抓取并甩飞海蛾号/海虾号、撕咬独眼巨人号并吸取载具电力；可自然生成于 6 个固定海域， 也可用控制台生成；扫描活体解锁 PDA 百科条目。提供 Nautilus Mods 选项页调整各生成点开关与载具能量吸取。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "ecclibrary"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.4.25",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/NeonStarwormLeviathan"
+}

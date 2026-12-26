@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "cyclopshudalwayson",
+  "name": "独眼巨人号 HUD 常亮",
+  "nameEn": "CyclopsHUDAlwaysOn",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "界面与便利",
+    "载具与装备"
+  ],
+  "shortDescription": "独眼巨人号 HUD 常亮（不依赖 Nautilus）",
+  "description": "## 独眼巨人号 HUD 常亮\n\n让独眼巨人号的驾驶舱 HUD 在进入潜艇后**始终显示**，不必坐在驾驶位才看得到。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CyclopsHUDAlwaysOn"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "ecclibrary",
+  "name": "ECC 生物库",
+  "nameEn": "ECCLibrary",
+  "author": "wenyicoder",
+  "version": "2.2.9",
+  "tags": [
+    "新内容"
+  ],
+  "shortDescription": "自定义生物框架（库），示例生物可整体关闭",
+  "description": "## ECC 生物库\n\n给其他模组用的**自定义生物框架**：提供 `CreatureAsset` / `SealedCreatureAsset` 两套 API， 几行代码就能注册一条会游、会吃、会逃、会攻击的鱼或利维坦，自动补齐动画、AI 组件、 可食用 / 可烹饪 / 可腌制数据、PDA 百科条目和生成规则。**本库自己不往游戏里加任何内容**， 所有生物都由依赖它的模组（如 De-Extinction 系列）定义。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.2.9",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ECCLibrary"
+}

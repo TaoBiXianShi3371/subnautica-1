@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "seamoththermal",
+  "name": "海蛾号热能反应堆",
+  "nameEn": "SeamothThermal",
+  "author": "wenyicoder",
+  "version": "2.0.0.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "海蛾号热能反应堆：高温区域自动充电",
+  "description": "## 海蛾号热能反应堆\n\n给海蛾号加一个**热能反应堆模块**：在高温区域（岩浆区）为动力电池自动充电。由上游 `MoreSeamothUpgrades` 拆分而来，作者 MrPurple6411。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeamothThermal"
+}

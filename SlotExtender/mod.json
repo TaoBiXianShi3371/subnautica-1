@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "slotextender",
+  "name": "载具插槽扩展",
+  "nameEn": "SlotExtender",
+  "author": "wenyicoder",
+  "version": "3.1.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "芯片/升级模块槽位扩展",
+  "description": "## 载具插槽扩展\n\n给玩家装备加 **2 个芯片槽**，给海蛾号 / 海虾号 / 独眼巨人号各加 **8 个升级模块槽**（模块槽 4 → 12，潜艇 6 → 14）， 并为新增槽位补充快捷栏、快捷键与存档兼容。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [],
+  "changelog": [
+    {
+      "version": "3.1.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SlotExtender"
+}

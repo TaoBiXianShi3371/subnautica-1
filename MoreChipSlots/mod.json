@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "morechipslots",
+  "name": "装备插槽扩展",
+  "nameEn": "MoreChipSlots",
+  "author": "wenyicoder",
+  "version": "1.0.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "PDA 芯片槽扩到 8 个，可加身体 / 头 / 手套 / 脚槽位",
+  "description": "## 装备插槽扩展\n\n把 PDA 的芯片槽从原版 **2 个**扩到最多 **8 个**，并可额外增加 1 个身体 / 头部 / 手套 / 脚部槽位。 无新机制、无新 UI，只是在装备页多出几个槽。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/MoreChipSlots"
+}

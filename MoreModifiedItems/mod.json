@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "moremodifieditems",
+  "name": "更多改装物品",
+  "nameEn": "MoreModifiedItems",
+  "author": "wenyicoder",
+  "version": "2.0.5.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "更多改装物品：升级版潜水装备（氧气瓶 / 脚蹼 / 净水服）",
+  "description": "## 更多改装物品\n\n更多改装物品：升级版潜水装备（氧气瓶 / 脚蹼 / 净水服）",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.5.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/MoreModifiedItems"
+}

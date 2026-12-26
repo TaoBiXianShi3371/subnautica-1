@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "easycraft",
+  "name": "简易合成",
+  "nameEn": "EasyCraft",
+  "author": "wenyicoder",
+  "version": "1.2.0",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "直接用附近储物柜的材料合成，缺的自动先做",
+  "description": "## 简易合成\n\n让制造机 / 工作台 / 建造器**直接用附近储物柜里的材料**，缺的材料还能**自动在附近制造机上先合成**， 不用再来回翻柜子。鼠标停在配方上时，材料提示会显示储物柜里的数量而不是只看背包。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [],
+  "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/EasyCraft"
+}

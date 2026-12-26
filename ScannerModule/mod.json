@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "scannermodule",
+  "name": "扫描模块",
+  "nameEn": "ScannerModule",
+  "author": "wenyicoder",
+  "version": "2.4",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "载具扫描模块：海蛾号 / 海虾号自动扫描残骸解锁蓝图",
+  "description": "## 扫描模块\n\n载具扫描模块：海蛾号 / 海虾号自动扫描残骸解锁蓝图",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.4",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ScannerModule"
+}

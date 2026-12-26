@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "techpistol",
+  "name": "科技手枪",
+  "nameEn": "TechPistol",
+  "author": "wenyicoder",
+  "version": "2.0.0.2",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "科技手枪：激光/炮弹/缩放多模式工具（碎片解锁）",
+  "description": "## 科技手枪\n\n一把多功能手持工具：可切换**激光**、**爆炸炮弹**、**放大**与**缩小**四种模式，并能在瞄准时显示目标名称与生命值。作者未在 DLL 中署名（Nexus 模组 ID 1141）。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.0.2",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/TechPistol"
+}

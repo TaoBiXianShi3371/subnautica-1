@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "moreengineefficiencymodules",
+  "name": "更多引擎效率模块",
+  "nameEn": "MoreEngineEfficiencyModules",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "更多引擎效率模块：引擎效率模块 MK2 / MK3",
+  "description": "## 更多引擎效率模块\n\n为海蛾号 / 海虾号新增两个更高等级的引擎效率模块 **MK2** 与 **MK3**，分别提供 MK1 的 1.75 倍与 2.5 倍引擎效率加成。 作者 Akari The Sloth，版本 1.0.0。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/MoreEngineEfficiencyModules"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "deextinction",
+  "name": "灭绝重生（增加生物）",
+  "nameEn": "DeExtinction",
+  "author": "wenyicoder",
+  "version": "2.4.0",
+  "tags": [
+    "新内容"
+  ],
+  "shortDescription": "19 种灭绝生物（依赖 ECCLibrary），含简体中文语言包",
+  "description": "## 灭绝重生（增加生物）\n\n给 4546B 加回 **19 种\"已灭绝\"生物**：11 种小型可食用鱼、7 种大型不可食用生物、1 种利维坦级。 每种都有完整行为、偏好生态区、PDA 百科条目与生成规则。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "ecclibrary"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.4.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/DeExtinction"
+}

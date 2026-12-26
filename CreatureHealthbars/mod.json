@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "creaturehealthbars",
+  "name": "生物血条",
+  "nameEn": "CreatureHealthbars",
+  "author": "wenyicoder",
+  "version": "2.2.0",
+  "tags": [
+    "界面与便利",
+    "新内容"
+  ],
+  "shortDescription": "生物血条：受击显示血量条，样式可调",
+  "description": "## 生物血条\n\n生物受到伤害时在头顶显示一条跟随视角的圆角血条（可带名称与生命数值），几秒后淡出。纯 UI 模组，不新增物品、不改存档。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.2.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CreatureHealthbars"
+}

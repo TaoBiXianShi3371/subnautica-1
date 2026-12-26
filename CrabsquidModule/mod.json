@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "crabsquidmodule",
+  "name": "蟹鱿防护模块",
+  "nameEn": "CrabsquidModule",
+  "author": "wenyicoder",
+  "version": "2.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "蟹鱿防护模块：消耗能量抵挡电磁脉冲瘫痪（依赖 VehicleFramework）",
+  "description": "## 蟹鱿防护模块\n\n为海蛾号 / 海虾号 / 独眼巨人号以及所有 VehicleFramework 载具新增一个被动升级模块：安装后，玩家驾驶载具（或身处独眼巨人号）时，蟹鱿的电磁脉冲（EMP）会被挡下，每次消耗少量能量。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "vehicleframework"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CrabsquidModule"
+}

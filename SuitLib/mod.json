@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "suitlib",
+  "name": "潜水服库（前置库）",
+  "nameEn": "SuitLib",
+  "author": "wenyicoder",
+  "version": "2.1.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "潜水服库（前置库）：潜水服 / 手套注册 API",
+  "description": "## 潜水服库（前置库）\n\n给其它模组用的**潜水服 / 手套外观公共库**：让模组作者在不自建模型的前提下，把自定义的潜水服、潜水手套注册成「原版模型 + 替换贴图」，自动处理玩家换装时的模型显隐、贴图替换/恢复、防热/防辐射判定与净水服（Stillsuit）的产水参数。本库自身不添加物品、配方或资源，单独安装不会改变游戏内容；它是服装类模组（如 ArmorSuit、强化净水服等）的共享前置。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.1.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SuitLib"
+}

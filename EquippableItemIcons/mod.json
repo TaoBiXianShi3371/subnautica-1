@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "equippableitemicons",
+  "name": "可装备物品图标",
+  "nameEn": "EquippableItemIcons",
+  "author": "wenyicoder",
+  "version": "1.4.1",
+  "tags": [
+    "界面与便利",
+    "载具与装备"
+  ],
+  "shortDescription": "可装备物品图标（前置库）：HUD 图标 API",
+  "description": "## 可装备物品图标\n\n给其它模组用的 **HUD 图标公共库**：模组作者通过它的 API 为「装备在身上的物品」（芯片 / 身体 / 头部 / 手套 / 脚部 / 手持等槽位）在快捷栏两侧注册 HUD 图标，并附带两套现成的图标行为基类——**按键激活型**（`ActivatedEquippableItem`）与**按住蓄力型**（`ChargableEquippableItem`）。本库自身不添加任何物品、蓝图、Prefab 或资源，单独安装不会改变游戏内容；它是 Series 1946-1955 一类芯片/服装模组的共享前置，**必须与依赖它的模组一起安装**。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.4.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/EquippableItemIcons"
+}

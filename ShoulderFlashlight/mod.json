@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "shoulderflashlight",
+  "name": "肩部手电",
+  "nameEn": "ShoulderFlashlight",
+  "author": "wenyicoder",
+  "version": "1.6.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "肩部手电：芯片槽肩灯，按键 L 开关",
+  "description": "## 肩部手电\n\n装备在**芯片槽**里的肩挂式手电：默认按 **L**（手柄北键）开关，光束跟随视角，解放双手。新增 1 个可制作物品，不改原版 Flashlight 本身。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.6.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ShoulderFlashlight"
+}

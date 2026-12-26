@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "prawndrillupgrades",
+  "name": "海虾号钻臂升级",
+  "nameEn": "PrawnDrillUpgrades",
+  "author": "wenyicoder",
+  "version": "0.9.3",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "海虾号钻臂升级：钻臂 MK2 / MK3，钻速 / 产量可调",
+  "description": "## 海虾号钻臂升级\n\n为海虾号新增两档可制造的强化钻臂模块：**海虾号钻臂 MK2** 与 **海虾号钻臂 MK3**。装进海虾号左右手臂槽后按倍率加快钻矿并提高矿石产量，倍率 / 产量加成可在 Mods 选项里随时调整；两只手臂同时使用不同等级的钻臂时会给出警告且不生效。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "0.9.3",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/PrawnDrillUpgrades"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "increasedchunkdrops",
+  "name": "更多掉落物",
+  "nameEn": "IncreasedChunkDrops",
+  "author": "wenyicoder",
+  "version": "2.0.1.1",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "更多掉落物：可破坏矿块额外掉落数量可调（默认 0）",
+  "description": "## 更多掉落物\n\n《深海迷航》模组：敲碎石灰岩、砂岩、页岩等可破坏资源块时，在原版掉落之外额外掉落指定数量的矿物 / 资源。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.1.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/IncreasedChunkDrops"
+}

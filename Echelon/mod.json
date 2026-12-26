@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "echelon",
+  "name": "埃施朗号载具",
+  "nameEn": "Echelon",
+  "author": "wenyicoder",
+  "version": "2.0.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "埃施朗号大型载具：鱼雷 / 推进 / 核电池 / 维修 / 轨道炮升级线",
+  "description": "## 埃施朗号载具\n\n埃施朗号大型载具：鱼雷 / 推进 / 核电池 / 维修 / 轨道炮升级线",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "vehicleframework"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/Echelon"
+}

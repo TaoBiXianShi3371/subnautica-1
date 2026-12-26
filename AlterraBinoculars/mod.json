@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "alterrabinoculars",
+  "name": "阿尔特拉望远镜",
+  "nameEn": "AlterraBinoculars",
+  "author": "wenyicoder",
+  "version": "1.2.1",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "阿尔特拉望远镜：手持望远镜（缩放 / 夜视 / 测距）",
+  "description": "## 阿尔特拉望远镜\n\n手持式多功能光学望远镜：2x / 8x / 16x 三档变倍、激光测距、目标识别与扫描/威胁状态提示、深度与罗盘航向、夜视模式与弱光对比度滤镜。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.2.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/AlterraBinoculars"
+}

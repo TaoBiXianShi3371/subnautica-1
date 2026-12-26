@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "seamothenergyshield",
+  "name": "海蛾号能量护盾",
+  "nameEn": "SeamothEnergyShield",
+  "author": "wenyicoder",
+  "version": "1.7",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "海蛾号能量护盾模块",
+  "description": "## 海蛾号能量护盾\n\n海蛾号能量护盾模块",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.7",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeamothEnergyShield"
+}

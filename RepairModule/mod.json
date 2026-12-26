@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "repairmodule",
+  "name": "维修模块",
+  "nameEn": "RepairModule",
+  "author": "wenyicoder",
+  "version": "3.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "载具维修模块：驾驶时自动修复船体",
+  "description": "## 维修模块\n\n载具维修模块：驾驶时自动修复船体",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "3.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/RepairModule"
+}

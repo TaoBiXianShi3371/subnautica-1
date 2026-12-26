@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "seaglideupgrades",
+  "name": "水下推进器升级",
+  "nameEn": "SeaglideUpgrades",
+  "author": "wenyicoder",
+  "version": "5.0.2",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "水下推进器升级：MK1 / MK2 / MK3 三级推进器（依赖 Ramune's Workbench）",
+  "description": "## 水下推进器升级\n\n为《深海迷航》增加三款水下推进器升级型号 **MK1 / MK2 / MK3**：更快的游泳速度、独立的高光/发光贴图与可调颜色的头灯。在 **Ramune's Workbench** 的「Equipment → Seaglides」标签页制造。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "ramunesworkbench"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "5.0.2",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeaglideUpgrades"
+}

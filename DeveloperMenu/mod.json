@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "developermenu",
+  "name": "开发者菜单",
+  "nameEn": "DeveloperMenu",
+  "author": "wenyicoder",
+  "version": "0.6.4",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "开发者菜单：暂停菜单开开发者面板，命令 / 生成物品 / Graphics / 给予 / 传送",
+  "description": "## 开发者菜单\n\n在游戏主菜单（ESC 菜单）里加一个「开发者」按钮，打开游戏内置的开发者面板；并给它补上完整的**全物品生成页（带搜索过滤）**、 一份**更全的开发者命令页**和**画面调试页**。另外在控制台 `item` 命令上增加「按住修饰键只给材料」的快捷功能。 无 Nautilus 依赖、无物品、无解锁条件。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "0.6.4",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/DeveloperMenu"
+}

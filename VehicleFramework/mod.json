@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "vehicleframework",
+  "name": "载具框架",
+  "nameEn": "VehicleFramework",
+  "author": "wenyicoder",
+  "version": "2.1.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "载具框架（前置库）：自定义载具的开发框架",
+  "description": "## 载具框架\n\n载具框架（前置库）：自定义载具的开发框架",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.1.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/VehicleFramework"
+}

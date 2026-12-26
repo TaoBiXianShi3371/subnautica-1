@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "fadequickslots",
+  "name": "快捷栏淡出",
+  "nameEn": "FadeQuickSlots",
+  "author": "wenyicoder",
+  "version": "2",
+  "tags": [
+    "界面与便利"
+  ],
+  "shortDescription": "快捷栏淡出：一段时间无操作自动淡出",
+  "description": "## 快捷栏淡出\n\n快捷栏闲置后自动淡出，切换槽位或打开 PDA 时重新显示。纯客户端 HUD 效果，不改物品、不改存档、无按键、无配置项。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/FadeQuickSlots"
+}

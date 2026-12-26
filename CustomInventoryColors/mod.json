@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "custominventorycolors",
+  "name": "物品栏颜色自定义",
+  "nameEn": "CustomInventoryColors",
+  "author": "wenyicoder",
+  "version": "2.0.0",
+  "tags": [
+    "界面与便利"
+  ],
+  "shortDescription": "物品栏颜色自定义：16 类物品图标背景色 / 自定义图",
+  "description": "## 物品栏颜色自定义\n\n给**物品栏 / 快捷栏里物品的图标背景**按类别换色或换成自定义图标：16 个物品类别（普通物品、海虾号手臂、水生/陆生植物与种子、生物、先驱者物品、工具、装备、载具、升级模块、建造物、机器、食物、饮品）各自可在 Mods 选项里选择 11 种内置纯色或 `Assets/Custom/` 下的任意自定义 PNG。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CustomInventoryColors"
+}

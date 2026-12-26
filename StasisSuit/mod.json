@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "stasissuit",
+  "name": "停滞服",
+  "nameEn": "StasisSuit",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "停滞服：身体槽暂停饥饿 / 口渴 / 耗氧（依赖 EquippableItemIcons）",
+  "description": "## 停滞服\n\n为《深海迷航》增加一件可制作的身体槽装备 **停滞服**（TechType `StasisSuitItem`）：装备后按快捷键进入「停滞」状态，暂时冻结自身的生存需求（饥饿、口渴与水下氧气消耗）。蓝图随原版「凝滞枪 / 停滞枪」（`StasisRifle`）蓝图一并解锁，在 **工作台（Fabricator）→ Personal → Equipment** 制造。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "equippableitemicons"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/StasisSuit"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "moonpoolvehiclerepair",
+  "name": "月池载具维修",
+  "nameEn": "MoonpoolVehicleRepair",
+  "author": "wenyicoder",
+  "version": "1.1.5",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "月池载具维修：月池停靠自动修复并加速充电",
+  "description": "## 月池载具维修\n\n让**月池（Moonpool）里的载具自动修复**，并提高停靠时的充电速度。作者 AHK1221。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.1.5",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/MoonpoolVehicleRepair"
+}

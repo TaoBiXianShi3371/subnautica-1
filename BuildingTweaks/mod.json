@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "buildingtweaks",
+  "name": "建造微调",
+  "nameEn": "BuildingTweaks",
+  "author": "wenyicoder",
+  "version": "2.0.1.1",
+  "tags": [
+    "界面与便利",
+    "基地与建造"
+  ],
+  "shortDescription": "建造微调：贴附到目标 / 自由摆放 / 覆盖限制",
+  "description": "## 建造微调\n\n《深海迷航》建造辅助模组：放宽建造位置/朝向限制，支持把建筑贴附到生物 / 载具 / 可拾取物 / 逃生舱等目标上（贴附到目标），无视空间与拆除限制强制建造/拆除（完全覆盖），并用小键盘自由摆放建造预览。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.1.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BuildingTweaks"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "enhancedgravtrap",
+  "name": "强化重力陷阱",
+  "nameEn": "EnhancedGravTrap",
+  "author": "wenyicoder",
+  "version": "1.4.4",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "强化重力陷阱：自带储物、范围 / 引力 / 信标可调",
+  "description": "## 强化重力陷阱\n\n《深海迷航》模组：新增可制造的 **强化重力陷阱（Enhanced Grav Trap）**。它克隆原版重力陷阱，但范围更大、引力更强、可吸引的物体更多，并且自带可自动拾取物品的储物空间（默认 6×6），还能在「全部 / 生物 / 资源 / 蛋」几组允许吸引类型之间切换。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.4.4",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/EnhancedGravTrap"
+}

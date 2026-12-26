@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "stimulant",
+  "name": "兴奋剂",
+  "nameEn": "Stimulant",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "兴奋剂：临时加速 / 减疲劳道具",
+  "description": "## 兴奋剂\n\n为《深海迷航》添加一次性应急兴奋剂「Stimulant」：使用后 20 秒内游泳 / 奔跑速度 +25%、工具切换时间 ×0.8；效果结束后进入 30 秒冷却；在载具（海蛾号 / 海虾号 / 独眼巨人号）中无法使用。可选联动 **FatigueSystem** 模组：使用后耐力恢复到 100，并按配置值降低疲劳值。使用期间右上角显示 HUD 面板（图标、状态文字、剩余秒数、进度条）。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/Stimulant"
+}

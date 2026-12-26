@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "timecontrolsuit",
+  "name": "时间控制套装",
+  "nameEn": "TimeControlSuit",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "时间控制套装：身体槽时间静止力场（依赖 EquippableItemIcons）",
+  "description": "## 时间控制套装\n\n为《深海迷航》添加一件身体槽装备「时间套装（Time Suit）」：装备后按热键在玩家位置展开一个持续数秒、半径 300 米的个人凝滞力场（复用原版凝滞枪的 `StasisSphere`），冻结周围所有动态刚体（生物、载具、掉落物等，玩家自身不受影响）；力场持续时间由充能决定——满充能 10 点、激活时每秒消耗 2 点（约 5 秒），松开/耗尽/卸下后自动取消，约 10 秒回满。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "equippableitemicons"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/TimeControlSuit"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "forcefieldhatches",
+  "name": "力场舱门",
+  "nameEn": "ForcefieldHatches",
+  "author": "wenyicoder",
+  "version": "1.2",
+  "tags": [
+    "基地与建造"
+  ],
+  "shortDescription": "力场舱门：可换色的力场基地舱门（自定义模型 / 物理通道）",
+  "description": "## 力场舱门\n\n为《深海迷航》添加一种用**先驱者风格力场**代替传统舱门的基地部件「力场舱门」：可以直接游过 / 走过，无需点击开关门。 本版同时把上游的采样/导出调试工具与刷屏日志全部移除，并补上游戏内「模组」选项页与简体中文本地化。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.2",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ForcefieldHatches"
+}

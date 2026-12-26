@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "resourcemonitor",
+  "name": "资源监视器",
+  "nameEn": "ResourceMonitor",
+  "author": "wenyicoder",
+  "version": "1.0.1",
+  "tags": [
+    "基地与建造"
+  ],
+  "shortDescription": "室内资源监视器屏幕，汇总并取用基地储物柜物品",
+  "description": "## 资源监视器\n\n可建造的**室内资源监视器**：放一个屏幕在基地或独眼巨人号里，它会汇总所有已连接储物柜里的物品数量， 并允许直接从屏幕上取用。两个尺寸：**Resource Monitor Screen Large / Small**。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ResourceMonitor"
+}

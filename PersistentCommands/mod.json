@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "persistentcommands",
+  "name": "持久化命令",
+  "nameEn": "PersistentCommands",
+  "author": "wenyicoder",
+  "version": "2.0.0.1",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "持久化命令：常驻作弊开关 + 不关成就",
+  "description": "## 持久化命令\n\n《深海迷航》模组：把开发者控制台里的作弊开关（`nocost`、`fastgrow`、`fastbuild` 等）变成可持久保存的 Mods 选项，进入存档 / 重新读档时自动重新生效，不用每次开局重新输入。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/PersistentCommands"
+}

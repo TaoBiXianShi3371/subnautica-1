@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "buildermodule",
+  "name": "建造模块",
+  "nameEn": "BuilderModule",
+  "author": "wenyicoder",
+  "version": "1.1.0",
+  "tags": [
+    "基地与建造",
+    "载具与装备"
+  ],
+  "shortDescription": "建造模块：载具内直接建造 / 拆除基地（海蛾号 / 海虾号）",
+  "description": "## 建造模块\n\n给海蛾号 / 海虾号新增一个可选中的建造模块：不离开载具就能打开建造菜单、摆放蓝图、建造和拆解设施。 英文名 **Builder Module**，作者 **Sazava**，版本 **1.1.0**，插件 GUID `com.sazava.buildermodule`。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BuilderModule"
+}

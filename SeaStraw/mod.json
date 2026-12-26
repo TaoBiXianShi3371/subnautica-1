@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "seastraw",
+  "name": "海吸管",
+  "nameEn": "SeaStraw",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "海吸管：手持补水工具 + 补水芯片",
+  "description": "## 海吸管\n\n《深海迷航》模组：新增可重复使用的水源 **海吸管（SeaStraw）** 与配套芯片 **补水芯片（Refiller Chip）**。海吸管装备在手上时，在水下按住鼠标右键可净化周围的水并充能，脱离水面后右键饮用；补水芯片装备在芯片槽后，会在水下为随身的海吸管缓慢自动补水。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeaStraw"
+}

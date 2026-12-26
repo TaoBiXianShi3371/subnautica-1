@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "rmhudtweaks",
+  "name": "HUD 微调",
+  "nameEn": "RmHudTweaks",
+  "author": "wenyicoder",
+  "version": "2.1.0",
+  "tags": [
+    "界面与便利",
+    "载具与装备"
+  ],
+  "shortDescription": "HUD 微调：隐藏准星文字 / 按键图标 / 工具提示等",
+  "description": "## HUD 微调\n\n清理 / 精简《深海迷航》准星与交互提示 HUD 的模组：隐藏目标名称、附加文本、按键图标、工具操作与信息、默认准星、潜水镜、交互图标，并可调整准星大小；另为**独眼巨人号（Cyclops）**驾驶舱增加可配置准星（始终显示 / 仅悬停控制按钮时显示、图标编号、速度按钮停留时间）。不改物品、无解锁条件、无键位。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.1.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/RmHudTweaks"
+}

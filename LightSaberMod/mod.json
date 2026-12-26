@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "lightsabermod",
+  "name": "光剑",
+  "nameEn": "LightSaberMod",
+  "author": "wenyicoder",
+  "version": "1.1.0",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "光剑：离子光剑，伤害 / 距离可调",
+  "description": "## 光剑\n\n在**工作台（Modification Station）**用一把热火刀加离子晶体等材料制作「离子光剑」（`Ionic Light Saber`，TechType / ClassID：`LightSaber`）。 光剑沿用热火刀的动作与近战判定，造成**灼热（Heat）**伤害：基础伤害 80 × 伤害倍率（默认 2 → 160）， 基础攻击距离 5 米 × 距离倍率（默认 2 → 10 米），带持续嗡鸣、挥砍与命中音效。 作者 digaoness，硬依赖 **Nautilus**。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/LightSaberMod"
+}

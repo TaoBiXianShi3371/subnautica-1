@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "showlockeditems",
+  "name": "显示未解锁物品",
+  "nameEn": "ShowLockedItems",
+  "author": "wenyicoder",
+  "version": "2.0.1",
+  "tags": [
+    "界面与便利"
+  ],
+  "shortDescription": "显示未解锁物品：未解锁蓝图也显示并提示解锁条件",
+  "description": "## 显示未解锁物品\n\n在合成、建造与 PDA 蓝图菜单里**显示尚未解锁物品的解锁条件**：把游戏标记为“隐藏”的节点变成“未知”显示出来， 提示需要通过扫描/分析什么物品解锁、或是复合科技的前置依赖，以及碎片扫描进度；未解锁的合成节点会调暗以便区分。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ShowLockedItems"
+}

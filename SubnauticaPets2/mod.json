@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "subnauticapets2",
+  "name": "深海宠物",
+  "nameEn": "SubnauticaPets2",
+  "author": "wenyicoder",
+  "version": "2.13.0",
+  "tags": [
+    "新内容"
+  ],
+  "shortDescription": "深海宠物：宠物控制台 / 制造机、10 种宠物与 DNA",
+  "description": "## 深海宠物\n\n在基地里驯养《深海迷航》生物的宠物系统：扫描样本中的 DNA、解锁宠物控制台与宠物制造机、制作并管理自己的宠物。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.13.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SubnauticaPets2"
+}

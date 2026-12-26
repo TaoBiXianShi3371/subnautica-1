@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "warpchip",
+  "name": "折跃芯片",
+  "nameEn": "WarpChip",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "折跃芯片：点按折跃、长按回城（依赖 EquippableItemIcons）",
+  "description": "## 折跃芯片\n\n给玩家添加一套「折跃」装备：**折跃芯片（Warp Chip）** / **终极折跃芯片（Ultimate Warp Chip）** 两枚芯片，以及 **折跃信标（Teleping beacon）**、**载具折跃模块（Teleping Vehicle Module）** 两件配套物品。装备芯片后按一个键即可向前方短距离折跃，长按同一按键约 5 秒可返回基地 / 命中的信标 / 装有模块的载具 / 逃生舱。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "equippableitemicons"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/WarpChip"
+}

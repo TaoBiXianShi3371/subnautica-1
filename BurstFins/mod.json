@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "burstfins",
+  "name": "爆发脚蹼",
+  "nameEn": "BurstFins",
+  "author": "wenyicoder",
+  "version": "1.0.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "爆发脚蹼：脚蹼槽短时冲刺加速（依赖 EquippableItemIcons）",
+  "description": "## 爆发脚蹼\n\n为《深海迷航》添加一件脚蹼装备「爆发脚蹼（Burst Fins）」：装备后获得常驻游泳/行走加速，按激活键可短时间爆发冲刺，松开（或再次按键）后消耗图标能量，能量耗尽自动结束，约 5 秒回满。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "equippableitemicons"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BurstFins"
+}

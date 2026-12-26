@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "drilltool",
+  "name": "钻头工具",
+  "nameEn": "DrillTool",
+  "author": "wenyicoder",
+  "version": "1.2.4",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "钻头工具：手持钻矿 / 伤害 / 自动收集，耗能 / 间隔 / 伤害可调",
+  "description": "## 钻头工具\n\n把《深海迷航》里的**手持钻头**加进游戏：不用海虾号也能直接钻大型矿藏，伤害/耗能/命中间隔可调，掉落物可自动吸进背包。作者 cammin，版本 1.2.4（基于上游 1.2.1，新增「随海蛾号一起解锁」，补全 Mods 选项页汉化）。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.2.4",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/DrillTool"
+}

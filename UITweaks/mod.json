@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "uitweaks",
+  "name": "界面微调",
+  "nameEn": "UITweaks",
+  "author": "wenyicoder",
+  "version": "1.1.0",
+  "tags": [
+    "界面与便利"
+  ],
+  "shortDescription": "界面微调：批量制作、PDA 调整、储物调整、信标开关等",
+  "description": "## 界面微调\n\n《深海迷航》综合界面/操作优化模组：批量制作（滚轮改制作数量）、PDA 调整（标签页热键 / 物品计数 / 清通知 / 信标开关按钮）、储物优化（一体化悬停操作 / 内容与空槽提示 / 多行标签 / 自动命名）、背包内重命名信标、建造菜单热键、读档按钮显示槽位 ID、加载时隐藏消息。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/UITweaks"
+}

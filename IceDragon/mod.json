@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "icedragon",
+  "name": "冰龙",
+  "nameEn": "IceDragon",
+  "author": "wenyicoder",
+  "version": "1.2.0",
+  "tags": [
+    "新内容"
+  ],
+  "shortDescription": "冰龙：冰龙利维坦 + 冰果树 + 冰湖群系（依赖 KalliesPropPack / ECCLibrary）",
+  "description": "## 冰龙\n\n在 4546B 新增冰龙利维坦（成体 / 幼体 / 卵）、冰果树与冰果、冷冻卤水碎片，以及带独立水体参数、天空、音乐与剧情语音的 **Icebergs（冰山）生态区**。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "ecclibrary"
+    },
+    {
+      "modId": "kalliesproppack"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/IceDragon"
+}

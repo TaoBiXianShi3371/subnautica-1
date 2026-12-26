@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "moonharvestleviathan",
+  "name": "月华利维坦",
+  "nameEn": "MoonHarvestLeviathan",
+  "author": "wenyicoder",
+  "version": "1.1.0",
+  "tags": [
+    "新内容"
+  ],
+  "shortDescription": "月华利维坦：新增利维坦生物（依赖 ECCLibrary）",
+  "description": "## 月华利维坦\n\n在沙丘区（Dunes）外海加入一只会发光的利维坦级掠食者 **Moon Harvest Leviathan（月华利维坦）**： 体长约 40–48 米，可被扫描解锁 PDA 百科条目，会主动追击玩家、有人驾驶的海蛾号/海虾号与独眼巨人号， 可自然生成或通过控制台生成；提供 Nautilus Mods 选项页调整生命、伤害、侦测距离与载具攻击行为。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "ecclibrary"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/MoonHarvestLeviathan"
+}

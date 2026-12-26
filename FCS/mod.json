@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "fcs",
+  "name": "FCS 系列模组（Nautilus 版）",
+  "nameEn": "FCS Series",
+  "author": "wenyicoder",
+  "version": "1.0.1.91",
+  "tags": [
+    "基地与建造",
+    "新内容"
+  ],
+  "shortDescription": "Alterra 科技生态大型合集，6 个插件。",
+  "description": "## FCS 系列模组（Nautilus 版）\n\n一套围绕「Alterra 科技生态」的大型模组合集，共 6 个插件，共享统一的 PDA 商店、全球基地网络与电量体系。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [],
+  "changelog": [],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/FCS"
+}

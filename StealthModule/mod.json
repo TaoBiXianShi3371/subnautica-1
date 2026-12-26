@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "stealthmodule",
+  "name": "隐身模块",
+  "nameEn": "StealthModule",
+  "author": "wenyicoder",
+  "version": "4.0.0",
+  "tags": [
+    "新内容",
+    "载具与装备"
+  ],
+  "shortDescription": "隐身模块：载具潜行，超出距离的生物不攻击",
+  "description": "## 隐身模块\n\n给载具（海蛾号 / 海虾号 / 独眼巨人号 / 载具框架载具）加**隐身模块**：让攻击性生物在一定距离外不会选中你作为攻击目标，并提供附近利维坦的距离指示。共 5 个等级，作者 Mikjaw。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "vehicleframework"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "4.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/StealthModule"
+}

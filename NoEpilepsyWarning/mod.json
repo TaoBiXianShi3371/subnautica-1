@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "noepilepsywarning",
+  "name": "去除癫痫警告",
+  "nameEn": "NoEpilepsyWarning",
+  "author": "wenyicoder",
+  "version": "5.0.1",
+  "tags": [
+    "界面与便利"
+  ],
+  "shortDescription": "去除癫痫警告：跳过启动画面的光敏性癫痫提示",
+  "description": "## 去除癫痫警告\n\n跳过游戏启动时的**闪光 / 光敏性癫痫警告**（StartScreen 上的 `FlashingLightsDisclaimer`），同时省掉警告强制停留的 4 秒等待。不改 UI 布局、不加物品、无解锁条件。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "5.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/NoEpilepsyWarning"
+}

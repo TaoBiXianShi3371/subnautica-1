@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "warpstabilizationsuit",
+  "name": "折跃稳定套装",
+  "nameEn": "WarpStabilizationSuit",
+  "author": "wenyicoder",
+  "version": "1.5.0",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "折跃稳定套装：防折跃传送（依赖 SuitLib）",
+  "description": "## 折跃稳定套装\n\n为《深海迷航》添加「折跃稳定套装（Warp Stabilization Suit）」与配套「折跃稳定手套（Warp Stabilization Gloves）」：同时装备在身体槽与手套槽后，裂空者（Warper）的折跃弹无法再把玩家传送位移；套装通过 SuitLib 使用强化潜水服的外观与属性（与原版强化潜水服同等的温度保护与减伤），并带有 Deathrun Remade 的耐压深度兼容。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "suitlib"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.5.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/WarpStabilizationSuit"
+}

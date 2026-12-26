@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "trfhabitatbuilder",
+  "name": "栖息地建造器",
+  "nameEn": "TrfHabitatBuilder",
+  "author": "wenyicoder",
+  "version": "1.2.2",
+  "tags": [
+    "基地与建造",
+    "载具与装备"
+  ],
+  "shortDescription": "栖息地建造器：开局解锁的 Terraformer 风格建造枪 + 锁定蓝图 / 标签页",
+  "description": "## 栖息地建造器\n\n《深海迷航》模组：新增一把**建造枪·改良型（Improved Habitat Builder，TechType `TrfBuilder`）**，使用 Terraformer 的模型与动画，但功能与原版建造枪（`BuilderTool`）一致——可建造、拆除基地设施并消耗手持工具的电量。本版（1.2.2）相对上游 1.2.0：改名为「建造枪·改良型」并更新描述；配方改为 5 种材料（新增钻石 ×5 与原版建造枪 ×1）；蓝图改为**随原版建造枪一起解锁**（不再开局解锁，老存档自动补解锁）；手持本工具建造与解构速度为原版建造枪的 **2 倍**（原版建造枪保持原速）。原版建造枪不会被替换，可以同时在两种建造枪之间分别限制可用的标签页与蓝图。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.2.2",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/TrfHabitatBuilder"
+}

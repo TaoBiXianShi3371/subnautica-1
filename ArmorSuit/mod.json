@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "armorsuit",
+  "name": "装甲服",
+  "nameEn": "ArmorSuit",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "装甲服：身体槽 + 装甲手套自适应减伤",
+  "description": "## 装甲服\n\n《深海迷航》模组：新增可制造的装备 **装甲服（Armor Suit）** 与 **装甲手套（Armor Gloves）**，以及中间材料 **离子纤维（Ion Fibers）**。装甲服会对当前选定的伤害类型提供高额减伤（单件 45%，两件合计 90%），可通过热键在 8 种防御类型之间切换，或自动适应当前受到的伤害类型；外观会随防御类型变色，并替换强化潜水服的贴图。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "suitlib"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ArmorSuit"
+}

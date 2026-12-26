@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "seamothairbladder",
+  "name": "海蛾号气囊",
+  "nameEn": "SeamothAirBladder",
+  "author": "wenyicoder",
+  "version": "1.1.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "海蛾号气囊：可制作的气囊模块（浮力可调）",
+  "description": "## 海蛾号气囊\n\n为《深海迷航》增加一个海蛾号升级模块「海蛾号气囊（Seamoth Air Bladder）」：装进海蛾号的升级模块槽后，按对应的快捷槽（Selectable 模块按键）即可在水下向海蛾号充气，获得额外浮力快速上浮；再次按下放气。气量有限，用完后自动放气，浮在水面附近/停靠月池时自动回充，并在海蛾号 HUD 模块图标上显示剩余气量圆环。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.1.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeamothAirBladder"
+}

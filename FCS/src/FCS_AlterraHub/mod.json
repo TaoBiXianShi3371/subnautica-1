@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "fcsalterrahub",
+  "name": "FCS 核心框架（AlterraHub）",
+  "nameEn": "FCS Alterra Hub (Nautilus Edition)",
+  "author": "wenyicoder",
+  "version": "1.0.1.91",
+  "tags": [
+    "基地与建造",
+    "新内容"
+  ],
+  "shortDescription": "FCS 系列核心框架，其余五个插件依赖它。",
+  "description": "## FCS 核心框架（AlterraHub）\n\nFCS 系列核心框架，其余五个插件依赖它。制造工作站、提货站、无人机停机坪、矿石消耗机、赞助者雕像。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1.91",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/FCS/src/FCS_AlterraHub"
+}

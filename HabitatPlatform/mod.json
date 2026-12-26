@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "habitatplatform",
+  "name": "海上栖息平台",
+  "nameEn": "HabitatPlatform",
+  "author": "wenyicoder",
+  "version": "2.1.0",
+  "tags": [
+    "基地与建造"
+  ],
+  "shortDescription": "基地平台，扩展建造空间",
+  "description": "## 海上栖息平台\n\n基地平台（Habitat Platform）模组，**Nautilus 版**（v2.1.0）。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.1.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/HabitatPlatform"
+}

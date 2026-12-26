@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "fcsenergysolutions",
+  "name": "FCS 能源（EnergySolutions）",
+  "nameEn": "FCS Energy Solutions (Nautilus Edition)",
+  "author": "wenyicoder",
+  "version": "1.0.2.1",
+  "tags": [
+    "基地与建造",
+    "新内容"
+  ],
+  "shortDescription": "FCS 系列能源设备：AlterraGen、太阳能集群、电力储存、远程输电塔、通用充电器、JetStream T242。",
+  "description": "## FCS 能源（EnergySolutions）\n\nFCS 系列能源设备插件：AlterraGen、太阳能集群、电力储存、远程输电塔、通用充电器、JetStream T242。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "fcsalterrahub"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.2.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/FCS/src/FCS_EnergySolutions"
+}

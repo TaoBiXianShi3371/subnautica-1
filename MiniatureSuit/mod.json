@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "miniaturesuit",
+  "name": "微缩套装",
+  "nameEn": "MiniatureSuit",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "界面与便利"
+  ],
+  "shortDescription": "微缩套装：身体槽缩小到半身（内置 HUD 图标）",
+  "description": "## 微缩套装\n\n穿上后可将玩家缩小到一半大小的套装：装备到身体槽后，屏幕快捷栏旁会出现一个可充能的套装图标，按 **F**（可改）即可在「原尺寸 ↔ 半尺寸」之间切换，激活时会消耗充能，耗尽自动恢复原尺寸。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/MiniatureSuit"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "sonarchip",
+  "name": "声纳芯片",
+  "nameEn": "SonarChip",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "声纳芯片：按 J 声纳脉冲（依赖 EquippableItemIcons）",
+  "description": "## 声纳芯片\n\n一个可制造、装备在芯片槽的「声纳芯片」：装备后 HUD 快捷栏旁出现旋转的声纳图标，按一下热键就会从玩家位置发出一次声纳脉冲（`SNCameraRoot.main.SonarPing()`，效果与海蛾号声纳同款的声纳屏显特效）。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "equippableitemicons"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SonarChip"
+}

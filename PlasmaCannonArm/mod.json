@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "plasmacannonarm",
+  "name": "海虾号等离子炮机械臂",
+  "nameEn": "PlasmaCannonArm",
+  "author": "wenyicoder",
+  "version": "1.8",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "海虾号等离子炮机械臂：发射小型等离子弹",
+  "description": "## 海虾号等离子炮机械臂\n\n给海虾号（P.R.A.W.N）加一个**等离子炮机械臂**：发射小型等离子弹，对大型攻击性生物造成高额伤害。作者 Senna。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "seamotharms"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.8",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/PlasmaCannonArm"
+}

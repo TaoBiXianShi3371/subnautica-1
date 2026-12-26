@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "torpedoimprovements",
+  "name": "鱼雷改进",
+  "nameEn": "TorpedoImprovements",
+  "author": "wenyicoder",
+  "version": "1.0.5",
+  "tags": [
+    "界面与便利",
+    "载具与装备"
+  ],
+  "shortDescription": "鱼雷改进：海蛾号 4 槽鱼雷舱 + HUD，冷却 / 储物尺寸可调",
+  "description": "## 鱼雷改进\n\n把海蛾号（Seamoth）的鱼雷舱从 2 个扩成 4 个（对应 4 个升级模块槽），新增 4 个鱼雷舱的 HUD 指示、主用鱼雷切换、每个鱼雷舱的储物区大小与鱼雷发射冷却调节。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.5",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/TorpedoImprovements"
+}

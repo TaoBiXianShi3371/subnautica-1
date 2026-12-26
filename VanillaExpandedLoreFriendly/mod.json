@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "vanillaexpandedlorefriendly",
+  "name": "原版扩展（背景友好）",
+  "nameEn": "VanillaExpandedLoreFriendly",
+  "author": "wenyicoder",
+  "version": "1.0.1",
+  "tags": [
+    "基地与建造"
+  ],
+  "shortDescription": "原版扩展（背景友好）：炮塔 / 钻井站 / 传送平台等大量建筑",
+  "description": "## 原版扩展（背景友好）\n\n给《深海迷航》加入一批\"符合背景设定\"的基地与防御内容：科幻储物箱/储物柜/橱柜、便携式发电站、 （高级）太阳能板、警报器、钻井站、传送平台、三种自动炮塔（爆能 MK1 / 等离子 / 鱼雷）、 弹药补给站、三种炮塔弹药与\"死神利维坦肉\"食物。作者 Shaanig03（Nexus mod 2561），版本 1.0.1。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/VanillaExpandedLoreFriendly"
+}

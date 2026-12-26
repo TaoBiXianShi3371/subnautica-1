@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "alienrifle",
+  "name": "外星步枪",
+  "nameEn": "AlienRifle",
+  "author": "wenyicoder",
+  "version": "2.7.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "可用的外星遗物步枪，新增 MK2 / MK3 升级线，全电池兼容",
+  "description": "## 外星步枪\n\n把 Quarantine Enforcement Platform 玻璃柜里那把**外星遗物步枪**变成能用的武器：右键蓄力发射反射光束， `F` 切换瞄准（持枪时准星旁会提示「按 F 瞄准」）。在 QEP 底层**扫描那把步枪**解锁蓝图，工作台制造。需要 **Nautilus**。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.7.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/AlienRifle"
+}

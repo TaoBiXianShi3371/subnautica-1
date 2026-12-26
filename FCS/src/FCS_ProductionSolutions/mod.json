@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "fcsproductionsolutions",
+  "name": "FCS 生产（ProductionSolutions）",
+  "nameEn": "FCS Production Solutions (Nautilus Edition)",
+  "author": "wenyicoder",
+  "version": "1.0.1.117",
+  "tags": [
+    "基地与建造",
+    "新内容"
+  ],
+  "shortDescription": "FCS 系列生产设备：深钻井、自动合成器、水培采集器、复制机、物质分析仪。",
+  "description": "## FCS 生产（ProductionSolutions）\n\nFCS 系列生产设备插件：深钻井、自动合成器、水培采集器、复制机、物质分析仪。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "fcsalterrahub"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1.117",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/FCS/src/FCS_ProductionSolutions"
+}

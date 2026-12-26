@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "cyclopslasercannon",
+  "name": "独眼巨人号激光炮",
+  "nameEn": "CyclopsLaserCannon",
+  "author": "wenyicoder",
+  "version": "2.5.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "独眼巨人号激光炮模块，修复卡在炮塔视角退不出来",
+  "description": "## 独眼巨人号激光炮\n\n把独眼巨人号变成带先驱者科技的武装潜艇：把一个**激光炮模块**插进升级控制台，驾驶时就能从炮塔视角瞄准、 发射激光。需要 **Nautilus**。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.5.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CyclopsLaserCannon"
+}

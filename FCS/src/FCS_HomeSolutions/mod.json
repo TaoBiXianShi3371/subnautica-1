@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "fcshomesolutions",
+  "name": "FCS 家居（HomeSolutions）",
+  "nameEn": "FCS Home Solutions (Nautilus Edition)",
+  "author": "wenyicoder",
+  "version": "1.1.1.96",
+  "tags": [
+    "基地与建造",
+    "新内容"
+  ],
+  "shortDescription": "FCS 系列家居装饰：27 件家具，含量子传送门、量子载具平台、电梯、Peeper 酒吧。",
+  "description": "## FCS 家居（HomeSolutions）\n\nFCS 系列家居与装饰插件：27 件家具装饰，含量子传送门、量子载具平台、电梯、Peeper 酒吧。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "fcsalterrahub"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.1.1.96",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/FCS/src/FCS_HomeSolutions"
+}

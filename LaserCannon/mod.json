@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "lasercannon",
+  "name": "激光炮",
+  "nameEn": "LaserCannon",
+  "author": "wenyicoder",
+  "version": "2.4.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "海蛾号激光炮模块，修复模块与蓝图\"时有时无\"",
+  "description": "## 激光炮\n\n海蛾号升级模块：装上后驾驶时用快速槽键选中，按住左键从两侧鱼雷管发射激光，能烧敌人、砸碎矿块。 需要 **Nautilus**。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.4.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/LaserCannon"
+}

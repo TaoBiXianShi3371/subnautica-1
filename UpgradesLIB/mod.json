@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "upgradeslib",
+  "name": "升级库（前置库）",
+  "nameEn": "UpgradesLIB",
+  "author": "wenyicoder",
+  "version": "1.4.0.2",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "升级库（前置库）：手持升级制造机与自定义升级面板 API",
+  "description": "## 升级库（前置库）\n\n《深海迷航》的**升级模块公共前置库**：提供「手持升级制造机」、可挂载到任意工具/装备上的自定义升级面板容器，以及给其它模组复用的升级模块 / 装备槽注册工具。自身只添加一台手持制造机（蓝图 + 配方 + 手持工具），其余内容由依赖它的模组（如 `AirBladderUpgrades`）通过公共 API 注册。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.4.0.2",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/UpgradesLIB"
+}

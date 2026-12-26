@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "seaglideboosting",
+  "name": "水下推进器加速",
+  "nameEn": "SeaglideBoosting",
+  "author": "wenyicoder",
+  "version": "1.0.1",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "水下推进器加速：按住左 Shift 加速，速度/耗能倍率可调",
+  "description": "## 水下推进器加速\n\n按住加速键让**水下推进器（Seaglide）**提速，代价是额外耗电。不改原版 UI、不加新物品、无解锁条件——拿到原版水下推进器即可使用。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeaglideBoosting"
+}

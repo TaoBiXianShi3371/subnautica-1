@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "subnauticamap",
+  "name": "地图",
+  "nameEn": "SubnauticaMap",
+  "author": "wenyicoder",
+  "version": "1.5.13",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "PDA 世界地图、迷雾、资源与信标图标",
+  "description": "## 地图\n\n给 PDA 的「标记」标签页加一张可缩放的世界地图：地表层、蛇菇洞、熔岩层 I/II、失落之河之间一键切换， 带战争迷雾、资源 / 信标 / 扫描室 / 载具图标、鼠标处坐标与坐标拾取、地图笔记，以及一个设置面板。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [],
+  "changelog": [
+    {
+      "version": "1.5.13",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SubnauticaMap"
+}

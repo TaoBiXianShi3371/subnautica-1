@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "ventgardenspawns",
+  "name": "大型花园水母生成",
+  "nameEn": "VentGardenSpawns",
+  "author": "wenyicoder",
+  "version": "1",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "大型花园水母生成：沙丘区 4 只大型花园水母（纯数据，需 Epic Structure Loader）",
+  "description": "## 大型花园水母生成\n\n在《深海迷航》的**沙丘（Dunes）**新增 **4 个成年花园水母（`LargeVentGarden`）固定生成点**，把《零度之下》的成年花园水母作为大型场景生物放进初代地图。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "bztosnloader"
+    },
+    {
+      "modId": "belowzerocreatures"
+    },
+    {
+      "modId": "epicstructureloader"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/VentGardenSpawns"
+}

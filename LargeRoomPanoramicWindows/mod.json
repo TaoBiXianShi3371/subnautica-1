@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "largeroompanoramicwindows",
+  "name": "大房间全景窗",
+  "nameEn": "LargeRoomPanoramicWindows",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "基地与建造"
+  ],
+  "shortDescription": "大房间全景窗：相邻原版窗户自动连成全景窗",
+  "description": "## 大房间全景窗\n\n在大房间（Large Room）同一面墙上连续放置原版「窗户」，相邻的窗户会自动拼成一整条全景窗；再放第三扇继续延伸，拆掉中间一扇则自动断开并恢复两侧原版框体。读档时对存档里已有的大房间基地同样生效。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/LargeRoomPanoramicWindows"
+}

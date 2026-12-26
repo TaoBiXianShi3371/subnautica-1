@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "shadowstalkerleviathan",
+  "name": "暗影潜行利维坦",
+  "nameEn": "ShadowStalkerLeviathan",
+  "author": "wenyicoder",
+  "version": "3.1",
+  "tags": [
+    "新内容",
+    "载具与装备"
+  ],
+  "shortDescription": "暗影潜行利维坦：利维坦生物 + 生物制造机 / 水晶刀 / 鳞甲潜水服",
+  "description": "## 暗影潜行利维坦\n\n在 4546B 深海加入两只巨型利维坦：**暗影潜行利维坦**（120 米，9,000 HP，栖息于大堡礁 / 熔岩区 / 库什区）与死区的 **虚空泰坦**亚种（240 米，18,000 HP，蓝黑伪装、只露蓝色发光双眼、对视 5 秒触发攻击）；附带 18 号逃生舱、潜行者水晶 / 鳞片、生物制造机、水晶刀、鳞甲潜水服与完整 PDA 剧情（求救语音、首见警告、百科词条）。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "3.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ShadowStalkerLeviathan"
+}

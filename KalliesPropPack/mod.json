@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "kalliesproppack",
+  "name": "卡莉道具包",
+  "nameEn": "KalliesPropPack",
+  "author": "wenyicoder",
+  "version": "1.3.18",
+  "tags": [
+    "新内容"
+  ],
+  "shortDescription": "卡莉道具包：实验室构件、珊瑚礁植被与 4 个自定义生态区",
+  "description": "## 卡莉道具包\n\n为《深海迷航》添加一整套可复用的场景道具预置体：实验室模块化构件（灯具、墙板、地板、玻璃窗、立柱、走道、楼梯、护栏、贴花）、珊瑚礁与植被、接线套件零件、海带根与染色草、单细胞地形、先驱者建筑残件、生物尸体、环境特效和 4 个自定义生态区，并附带对应环境音与触手攻击音效。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.3.18",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/KalliesPropPack"
+}

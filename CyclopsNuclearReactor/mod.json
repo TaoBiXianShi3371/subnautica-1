@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "cyclopsnuclearreactor",
+  "name": "独眼巨人号核反应堆",
+  "nameEn": "CyclopsNuclearReactor",
+  "author": "wenyicoder",
+  "version": "4.2.5",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "独眼巨人号核反应堆",
+  "description": "## 独眼巨人号核反应堆\n\n为《深海迷航》独眼巨人号添加核反应堆的模组。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "morecyclopsupgrades"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "4.2.5",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CyclopsNuclearReactor"
+}

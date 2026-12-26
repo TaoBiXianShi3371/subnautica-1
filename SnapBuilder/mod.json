@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "snapbuilder",
+  "name": "吸附建造",
+  "nameEn": "SnapBuilder",
+  "author": "wenyicoder",
+  "version": "2.4.2",
+  "tags": [
+    "基地与建造"
+  ],
+  "shortDescription": "网格吸附建造，建造距离可调（不依赖 Nautilus）",
+  "description": "## 吸附建造\n\n**网格吸附建造**：所有可建造物都能对齐到网格；瞄准墙面或物品侧面时自动吸附到表面；建造距离可放大； 键位与参数可用 Configuration Manager 在游戏内调整。兼容 2025 补丁与各 Steam 分支，与 Decorations Mod 兼容。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [],
+  "changelog": [
+    {
+      "version": "2.4.2",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SnapBuilder"
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "biggeraquariums",
+  "name": "更大水族馆",
+  "nameEn": "BiggerAquariums",
+  "author": "wenyicoder",
+  "version": "1.6.3",
+  "tags": [
+    "基地与建造"
+  ],
+  "shortDescription": "更大水族馆：4 种新鱼缸 + 观景舱水族馆",
+  "description": "## 更大水族馆\n\n在生存模式里增加 4 种新的房间水族馆（克隆原版水族馆），以及 1 个以**观景舱（Observatory）**为基础改造的可养鱼、可存物的观景舱水族馆基地部件；同时给原版水族馆加上气泡环境音效。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.6.3",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BiggerAquariums"
+}

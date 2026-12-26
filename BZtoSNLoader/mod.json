@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "bztosnloader",
+  "name": "零度之下内容加载器",
+  "nameEn": "BZtoSNLoader",
+  "author": "wenyicoder",
+  "version": "1.2.0",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "零度之下内容加载器（前置库）：从 BZ 加载 bundle / 音频 / 语言",
+  "description": "## 零度之下内容加载器\n\n**Below Zero to Subnautica Loader**：让《深海迷航》（Subnautica 1）的模组在运行时直接读取本机 《深海迷航：零度之下》（Subnautica: Below Zero）的 Addressables 资源包、FMOD 音频库和语言文件， 是 Below Zero Creatures 等内容移植模组的前置库。库自己不给游戏添加任何物品或生物。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BZtoSNLoader"
+}

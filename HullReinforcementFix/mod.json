@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "hullreinforcementfix",
+  "name": "船体加固修复",
+  "nameEn": "HullReinforcementFix",
+  "author": "wenyicoder",
+  "version": "1.2.7",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "船体加固修复：让加固模块真正降低碰撞自伤",
+  "description": "## 船体加固修复\n\n船体加固修复：让加固模块真正降低碰撞自伤",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.2.7",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/HullReinforcementFix"
+}

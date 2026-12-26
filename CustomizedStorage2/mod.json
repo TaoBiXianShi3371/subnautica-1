@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "customizedstorage2",
+  "name": "自定义储物（已整合高级储存）",
+  "nameEn": "CustomizedStorage2",
+  "author": "wenyicoder",
+  "version": "2.0.4",
+  "tags": [
+    "界面与便利",
+    "载具与装备"
+  ],
+  "shortDescription": "背包 / 储物柜 / 载具储物尺寸可调 + 滚动界面（两个上游模组合并）",
+  "description": "## 自定义储物（已整合高级储存）\n\n**一个模组，两件事**：把背包、储物柜、载具储物、生物反应器、海水过滤机的**尺寸**改成你想要的， 再用**滚动界面**让超出的部分能翻着看。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "2.0.4",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CustomizedStorage2"
+}

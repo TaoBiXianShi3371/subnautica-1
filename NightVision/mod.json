@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "nightvision",
+  "name": "夜视芯片",
+  "nameEn": "NightVision",
+  "author": "wenyicoder",
+  "version": "1.2.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "夜视芯片：装备后按 Z 切换夜视",
+  "description": "## 夜视芯片\n\n为潜水 HUD 增加夜视功能：装备「夜视芯片」后按 `Z` 切换，开启时把环境光调成高亮度绿色，关闭或卸下芯片后恢复原本的环境光。作者 mrjumpscare（据插件 GUID）。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.2.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/NightVision"
+}

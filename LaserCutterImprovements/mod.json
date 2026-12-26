@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "lasercutterimprovements",
+  "name": "激光切割器改进",
+  "nameEn": "LaserCutterImprovements",
+  "author": "wenyicoder",
+  "version": "0.1.2b",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "激光切割器改进：Mk2 / Mk3 激光切割器",
+  "description": "## 激光切割器改进\n\n给《深海迷航》的**激光切割器**增加两级可制作升级：**Mk2** 能灼烧生物 / 有机目标并采集植物，**Mk3** 进一步提高伤害、射程、切割与耗能表现，还能像海虾号钻臂一样直接开采 `Drillable` 矿藏。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "0.1.2b",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/LaserCutterImprovements"
+}

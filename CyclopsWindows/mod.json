@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "cyclopswindows",
+  "name": "独眼巨人号窗户",
+  "nameEn": "CyclopsWindows",
+  "author": "wenyicoder",
+  "version": "1.0.1",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "独眼巨人号窗户：终端按钮翻转储物柜",
+  "description": "## 独眼巨人号窗户\n\n在独眼巨人号的载具存储终端界面上新增一个按钮：点一下把所有储物柜翻到另一侧（露出挡在柜子后面的舷窗），再点一下翻回去。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CyclopsWindows"
+}

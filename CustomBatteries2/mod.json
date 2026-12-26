@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "custombatteries2",
+  "name": "自定义电池（紫版）",
+  "nameEn": "CustomBatteries2",
+  "author": "wenyicoder",
+  "version": "1.0.3",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "自定义电池（紫版）：深层电池 / 动力电池、酶充电离子电池",
+  "description": "## 自定义电池（紫版）\n\n为《深海迷航》添加可由文本包扩展的自定义电池 / 动力电池：内置 **21 个文本包**，共 42 个电池 / 动力电池（原有 **深层电池 / 深层动力电池** `MidGameBatteries` 250 / 500 电量、**酶充电离子电池 / 酶充电离子动力电池** `EnzymeChargedBatteries` 1000 / 2000 电量，另加 19 个社区文本包，见下方清单），并把电池与动力电池从工作台「资源 → 电子元件」拆到独立标签页。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CustomBatteries2"
+}

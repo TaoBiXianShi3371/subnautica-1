@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "ramunesworkbench",
+  "name": "拉穆恩工作台",
+  "nameEn": "RamunesWorkbench",
+  "author": "wenyicoder",
+  "version": "5.0.1",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "拉穆恩工作台：带标签页的新工作台（SeaglideUpgrades 等前置库）",
+  "description": "## 拉穆恩工作台\n\n《深海迷航》的**可建造工作台**，用于集中制作 RamuneNeptune 系列模组新增的物品（例如水下推进器升级 MK1 / MK2 / MK3）。工作台自带 10 个分类标签页，并允许其它模组通过 Nautilus 全局消息把自己的标签页与配方挂进来。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "5.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/RamunesWorkbench"
+}

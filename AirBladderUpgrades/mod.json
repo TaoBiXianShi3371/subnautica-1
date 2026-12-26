@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "airbladderupgrades",
+  "name": "气囊升级",
+  "nameEn": "AirBladderUpgrades",
+  "author": "wenyicoder",
+  "version": "0.1.7.5",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "气囊升级：容量 / 推力各 3 级（依赖 UpgradesLIB）",
+  "description": "## 气囊升级\n\n为**气囊（Air Bladder）**添加 3 级容量升级与 3 级推力升级，共 6 个可安装到气囊升级槽位的模块。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "upgradeslib"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "0.1.7.5",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/AirBladderUpgrades"
+}

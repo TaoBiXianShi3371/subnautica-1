@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "shieldsuit",
+  "name": "护盾服",
+  "nameEn": "ShieldSuit",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "界面与便利",
+    "载具与装备"
+  ],
+  "shortDescription": "护盾服：身体槽护盾，按 F 开启（内置 HUD 图标）",
+  "description": "## 护盾服\n\n为《深海迷航》增加一件可制作的装备 **护盾服**（TechType `ShieldSuitItem`，占身体槽位）：装备后按快捷键可开启短时个人护盾，期间免疫一切伤害；护盾耗尽后自动关闭并快速回充。蓝图随原版「独眼巨人号护盾发生器」（`CyclopsShieldModule`）一并解锁，在 **工作台（Fabricator）→ Personal → Equipment** 制造。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ShieldSuit"
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "voidmawleviathan",
+  "name": "虚空巨口利维坦",
+  "nameEn": "VoidmawLeviathan",
+  "author": "wenyicoder",
+  "version": "1.0.3",
+  "tags": [
+    "新内容"
+  ],
+  "shortDescription": "虚空巨口利维坦：新增利维坦生物（依赖 ECCLibrary）",
+  "description": "## 虚空巨口利维坦\n\n在深海峡谷、断崖与火山口边缘加入一只巨大披甲龙形利维坦 **Voidmaw Leviathan（虚空巨口利维坦）**： 体长 65–78 米，可被扫描解锁 PDA 百科条目，会主动追击玩家、海蛾号 / 海虾号（含整船抓取与撕扯）以及独眼巨人号， 可自然生成或通过控制台生成；提供 Nautilus Mods 选项页控制 5 个生成点与独眼巨人号忽略条件。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "ecclibrary"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.3",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/VoidmawLeviathan"
+}

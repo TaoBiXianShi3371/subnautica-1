@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "fcslifesupportsolutions",
+  "name": "FCS 生命维持（LifeSupportSolutions）",
+  "nameEn": "FCS Life Support Solutions (Nautilus Edition)",
+  "author": "wenyicoder",
+  "version": "1.0.1.13",
+  "tags": [
+    "基地与建造",
+    "新内容"
+  ],
+  "shortDescription": "FCS 系列生命维持设备：基地供氧单元、氧气罐、迷你医疗舱、能量药丸售货机。",
+  "description": "## FCS 生命维持（LifeSupportSolutions）\n\nFCS 系列生命维持设备插件：基地供氧单元、基地氧气罐、迷你医疗舱、能量药丸售货机。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "fcsalterrahub"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1.13",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/FCS/src/FCS_LifeSupportSolutions"
+}

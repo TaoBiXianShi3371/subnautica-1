@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "tessopatherio",
+  "name": "泰索帕瑟里奥",
+  "nameEn": "Tessopatherio",
+  "author": "wenyicoder",
+  "version": "1.0.1",
+  "tags": [
+    "新内容"
+  ],
+  "shortDescription": "泰索帕瑟里奥：新增敌对利维坦生物（依赖 ECCLibrary）",
+  "description": "## 泰索帕瑟里奥\n\n给 4546B 加入一只名叫 **Tessopatherio（泰索帕瑟里奥）** 的敌对利维坦级生物： 体长约 60–70 米，会在火山口边缘附近 10 个生物群系自然生成并追猎玩家，也会在虚空（生态死区） 替换一部分幽灵利维坦生成（在虚空中反而温顺、不主动攻击）。带完整行为树、PDA 百科条目与扫描解锁。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "ecclibrary"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/Tessopatherio"
+}

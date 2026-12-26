@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "spywatch",
+  "name": "间谍手表",
+  "nameEn": "SpyWatch",
+  "author": "wenyicoder",
+  "version": "1.0.0",
+  "tags": [
+    "载具与装备"
+  ],
+  "shortDescription": "间谍手表：芯片槽隐身手表（按 Z 隐身，依赖 EquippableItemIcons）",
+  "description": "## 间谍手表\n\n为《深海迷航》添加一枚可装备在芯片槽的「间谍手表」：装备后按可配置按键（默认 `Z`）切换隐身，隐身期间玩家身体材质替换为隐身材质且不会被生物攻击；再次按键、卸下手表或离开世界后恢复原材质。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    },
+    {
+      "modId": "equippableitemicons"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SpyWatch"
+}

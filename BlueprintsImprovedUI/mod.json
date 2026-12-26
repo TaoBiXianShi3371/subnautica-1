@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "blueprintsimprovedui",
+  "name": "蓝图界面优化",
+  "nameEn": "BlueprintsImprovedUI",
+  "author": "wenyicoder",
+  "version": "1.0.2",
+  "tags": [
+    "界面与便利"
+  ],
+  "shortDescription": "蓝图界面优化：压缩配方图标，一屏更多蓝图",
+  "description": "## 蓝图界面优化\n\n把 PDA「蓝图」标签页的配方图标压缩到 1×1 背包格大小，并缩小进度条与图钉，让一屏显示更多蓝图、少滚动。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [],
+  "changelog": [
+    {
+      "version": "1.0.2",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BlueprintsImprovedUI"
+}

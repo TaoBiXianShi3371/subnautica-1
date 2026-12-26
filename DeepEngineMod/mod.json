@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "deepenginemod",
+  "name": "深海引擎",
+  "nameEn": "DeepEngineMod",
+  "author": "wenyicoder",
+  "version": "1.0.1",
+  "tags": [
+    "玩法与平衡"
+  ],
+  "shortDescription": "深海引擎：户外深度发电机，越深发电越多（配置 / Mods 选项）",
+  "description": "## 深海引擎\n\n为《深海迷航》添加一台可建造的深海压力发电机「深海引擎 MK1」：放在水下后按深度持续发电，可为 15 米内的基地供电。 作者 AndreaDev3D。",
+  "updatedAt": "2026-12-26",
+  "dependencies": [
+    {
+      "modId": "nautilus"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-26",
+      "notes": "新增包内 mod.json 元数据。"
+    }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/DeepEngineMod"
+}
