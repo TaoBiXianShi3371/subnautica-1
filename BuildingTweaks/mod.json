@@ -29,5 +29,12 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BuildingTweaks"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BuildingTweaks",
+  "cover": "screenshots/BuildingTweaks-1.jpg",
+  "screenshots": [
+    "screenshots/BuildingTweaks-1.jpg",
+    "screenshots/BuildingTweaks-2.jpg",
+    "screenshots/BuildingTweaks-3.jpg",
+    "screenshots/BuildingTweaks-4.jpg"
+  ]
 }
