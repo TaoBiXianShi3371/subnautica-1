@@ -23,5 +23,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/AncientSword"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/AncientSword",
+  "cover": "screenshots/AncientSword-1.jpg",
+  "screenshots": [
+    "screenshots/AncientSword-1.jpg",
+    "screenshots/AncientSword-2.jpg"
+  ]
 }
