@@ -19,5 +19,9 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BlueprintsImprovedUI"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BlueprintsImprovedUI",
+  "cover": "screenshots/BlueprintsImprovedUI-1.jpg",
+  "screenshots": [
+    "screenshots/BlueprintsImprovedUI-1.jpg"
+  ]
 }
