@@ -26,5 +26,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BloopAndBlaza"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BloopAndBlaza",
+  "cover": "screenshots/BloopAndBlaza-1.jpg",
+  "screenshots": [
+    "screenshots/BloopAndBlaza-1.jpg",
+    "screenshots/BloopAndBlaza-2.jpg",
+    "screenshots/BloopAndBlaza-3.jpg"
+  ]
 }
