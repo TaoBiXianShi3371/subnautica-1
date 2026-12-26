@@ -23,5 +23,9 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BZtoSNLoader"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BZtoSNLoader",
+  "cover": "screenshots/BZtoSNLoader-1.jpg",
+  "screenshots": [
+    "screenshots/BZtoSNLoader-1.jpg"
+  ]
 }
