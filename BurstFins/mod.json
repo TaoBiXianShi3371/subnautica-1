@@ -26,5 +26,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BurstFins"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BurstFins",
+  "cover": "screenshots/BurstFins-1.jpg",
+  "screenshots": [
+    "screenshots/BurstFins-1.jpg",
+    "screenshots/BurstFins-2.jpg",
+    "screenshots/BurstFins-3.jpg"
+  ]
 }
