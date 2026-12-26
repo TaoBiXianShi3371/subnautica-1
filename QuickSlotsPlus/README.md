@@ -3,6 +3,7 @@
 把玩家快捷栏从原版 5 个扩展到最多 **20 个**，每个槽位独立键位（默认 `6 7 8 9 0 - =`），
 槽位上可显示快捷键标签，并支持 `allowItems.json` 把指定物品固定到指定槽位。
 
+> 当前版本：**3.2.3**（2026-12-26 重新打包：补 `mod.json` / `screenshots/`，并带上 Mods 选项页的中文标题）。
 > 本目录是从上游 **3.2.0** 的成品 DLL 反编译后重新编译的源码。依赖 **Nautilus**（1.0.0-pre.56），
 > 用它的 `EnumBuilder` 注册新按键，`OptionsPanelHandler` 注册设置页。
 
@@ -13,7 +14,8 @@
 ```
 BepInEx/plugins/QuickSlotsPlus/
 ├── QuickSlotsPlus.dll
-└── Localization/           # 39 种语言，含简体 / 繁体中文
+├── Localization/           # 39 种语言，含简体 / 繁体中文
+└── mod.json                # 模组管理器 v0.2.0+ 的包内元数据
 ```
 
 进游戏后 **选项 → Mods → QuickSlots+**：
@@ -72,3 +74,5 @@ BepInEx/plugins/QuickSlotsPlus/
 
 - `src/QuickSlotsPlus/`：源码、csproj、`assets/Localization/`
 - `work/`：`package.py`；`original/` 是上游原包（不入库）
+- `mod.json`：按《模组自描述文件 mod.json 规范 v1》填写的包内元数据，`package.py` 会一起打进 zip
+- `screenshots/`：模组管理器里「已安装模组」页的实拍截图（`01-manager-installed.png`），同时作为 `cover`

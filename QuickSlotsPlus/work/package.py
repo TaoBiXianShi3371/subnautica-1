@@ -1,4 +1,4 @@
-"""Stage and zip the Quick Slots Plus plugin (DLL + Localization + LICENSE)."""
+"""Stage and zip the Quick Slots Plus plugin (DLL + Localization + LICENSE + mod.json)."""
 import shutil
 import zipfile
 from pathlib import Path
@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "QuickSlotsPlus"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "3.2.2"
+VERSION = "3.2.3"
 PLUGIN = "QuickSlotsPlus"
 LICENSE = ROOT / "LICENSE"
 
@@ -22,6 +22,10 @@ def stage():
     shutil.copy2(build / f"{PLUGIN}.dll", OUT / PLUGIN / f"{PLUGIN}.dll")
     shutil.copytree(build / "Localization", OUT / PLUGIN / "Localization")
     shutil.copy2(LICENSE, OUT / PLUGIN / "LICENSE.txt")
+    shutil.copy2(SERIES / "mod.json", OUT / PLUGIN / "mod.json")
+    shots = SERIES / "screenshots"
+    if shots.is_dir():
+        shutil.copytree(shots, OUT / PLUGIN / "screenshots")
 
     zip_path = OUT / f"{PLUGIN}_v{VERSION}.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:

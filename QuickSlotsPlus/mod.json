@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "quickslotsplus",
+  "name": "快捷栏扩展",
+  "nameEn": "QuickSlotsPlus",
+  "author": "wenyicoder",
+  "version": "3.2.3",
+  "tags": ["界面与便利", "玩法与平衡"],
+  "shortDescription": "把原版 5 格快捷栏扩展到最多 20 格，支持独立键位与快捷键标签。",
+  "description": "## 快捷栏扩展\n\n把原版只有 5 格的快捷栏扩展到最多 20 格，每个槽位可设置独立键位（默认 `6 7 8 9 0 - =`），并可在槽位图标上显示快捷键标签。\n\n- 快捷栏数量 5~20，默认 10\n- 可用 `allowItems.json` 把指定物品固定到指定槽位\n- 可用 `customLabels.json` 自定义快捷键标签\n\n需要 BepInEx 5.4.23.x 与 Nautilus。",
+  "updatedAt": "2026-12-26",
+  "cover": "screenshots/01-manager-installed.png",
+  "screenshots": ["screenshots/01-manager-installed.png"],
+  "dependencies": [
+    { "modId": "nautilus", "minVersion": "1.0.0-pre.56" }
+  ],
+  "changelog": [
+    { "version": "3.2.3", "date": "2026-12-26", "notes": "重新打包：补齐包内 mod.json 元数据，并纳入 Mods 选项页的中文标题。" }
+  ],
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/QuickSlotsPlus"
+}
