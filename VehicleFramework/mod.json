@@ -4,7 +4,7 @@
   "name": "载具框架",
   "nameEn": "VehicleFramework",
   "author": "wenyicoder",
-  "version": "2.1.1",
+  "version": "2.1.1.82",
   "tags": [
     "库",
     "载具与升级"
@@ -18,6 +18,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "2.1.1.82",
+      "date": "2026-12-26",
+      "notes": "修复：汉化 Vehicle Framework 的 BuildingTweaks 兼容性警告。"
+    },
     {
       "version": "2.1.1",
       "date": "2026-12-26",

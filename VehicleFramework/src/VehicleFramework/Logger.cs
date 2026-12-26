@@ -104,7 +104,9 @@ namespace VehicleFramework
         }
         public static void LoopMainMenuWarning(string message, string prefix = "")
         {
-            string result = $"<color=#FF0000>{prefix} Warning: </color><color=#FFFF00>{message}</color>";
+            string result = string.IsNullOrEmpty(prefix)
+                ? $"<color=#FF0000>Warning: </color><color=#FFFF00>{message}</color>"
+                : $"<color=#FF0000>{prefix}</color><color=#FFFF00>{message}</color>";
             Notifications.Add(result);
             Logger.Error(message);
         }

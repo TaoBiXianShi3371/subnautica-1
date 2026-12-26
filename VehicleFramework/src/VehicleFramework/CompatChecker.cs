@@ -31,7 +31,25 @@ namespace VehicleFramework
         }
         private static void ShowWarning(string message)
         {
-            Logger.LoopMainMenuWarning(message, "Vehicle Framework");
+            Logger.LoopMainMenuWarning(message, Localize("VFCompatWarningPrefix", "Vehicle Framework Warning: "));
+        }
+        private static string Localize(string key, string fallback)
+        {
+            try
+            {
+                if (Language.main != null)
+                {
+                    string text = Language.main.Get(key);
+                    if (!string.IsNullOrEmpty(text) && text != key)
+                    {
+                        return text;
+                    }
+                }
+            }
+            catch
+            {
+            }
+            return fallback;
         }
         #endregion
 
@@ -52,7 +70,7 @@ namespace VehicleFramework
             const string buildingTweaksGUID = "BuildingTweaks";
             if (Chainloader.PluginInfos.ContainsKey(buildingTweaksGUID))
             {
-                ShowWarning("Do not use BuildingTweaks to build things inside/on Vehicle Framework submarines!");
+                ShowWarning(Localize("VFCompatBuildingTweaksWarning", "Do not use BuildingTweaks to build things inside/on Vehicle Framework submarines!"));
                 Logger.Log("Using some BuildingTweaks options to build things inside submarines can prevent those buildables from correctly anchoring to the submarine. Be careful.");
             }
         }

@@ -5,7 +5,7 @@
     <LangVersion>11</LangVersion>
     <AssemblyName>VehicleFramework</AssemblyName>
     <RootNamespace>VehicleFramework</RootNamespace>
-    <Version>2.1.1.81</Version>
+    <Version>2.1.1.82</Version>
     <OutputPath>bin\Build\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <DebugType>none</DebugType>

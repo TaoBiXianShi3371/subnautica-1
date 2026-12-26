@@ -8,7 +8,7 @@ SRC = SERIES / "src" / "VehicleFramework"
 BUILD = SRC / "bin" / "Build"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
-VERSION = "2.1.1"
+VERSION = "2.1.1.82"
 PLUGIN = "VehicleFramework"
 RELEASE_NAME = f"载具框架_Nautilus_v{VERSION}.zip"
 

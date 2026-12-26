@@ -6,6 +6,6 @@ namespace VehicleFramework
     /// </summary>
     internal static class BuildInfo
     {
-        public const string BuildVersion = "81";
+        public const string BuildVersion = "82";
     }
 }

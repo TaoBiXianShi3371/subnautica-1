@@ -130,5 +130,7 @@
     "VFDroneStationDisplayName": "无人机站",
     "VFDroneStationDesc": "此终端可用于远程控制无人机。",
     "VFDroneStationEncy": "无人机站可用于远程连接并驾驶附近的无人机载具。它增强了无线电技术，帮助用户抵御远处的威胁。\n - 连接范围：约 600 米\n - 适用于：舱室和潜艇 - 可自动召回无人机\n",
-    "VFDroneStationUnlockText": "需要无人机"
+    "VFDroneStationUnlockText": "需要无人机",
+    "VFCompatWarningPrefix": "载具框架警告：",
+    "VFCompatBuildingTweaksWarning": "不要使用 BuildingTweaks 在 Vehicle Framework 载具内部或上方建造物品！"
 }
