@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "2.5.0",
   "tags": [
-    "Vehicles and Upgrades"
+    "载具与升级"
   ],
   "shortDescription": "独眼巨人号激光炮模块，修复卡在炮塔视角退不出来",
   "description": "## 独眼巨人号激光炮\n\n把独眼巨人号变成带先驱者科技的武装潜艇：把一个**激光炮模块**插进升级控制台，驾驶时就能从炮塔视角瞄准、发射激光。\n\n### 增加了哪些物品\n\n- **独眼巨人号激光炮**（Cyclops Laser Cannon，TechType `CyclopsLaserCannonModule`）：独眼巨人号升级模块，装备类型 `EquipmentType.CyclopsModule`，占 1×1 物品格，克隆原版独眼巨人号船体加固模块（CyclopsHullModule1）的预制体。物品说明：「采用先驱者技术打造、接入独眼巨人号控制系统的激光炮。」\n\n### 解锁条件\n\n- 扫描/分析**外星步枪**（`PrecursorPrisonArtifact7`）时解锁激光炮模块蓝图。\n- 老存档若已扫描过外星步枪，读档时（`PDAScanner.Deserialize` 后缀）自动静默补解锁。\n\n### 蓝图材料\n\n- **独眼巨人号激光炮 ×1**：海虾号鱼雷臂模块（ExosuitTorpedoArmModule）×2 + 先驱者离子晶体（PrecursorIonCrystal）×2 + 高级接线盒（AdvancedWiringKit）×2 + 计算机芯片（ComputerChip）×2。\n- 制造台：**独眼巨人号制造机**（`CraftTree.Type.CyclopsFabricator`）。\n\n### 对应参数\n\n- 伤害 `Damage`：默认 **50**，可调 **1–100**；射速间隔 **0.8 秒**，最大射程 **100 米**。\n- 每次开火耗电：`1 + 伤害 × 0.05`（伤害 50 时 **3.5**）。潜艇电量低于最大电量的 **20%** 时显示「警告！电量不足！」并停用。\n- 命中 `LiveMixin` 的敌人造成 `laserDamage` 点 `Normal` 伤害并施加 **20** 的推力；命中 `BreakableResource` 触发破碎。\n- 炮塔视角：上下旋转范围 **−22° ~ 45°**，旋转阻尼 3。\n- 选项：`OnlyHostile` 默认 **false**（「只攻击敌对目标」，开启后只打原版敌对生物白名单）；`SFX_Volume` 1–10 默认 10（保留项，无实际效果）。\n- 配置位于 `BepInEx/config/com.senna.cyclopslasercannon.cfg`，也可在游戏「选项 → 模组 → 独眼巨人号激光炮选项」修改。\n- 装入升级控制台任意槽位；`QuickSlotType = None`。\n\n### 改变的内容\n\n- 在独眼巨人号左右各新增一座双管激光炮（共 4 条激光束）和炮塔视角：驾驶时右侧 HUD 出现炮塔按钮，可进入炮塔视角用准星瞄准。\n- 开火造成伤害并可破坏资源；有耗电与低电量停用。\n- 修复「卡在激光视角退不出来」：离开驾驶位、离开潜艇、组件销毁时强制退出炮塔视角，并在 `Update` 里每帧兜底。\n\n### 触发方式\n\n- 在独眼巨人号制造机制造**激光炮模块**（需先分析外星步枪）→ 插入升级控制台任意槽位 → 驾驶独眼巨人号时点击右侧 HUD 的炮塔按钮进入炮塔视角。\n- **左键**发射（每 0.8 秒一发），**E / Esc** 退出炮塔视角；离开驾驶位或潜艇也会自动退出。\n- 只有驾驶独眼巨人号时可用。",

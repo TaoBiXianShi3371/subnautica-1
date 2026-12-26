@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "1.0.1",
   "tags": [
-    "Gameplay"
+    "玩法"
   ],
   "shortDescription": "水下推进器加速：按住左 Shift 加速，速度/耗能倍率可调",
   "description": "## 水下推进器加速\n\n按住加速键让水下推进器（Seaglide）提速，代价是额外耗电；不新增物品，也不改原版 UI。\n\n### 改变的内容\n\n- 加速时，推进器模型旋转速度、引擎音调 / 音量，以及前进、加速、后退、平移、垂直速度和动画速度一并按「加速速度倍率」提升；耗电按「加速耗能倍率」独立计算（加速时跳过原版 `UpdateEnergy`）。\n- `boostMultiplier`（加速速度倍率）：默认 1.5，范围 0.1–10.0，步进 0.1，显示 `{0:F1}x`；同时乘到前进 / 加速度 / 后退 / 平移 / 垂直速度与动画速度。更改立即生效。\n- `energyMultiplier`（加速耗能倍率）：默认 3.5，范围 0.1–10.0，步进 0.1；加速时每秒消耗 `0.3 × 倍率` 电量（默认约 1.05/秒），未加速时走原版 0.1/秒。\n- 引擎音调：倍率 <1 时为 0.87，≥1 时为 1.1；把速度倍率调到 1 以下会变成减速。\n- Mods 选项页（选项 → Mods → 水下推进器加速）另有 `EnableThisMod` 开关（默认开，关闭后下次启动不加载补丁，需重启）与 `DividerCfg` / `DividerMisc` 两个分隔行。配置保存在 `BepInEx/config/SeaglideBoosting/config.json`。\n- 使用原版 `TechType.Seaglide`（枚举值 751），无自定义 TechType、无制作配方。\n\n### 触发方式\n\n- 手持水下推进器、在水下、电量未耗尽、且未处于 `precursorOutOfWater` 状态时，按住 **左 Shift**（手柄：按下右摇杆）加速；松开即恢复原速。不需要蓝图 / 碎片 / 科技。\n- 可在 选项 → 控制 → Seaglide Boosting 分类改键，动作名 `Activate Boost (Hold)`，默认 `<Keyboard>/leftShift`、`<Gamepad>/rightStickPress`（设了 `AvoidConflicts` 会强制占用默认键，与冲刺键重叠）。\n",

@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "2",
   "tags": [
-    "User Interface"
+    "用户界面"
   ],
   "shortDescription": "快捷栏淡出：一段时间无操作自动淡出",
   "description": "## 快捷栏淡出\n\n快捷栏闲置后自动淡出，切换槽位或打开 PDA 时重新显示；纯客户端 HUD 效果，不新增物品、不改存档。\n\n### 改变的内容\n\n- 给快捷栏根物体（`uGUI_QuickSlots` 所在 GameObject）加一个 `CanvasGroup`，用它的 `alpha` 控制整体透明度：未打开 PDA 且距上次活动超过 **3 秒** → 0.5 秒内线性淡出到 0；有活动后 0.5 秒内线性淡入到 1。\n- 显示 / 保持的时机：切换快捷栏槽位（`QuickSlots.NotifySelect` 后缀）、打开 PDA（每帧检测 `Player.main.GetPDA().isOpen`）、`uGUI_QuickSlots.Init`（进入关卡、切换载具 / 摄像无人机 / 过场后重新初始化）都会把计时器归零并显示。\n- 打开 PDA 期间快捷栏保持完全可见，关闭 PDA 后再重新计 3 秒。闲置等待 `DisplayDuration = 3f` 秒，淡入 / 淡出时长 `FadeDuration = 0.5f` 秒，透明度范围 0–1。\n- 无配置文件、无 Mods 选项、无按键、无玩家可见文本、无语言包。\n\n### 触发方式\n\n- 自动：未打开 PDA 且距上次活动超过 3 秒 → 开始淡出（0.5 秒内 alpha 到 0）。\n- 切换快捷栏槽位 / 打开 PDA / 进入关卡初始化 → 计时器归零，alpha 在 0.5 秒内到 1。\n",

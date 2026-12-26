@@ -6,9 +6,9 @@
   "author": "wenyicoder",
   "version": "1.0.1",
   "tags": [
-    "Buildables",
-    "User Interface",
-    "Utilities"
+    "可建造物",
+    "用户界面",
+    "实用工具"
   ],
   "shortDescription": "室内资源监视器屏幕，汇总并取用基地储物柜物品",
   "description": "## 资源监视器\n\n为《深海迷航》增加可建造的**室内资源监视器**：在基地或独眼巨人号里放一块屏幕，汇总同一基地所有储物柜里的物品数量，并可直接从屏幕上取用。有大小两种尺寸。需要 Nautilus。\n\n### 增加了哪些物品\n\n- **资源监视器屏幕（大）（Resource Monitor Screen Large，`ResourceMonitorBuildableLarge`）**：室内模块（`TechGroup.InteriorModules` / `TechCategory.InteriorModule`），可装在墙面，可装在基地或独眼巨人号（`allowedOnWall = true`、`allowedInSub = true`，`allowedOnGround = false`、`allowedOutside = false`）；屏幕缩放 2.3×2.3×1。\n- **资源监视器屏幕（小）（Resource Monitor Screen Small，`ResourceMonitorBuildableSmall`）**：同上，尺寸较小。\n\n### 解锁条件\n\n- 解锁原版工作台（`Workbench`，TechType 1500）后自动解锁（`KnownTechHandler.AddRequirementForUnlock(techType, TechType.Workbench)`）；无扫描碎片。\n\n### 蓝图材料\n\n在**栖息地建造器 → 室内模块（InteriorModules / InteriorModule）**建造：\n\n- **资源监视器屏幕（大）**：玻璃（`Glass`，15）×2 + 计算机芯片（`ComputerChip`，44）×2 + 高级接线盒（`AdvancedWiringKit`，34）×2\n- **资源监视器屏幕（小）**：玻璃（`Glass`，15）×1 + 计算机芯片（`ComputerChip`，44）×1 + 高级接线盒（`AdvancedWiringKit`，34）×1\n\n### 对应参数\n\n- **显示**：每页 12 个物品（`ITEMS_PER_PAGE = 12`），带上一页 / 下一页按钮和 `Page X Of Y` 页码；物品数量随储物柜添加 / 移除实时更新。\n- **追踪范围**：同一基地（放置点父级）内的所有 `StorageContainer` 及其后新放置的储物柜；不追踪名字包含 `DontTrackList.txt` 条目的柜子（`planterpot`、`planterbox`、`plantershelf`、`alongplanter`，文件在 `BepInEx/plugins/ResourceMonitor/Assets/DontTrackList.txt`）。\n- **取用**：`AllowSelectingItemsFromMonitor = true` 时点击屏幕上带数量的物品可取出 1 个到背包；取走某类最后 1 个后有 0.7 秒拾取冷却。\n- **交互与待机**（`BepInEx/plugins/ResourceMonitor/Settings.json`，无 Mods 选项页）：`MaxInteractionDistance` 2.5、`MaxInteractionIdlePageDistance` 5、`EnableIdle` true、`IdleTime` 20、`IdleTimeRandomnessLowBound` 1、`IdleTimeRandomnessHighBound` 10、`IdleScreenColorTransitionTime` 2、`IdleScreenColorTransitionRandomnessLowBound` 0、`IdleScreenColorTransitionRandomnessHighBound` 2、`AllowSelectingItemsFromMonitor` true；待机配色 `PossibleIdleColors` 3 色、`PaginatorStartingColor` 白、`PaginatorHoverColor` (0.07,0.38,0.7,1)、`ItemButtonBackgroundColor` (0.07843138,0.3843137,0.7058824,1)、`ItemButtonHoverColor` (0.07843137,0.1459579,0.7058824,1)。开屏欢迎动画 8.5 秒、主屏动画 1.2 秒。\n- **已知限制**：独眼巨人号（Cyclops）相关问题已知——潜艇里的连接范围与基地不同，可能读不到某些柜子（上游未完成）。\n\n### 改变的内容\n\n- 新增可建造的室内资源监视器屏幕（大 / 小）：自动汇总所在基地全部储物柜物品数量并可直接点击取用。\n- 物品数量实时跟随储物柜增减；支持翻页、待机动画与配色设置。\n\n### 触发方式\n\n- 解锁原版工作台 → 栖息地建造器 → 室内模块 → 建造资源监视器屏幕（大或小）并贴在墙上 → 靠近屏幕查看汇总列表 → 点击物品图标取 1 个；上一页 / 下一页翻页。",

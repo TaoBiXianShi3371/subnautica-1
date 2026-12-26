@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "1.0.0",
   "tags": [
-    "User Interface"
+    "用户界面"
   ],
   "shortDescription": "独眼巨人号 HUD 常亮（不依赖 Nautilus）",
   "description": "## 独眼巨人号 HUD 常亮\n\n让独眼巨人号的驾驶舱 HUD 在进入潜艇后**始终显示**，不必坐在驾驶位才看得到。作者 VipereSolide。不依赖 Nautilus。\n\n### 改变的内容\n\n- 原版 `CyclopsHelmHUDManager` 只在玩家坐到驾驶位时把 `hudActive` 置为 `true`，离开驾驶位（`StopPiloting`）立即置为 `false`，HUD 画布淡出；本模组用两个后缀补丁改变了这一点：\n  - `CyclopsHelmHUDManager.Start` 后缀：设置 `hudActive = true`，并按 `motorMode.engineOn` 触发 `engineToggleAnimator` 的 `EngineOn` / `EngineOff`，让 HUD 上的引擎状态动画一开始就与实际状态一致。\n  - `CyclopsHelmHUDManager.StopPiloting` 后缀：离开驾驶位时不再把 `hudActive` 设为 `false`、隐藏 `hornObject`，而是 `hudActive = true`、`hornObject.SetActive(true)`，HUD 不隐藏。\n- 只要玩家在独眼巨人号内（`Player.main.currentSub == subRoot && !subRoot.subDestroyed`），HUD 的船体耐久条、噪音条、电量百分比、当前深度 / 压溃深度、引擎关闭提示、火灾 / 生物攻击警告等就会保持显示（`Update` 把 `canvasGroup.alpha` 渐显到 1）。\n- 无配置项 / 无 Mods 选项 / 无按键 / 无物品 / 无解锁条件 / 无 Assets。\n\n### 触发方式\n\n- 进入独眼巨人号即自动生效，无需按键或物品；离开驾驶位后 HUD 仍保持显示。\n",

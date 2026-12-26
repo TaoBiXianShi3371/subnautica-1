@@ -6,8 +6,8 @@
   "author": "wenyicoder",
   "version": "2.1",
   "tags": [
-    "Vehicles and Upgrades",
-    "Gameplay"
+    "载具与升级",
+    "玩法"
   ],
   "shortDescription": "蟹鱿防护模块：消耗能量抵挡电磁脉冲瘫痪（依赖 VehicleFramework）",
   "description": "## 蟹鱿防护模块\n\n为海蛾号 / 海虾号 / 独眼巨人号以及所有 VehicleFramework 载具新增一个被动升级模块：安装后，玩家驾驶载具（或身处独眼巨人号）时，蟹鱿的电磁脉冲（EMP）会被挡下，每次消耗少量能量。\n\n### 增加了哪些物品\n\n- **蟹鱿防护模块（Crabsquid Protection Module，TechType `CrabsquidModule`）**：被动升级模块（`QuickSlotType.Passive`），可装入海蛾号、海虾号、独眼巨人号以及所有 VehicleFramework 模组载具的升级槽（`UpgradeCompat` 默认四类全兼容）。\n\n### 解锁条件\n\n- 开局解锁：`ModVehicleUpgrade.UnlockAtStart` 默认 `true`，无需扫描碎片、无前置 TechType。\n\n### 蓝图材料\n\n制造台：**VF 制造器（VF Fabricator）→ 载具模块（VF Vehicle Upgrades）→ 一般（General）**；制作时间 3 秒，产出 1 个。\n\n- 蟹鱿防护模块（`CrabsquidModule`）×1：能量电池（`PowerCell`）×1、计算机芯片（`ComputerChip`）×1、高级接线盒（`AdvancedWiringKit`）×2、钛（`Titanium`）×1\n\n### 对应参数\n\n- 载具（海蛾号 / 海虾号 / VF 模组载具）：挡下一次 EMP 从电池扣 5 点能量（`EnergyInterface.ConsumeEnergy(5f)`）。\n- 独眼巨人号：挡下一次 EMP 从反应堆电力扣 5 点电力（`PowerSystem.ConsumeEnergy(5f)`）。\n- 节流：1 秒内连续命中只扣一次能量（期间的 EMP 仍会被挡下，不额外扣能量）。\n- 无 cfg 配置项 / 无 Mods 选项页，上述为代码内常量。\n\n### 改变的内容\n\n- 装到载具上后，蟹鱿的电磁脉冲（EMP）造成的电子设备瘫痪会被挡下，改为消耗少量能量。\n- 载具（海蛾号 / 海虾号 / VF 模组载具）走 `EnergyInterface.DisableElectronicsForTime` 前缀拦截；独眼巨人号走 `PowerRelay.DisableElectronicsForTime` 前缀拦截。\n- 仅在玩家驾驶 / 身处装有本模块的载具时生效；未驾驶、未安装或非载具的 `EnergyInterface` 仍按原版逻辑。\n\n### 触发方式\n\n- 被动生效，无需按键：玩家驾驶装有本模块的载具（或身处装有本模块的独眼巨人号）被蟹鱿 EMP 命中时自动触发；每次扣除 5 点能量，1 秒内最多扣一次。",

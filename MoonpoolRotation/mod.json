@@ -6,8 +6,8 @@
   "author": "wenyicoder",
   "version": "1.1.3",
   "tags": [
-    "Vehicles and Upgrades",
-    "Visuals and Graphics"
+    "载具与升级",
+    "视觉与图形"
   ],
   "shortDescription": "月池旋转：月池随停靠载具朝向旋转并复位（带 DOTween）",
   "description": "## 月池旋转\n\n让**月池（Moonpool）在载具停靠时平滑旋转对准位置**，取代原版让载具在对接开始前自行瞬间转向的表现。适用于海蛾号（Seamoth）与海虾号（PRAWN Suit）。需要 Nautilus。\n\n### 改变的内容\n\n- **高级旋转**（`UseAdvancedRotation` 默认开）：载具停靠插值中（`VehicleDockingBay.interpolatingVehicle != null`）时，取载具 `transform.forward` 水平分量（y 置 0 后归一化），把 `moon_pool_anim` 的世界旋转用 `Quaternion.LookRotation(水平朝向, Vector3.up)` 瞬间对准载具朝向，该帧跳过原版 `LateUpdate`；等待 `WaitBeforeRotation` 秒后，用 DOTween `DOLocalRotate` 以 `Ease.InOutQuad` 转回原来的 `localEulerAngles`。复位时长 = `max(MinimumReturnRotationDuration, Lerp(0.2, MaximumReturnRotationDuration, 旋转角度 / 180°))`：0°→下限，180°→上限，再由最小复位时长兜底。载具水平朝向为零向量时不旋转、交还原版。\n- **基础旋转**（`UseAdvancedRotation` 关）：仅当载具右方向与月池右方向点积 `< 0`（朝向相反）时，让 `moon_pool_anim` 绕自身 Y 轴翻转 180°；等待 `WaitBeforeRotation` 秒后，用固定时长 `MaximumReturnRotationDuration` 缓动复位。其它情况放行原版。\n- 目标对象为 `VehicleDockingBay` 父物体下的 `moon_pool_anim` 子节点；同一时刻只允许一个月池在旋转（全局状态），旋转期间其它月池以及本帧之后的 `LateUpdate` 都走原版逻辑。\n- 无额外解锁 / 蓝图 / 科技需求：原版月池建成即可用，默认开启。不新增物品、不改存档。\n\n### 触发方式\n\n- 驾驶海蛾号 / 海虾号进入已建成月池的对接触发区（`VehicleDockingBay.interpolatingVehicle != null`、正在被吸入停靠点）自动触发，无需按键。\n- 选项在 **选项 → Mods → 月池旋转** 中设置，保存在 `BepInEx/config/Moonpool_Rotation/config.json`，即时生效（每次 `LateUpdate` 都读取当前配置）。\n\n### 选项\n\n- `EnableFeature`（启用功能，`Enable feature`）：默认 `true`，bool，总开关；关闭后完全走原版逻辑。\n- `UseAdvancedRotation`（使用高级旋转，`Use advanced rotation`）：默认 `true`，bool；开：月池转向匹配载具水平朝向；关：只在朝向相反时翻转 180°。\n- `WaitBeforeRotation`（旋转前等待时间，`Wait before rotation`）：默认 `1.8` 秒，范围 0.5–5.0，步进 0.1，格式 `{0:0.0}s`。\n- `MaxReturnRotationDuration`（最大复位旋转时长，`Maximum return rotation duration`）：默认 `1.5` 秒，范围 0.5–5.0，步进 0.1。\n- `MinReturnRotationDuration`（最小复位旋转时长，`Minimum return rotation duration`）：默认 `1.2` 秒，范围 0.2–2.0，步进 0.1。",

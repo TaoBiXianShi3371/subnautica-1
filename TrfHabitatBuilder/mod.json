@@ -6,8 +6,8 @@
   "author": "wenyicoder",
   "version": "1.2.2",
   "tags": [
-    "Items",
-    "Gameplay"
+    "物品",
+    "玩法"
   ],
   "shortDescription": "栖息地建造器：开局解锁的 Terraformer 风格建造枪 + 锁定蓝图 / 标签页",
   "description": "## 栖息地建造器\n\n《深海迷航》模组：新增一把**建造枪·改良型（Improved Habitat Builder，TechType `TrfBuilder`）**——使用 Terraformer 的模型与动画、功能与原版建造枪一致的手持建造工具，建造与解构速度为原版建造枪的 2 倍。\n\n### 增加了哪些物品\n\n- **建造枪·改良型（Improved Habitat Builder，TechType `TrfBuilder`）**：手部工具（`EquipmentType.Hand`），可建造、拆除基地设施并消耗手持工具的电量；模型与动画复用原版 Terraformer，音效与原版建造枪一致。\n- 原版建造枪不会被替换，可同时使用两种建造枪，并分别限制可用的标签页与蓝图。\n\n### 解锁条件\n\n- 随原版建造枪（`TechType.Builder`）的蓝图一起解锁：解锁原版建造枪时同时解锁本工具（不再开局解锁）。\n- 已解锁原版建造枪的老存档，读档时自动补解锁。\n\n### 蓝图材料\n\n制造台：**制造机（Fabricator）→ Personal（个人）→ Tools（工具）**；制作时间 7 秒，产出 1 个。\n\n- 电脑芯片（`ComputerChip`）×1\n- 接线套件（`WiringKit`）×1\n- 电池（`Battery`）×1\n- 钻石（`Diamond`）×5\n- 原版建造枪（`Builder`）×1\n\n### 对应参数\n\n- 建造 / 解构速度：手持建造枪·改良型时为原版建造枪的 **2 倍**（原版建造枪保持原速）。\n- 耗电：建造或拆除每秒耗电 `powerConsumption`，默认 0.5（与原版建造枪相同），可调 0–5，步长 0.1。\n- 使用 EnergyMixin 电池供电；装备槽：手部（`EquipmentType.Hand`）。\n- `bigInInventory`：默认关闭；开启后背包占用 2×2 格（需重启游戏）。\n- `removeVanillaBuilder`：默认关闭；开启后从制作菜单隐藏原版建造枪（已制作的不会删除，需重启游戏）。\n- `slowLoopAnim`：默认关闭；开启后旋转循环动画速度 ×0.5。\n- `limitBlueprints`：默认关闭；默认 `lockedTabsTrfBuilder`=`3,4`（Interior Modules、Miscellaneous）、`lockedTabsVanillaBuilder`=`0`（Base Pieces）、`lockedBlueprintsVanillaBuilder`=`ThermalPlant,BaseFiltrationMachine,BaseBioReactor,BaseNuclearReactor,BaseWaterPark`、`lockedBlueprintsTrfBuilder` 为空；`tabLockFix` 默认开启。\n\n### 改变的内容\n\n- 新增可制造的建造枪·改良型：手持该工具时，建造（Construct）与解构（Deconstruct）耗时减半，速度为原版建造枪的 2 倍；原版建造枪保持原速，不会被替换。\n- 原版建造枪的建造 / 拆除 / 耗电 / 距离逻辑不变；可同时在两种建造枪之间分别限制可用的标签页与蓝图。\n\n### 触发方式\n\n- 装备到手部槽（`EquipmentType.Hand`）并手持时生效：右键打开建造菜单，左键建造，`Deconstruct` 键拆除。\n- 持有时自动获得 2 倍建造 / 解构速度；换下工具即恢复原速。",

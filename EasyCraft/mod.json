@@ -6,8 +6,8 @@
   "author": "wenyicoder",
   "version": "1.2.0",
   "tags": [
-    "Utilities",
-    "Crafting"
+    "实用工具",
+    "制作"
   ],
   "shortDescription": "直接用附近储物柜的材料合成，缺的自动先做",
   "description": "## 简易合成\n\n让制造机 / 工作台 / 建造器**直接用附近储物柜里的材料**，缺的材料还能**自动在附近制造机上先合成**，不用再来回翻柜子。鼠标停在配方上时，材料提示会显示储物柜里的数量而不是只看背包。不依赖 Nautilus。\n\n### 改变的内容\n\n- **就近取料**：制造机、工作台、海蛾号 / 独眼巨人号升级台、扫描室总控台都支持从附近储物柜取材料；基地建造（`Constructable.Construct`）与移动载具建造机（`ConstructorInput.Craft`）也支持。`CraftTree.Type.Constructor` / `Centrifuge` / `Rocket` 的 `GhostCrafter` 自动合成树不接管，保持原版。\n- **自动合成**（`Auto Craft`，默认开）：缺的材料自动在附近制造机上先合成。装备类物品（头 / 身 / 手 / 脚 / 氧气罐 / 芯片 / 载具模块）永远不会被自动合成。\n- **储物柜范围**（`Use Lockers At Distance`）：`Off` 只用背包；`Inside` 用同一基地 / 救生舱 / 载具内的柜子；`Range100` 用 100 米内所有柜子（默认）。\n- **退回多余材料**（`Return Surplus To`）：`Inventory`（默认，放回背包）或 `Lockers`（放回柜子，优先自动分拣机）。\n- **排除储物柜**：储物柜名字末尾加 `*`（后面跟一个零宽空格）可把该柜子排除在外。\n- **其它模组禁用配方**：在模组目录放 `easycraft.json`（格式同 `settings.json`），往 `disableAutoCraftRecipes` 里写 TechType 名即可禁止对应配方被自动合成。\n- **电力**：子合成按实际制造机的电量扣电；附近制造机没电时提示 `NoPower` 并中止。无自带能耗的配方按 5 电计。\n- **限制**：子配方最多嵌套 5 层；制造机的合成时间会把子配方时间累加，但封顶 20 秒；`Range100` 模式每 0.5 秒重新扫描一次场景内的载具 / 基地。\n- 悬停配方时，材料提示按储物柜里的数量显示；材料名的颜色表示是否足够。\n\n### 触发方式\n\n- 进游戏后打开 **选项 → Mods → EasyCraft**：`Auto Craft`（开关）、`Use Lockers At Distance`（`Off` / `Inside` / `Range100`，默认 `Range100`）、`Return Surplus To`（`Inventory` / `Lockers`，默认 `Inventory`）。设置第一次修改时在 DLL 同目录生成 `settings.json`。\n- 无按键：在制造机 / 工作台 / 海蛾号或独眼巨人号升级台 / 扫描室总控台选配方制造，或使用建造器建造，自动按上述规则从背包 + 储物柜取料并触发子合成。\n- 其它模组的 `easycraft.json` 在启动加载设置时合并进 `disableAutoCraftRecipes`。",

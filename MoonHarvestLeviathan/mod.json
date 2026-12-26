@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "1.1.0",
   "tags": [
-    "Creatures"
+    "生物"
   ],
   "shortDescription": "月华利维坦：新增利维坦生物（依赖 ECCLibrary）",
   "description": "## 月华利维坦\n\n在沙丘区（Dunes）外海加入一只会发光的利维坦级掠食者——月华利维坦（Moon Harvest Leviathan）。\n\n### 增加了哪些生物\n\n- **月华利维坦**（Moon Harvest Leviathan，TechType `MoonHarvestLeviathan`）：体长约 40–48 米的利维坦级掠食者，会主动追击玩家、有人驾驶的海蛾号 / 海虾号与独眼巨人号。扫描 12 秒可解锁 PDA 百科条目 `MoonHarvestLeviathan`（Lifeforms/Fauna/Leviathans）。\n\n### 参数数值\n\n- 基础生命 7000（倍率范围 0.25–3.00，对应 1750–21000）；咬击伤害 85（倍率范围 0.25–3.00，对应 21.25–255），咬击间隔 1.2 秒。\n- 体长 40–48 米（体型分布 0.96–1.00），质量 4000；游弋 / 拴绳 / 避障速度 9 m/s，攻击速度 14 m/s。\n- 游弋：范围 (90, 30, 90)，间隔 4 秒；拴绳距离 160 米；避障距离 32、扫描距离 45；攻击最后目标：最长 12 秒、暂停间隔 12 秒、最短 3 秒、记忆目标 8 秒。\n- 追击玩家：最大距离 = 玩家侦测范围（默认 120 米，可调 40–180 米），每秒 +1.8 侵略；攻击有人驾驶的载具：范围 min(玩家侦测范围, 120) 米，每秒 +1.5 侵略，检测间隔 1 秒；攻击独眼巨人号：速度 14 m/s、离拴绳点最远 180 米、每秒 +0.45 侵略、攻击间隔 4 秒、攻击阈值 0.75。\n- **Mods 选项**（Nautilus 的「Mods → Moon Harvest Leviathan（月华利维坦）」页，改后需重启游戏生效）：`Enable the natural Dunes spawn` 默认开（是否启用沙丘区自然生成点）；`Health multiplier` 0.25–3.00、步长 0.25、默认 1.00（最大生命 = 7000 × 倍率）；`Bite damage multiplier` 0.25–3.00、步长 0.25、默认 1.00（咬击伤害 = 85 × 倍率）；`Player detection range` 40–180、步长 10、默认 120 米；`Attack piloted vehicles` 默认开；`Attack the Cyclops` 默认开。\n\n### 生成区域\n\n- 自然生成：默认启用，通过 Nautilus SetSpawns 注册 1 个固定协调生成点，位于沙丘区外侧深水，坐标 (-1450, -300, 650)，欧拉角 (0, 210, 0)，缩放 (1, 1, 1)；没有随机刷新表，每次满足协调生成条件时在该点生成。\n- 关闭 `Enable the natural Dunes spawn` 后不注册该生成点；仍可在控制台执行 `spawn MoonHarvestLeviathan` 生成。",

@@ -6,8 +6,8 @@
   "author": "wenyicoder",
   "version": "2.4.2",
   "tags": [
-    "Utilities",
-    "Gameplay"
+    "实用工具",
+    "玩法"
   ],
   "shortDescription": "网格吸附建造，建造距离可调（不依赖 Nautilus）",
   "description": "## 吸附建造\n\n网格吸附建造模组：所有可建造物都能对齐到网格；瞄准墙面或物品侧面时自动吸附到表面；建造距离可放大；键位与参数可用 Configuration Manager 在游戏内调整。仅依赖 BepInEx + Harmony，不依赖 Nautilus。\n\n### 改变的内容\n\n- **网格吸附**：所有可建造物都能对齐到网格（房间本来就互相吸附，不受影响）；支持使用更小网格的「精细吸附」。\n- **表面吸附**：瞄准墙面或物品侧面时自动吸附到表面；自动升级不准确的碰撞体（主要适用于《零度之下》），可切换精细碰撞体 / 原始碰撞体。\n- **旋转吸附**：旋转按角度取整（普通 45° / 精细 5°），支持精细旋转。\n- **扩展建造距离**：所有可建造物的默认放置距离统一乘 1.5 倍（BaseScale）；开启「扩展建造距离」后再乘 `Build range multiplier`（默认 1.5，可调 0.5 ~ 50）。扩展建造距离开启时可用按键每次 ±0.02 调整，增减键同时按重置为默认值。\n- **可调参数**：`Snap rounding` 默认 50（1 ~ 100）；`Fine snap rounding` 默认 20（1 ~ 100）；`Rotation rounding (degrees)` 默认 45（1 ~ 90）；`Fine rotation rounding (degrees)` 默认 5（1 ~ 45）；`Enable snapping by default` 默认 true；`Enable detailed colliders by default` 默认 true；`Enable extended build range by default` 默认 false；`Display control hints` 默认 true；`Render detailed colliders` 默认 true。\n- 修复建造提示全部失效（改用 `GameInput.GetDisplayText` / `GameInput.FormatButton`）和扩展建造距离快捷键 Press 模式同帧读取失效的问题；兼容 2025 补丁与各 Steam 分支，与 Decorations Mod 兼容。\n\n### 触发方式\n\n在游戏内用 Configuration Manager（默认按 F5 打开配置窗口）或直接编辑 `BepInEx/config/Tobey.SnapBuilder.cfg` 调整；所有键位均可改，切换模式可选 Press（按一下切换）或 Hold（按住）。默认键位：\n\n- 切换网格吸附 / 自由放置：鼠标中键（Mouse2，默认 Press）\n- 精细吸附：左 Ctrl（Hold）\n- 精细旋转：左 Alt（Hold）\n- 旋转（可放置物品）：Q（Hold）\n- 切换精细碰撞体：F（Press）\n- 切换扩展建造距离：B（Press）\n- 增加扩展建造距离：Mouse4\n- 减少扩展建造距离：Mouse3\n- 重置扩展建造距离：Mouse4 + Mouse3 同时按",

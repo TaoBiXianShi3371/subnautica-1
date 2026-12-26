@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "2.4.0",
   "tags": [
-    "Vehicles and Upgrades"
+    "载具与升级"
   ],
   "shortDescription": "海蛾号激光炮模块，修复模块与蓝图\"时有时无\"",
   "description": "## 激光炮\n\n给海蛾号（Seamoth）加装激光炮升级模块：装进升级模块槽后，驾驶时用快速槽键选中并按住左键，从两侧鱼雷管发射激光，能烧敌人、砸碎矿块。新增 MK2 / MK3 两条升级线。需要 Nautilus。\n\n### 增加了哪些物品\n\n- 激光炮（Laser Cannon，TechType `LaserCannon`）：海蛾号升级模块，1×1 背包格，图标橙黄。\n- 激光炮 MK2（Laser Cannon MK2，TechType `LaserCannonMK2`）：升级型，图标青色。\n- 激光炮 MK3（Laser Cannon MK3，TechType `LaserCannonMK3`）：升级型，图标洋红。\n\n### 解锁条件\n\n- 解锁载具升级控制台（BaseUpgradeConsole，TechType 5522）后，激光炮 / 激光炮 MK2 / 激光炮 MK3 三张蓝图一并解锁。\n- 已经解锁载具升级控制台的老存档，读档时自动补齐这三张蓝图。\n- 三张蓝图都位于载具升级控制台（海蛾号 / 月池）的「激光」标签页。\n\n### 蓝图材料\n\n在**载具升级控制台**的「激光」标签页制造：\n\n- **激光炮**：排斥炮 ×1、推进炮 ×1、动力电池 ×2、高级接线盒 ×2\n- **激光炮 MK2**：激光炮 ×1、动力电池 ×2、磁铁矿 ×2、锂 ×2、钻石 ×2\n- **激光炮 MK3**：激光炮 MK2 ×1、氧化铝晶体 ×2、盐酸 ×2、反应堆控制棒 ×2、铀矿石 ×2\n\n### 对应参数\n\n- 每发伤害：激光炮 625；激光炮 MK2 812.5（+30%）；激光炮 MK3 1000（+60%）。\n- 每发能耗：激光炮 25；激光炮 MK2 17.5（−30%）；激光炮 MK3 10（−60%）。\n- 开火节奏：每发间隔 0.8s，光束可见 0.6s（每次点击 = 1 发，按住按同一节奏连发，光束可见期内只跟随准星、不重复命中）；最大射程 70m。\n- 三个型号共用同一套逻辑，光束颜色由选项统一配置（三个型号一致）；同时插多个型号时只有最强的一个生效。\n- 只支持海蛾号（模块槽 SeamothModule）；独眼巨人号请用 Cyclops Laser Cannon。\n- 选项「只攻击敌对目标」（OnlyHostile，默认 false）：开启后只伤害敌对生物。\n- 选项「激光束颜色」（BeamColor，默认 LightBlue / 淡蓝）：可选 Red 红、Green 绿、Blue 蓝、Yellow 黄、White 白、Magenta 洋红、Cyan 青、Orange 橙、Lime 黄绿、Amethyst 紫、LightBlue 淡蓝。\n- 选项在「选项 → 模组 → 激光炮模块选项」或 `BepInEx/config/com.senna.lasercannon.cfg` 的 `[Cannon]` 段；伤害不再是选项（基础伤害固定 625、基础能耗固定 25，旧 cfg 的 Damage 不再读取）。\n\n### 使用方式\n\n1. 在载具升级控制台（海蛾号 / 月池）打开「激光」标签，制造三张蓝图之一。\n2. 制造后插进海蛾号的升级模块槽。\n3. 驾驶海蛾号，用快速槽键选中激光炮，按住左键开火。",

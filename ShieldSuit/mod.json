@@ -6,8 +6,8 @@
   "author": "wenyicoder",
   "version": "1.0.0",
   "tags": [
-    "Items",
-    "Gameplay"
+    "物品",
+    "玩法"
   ],
   "shortDescription": "护盾服：身体槽护盾，按 F 开启（内置 HUD 图标）",
   "description": "## 护盾服\n\n为《深海迷航》增加一件可制作的装备**护盾服**（Shield Suit，TechType `ShieldSuitItem`，占身体槽位）：装备后按快捷键可开启短时个人护盾，期间免疫一切伤害；护盾耗尽后自动关闭并快速回充。\n\n### 增加了哪些物品\n\n- **护盾服**（Shield Suit，TechType `ShieldSuitItem`）：身体槽装备（`EquipmentType.Body`），物品栏 2×2，克隆原版强化潜水服（ReinforcedDiveSuit）的预制体。物品描述：「内置个人护盾的潜水服。护盾持续时间较短，但充能速度很快。」\n\n### 解锁条件\n\n- 解锁**独眼巨人号护盾发生器**（CyclopsShieldModule）时，同时解锁护盾服蓝图（`SetUnlock(TechType.CyclopsShieldModule)`）；没有单独的碎片或扫描目标。\n- PDA 蓝图位置：Personal → Equipment。\n- 老存档：已解锁 CyclopsShieldModule 但还没有护盾服蓝图时，读档自动静默补解锁。\n\n### 蓝图材料\n\n- **护盾服 ×1**：高级接线盒（AdvancedWiringKit）×1 + 纤维布（FiberMesh）×2 + 聚苯胺（Polyaniline）×1 + 先驱者离子动力电池（PrecursorIonPowerCell）×1。\n- 制造台：工作台 Fabricator → Personal → Equipment（`CraftTree.Type.Fabricator`）。\n\n### 对应参数\n\n- 护盾能量上限 `MaxCharge` 100，初始能量 0（首次装备后需先充能约 5 秒）。\n- 开启时消耗 `DrainRate` 5/秒（满能量可维持约 20 秒）；关闭时 `ChargeRate` 20/秒（空能量约 5 秒回满；仅装备状态下充能）。\n- 开启：按默认快捷键 **F**（`ShieldSuitKey`，`KeyCode.F`）；玩家未驾驶载具、`Player.Mode.Normal`、PDA 未打开、鼠标光标未显示时，按下瞬间触发。\n- 关闭：再按一次快捷键、能量降到 0、或护盾服被脱下（自动关闭）；无冷却/延迟。\n- 护盾效果：`Player.liveMixin.shielded = true`，期间 `LiveMixin.TakeDamage` 的伤害被清零（生命值不掉）。\n- 音效：激活 `event:/sub/cyclops/install_mod`（一次），循环 `event:/sub/cyclops/shield_on_loop`，关闭无音效。护盾特效克隆自独眼巨人号 `SubRoot.shieldFX`，缩放 0.5、局部旋转 (0, 180, 0)，约 2 秒淡入/淡出。\n- 可调项：`BepInEx/config/ShieldSuit/config.json` 的 `ShieldSuitKey`（`KeyCode` 下拉，默认 `F`），改动立即生效；无其它可调项（音效固定开启、图标缩放固定 1.0）。\n- HUD 图标在快捷栏右侧，前景 + 背景竖向充能条；未装备或在载具快捷栏时隐藏。\n\n### 改变的内容\n\n- 新增可开启的个人护盾：`Player.liveMixin.shielded = true`，期间 `LiveMixin.TakeDamage` 的伤害被清零。\n- 护盾有独立充能：`MaxCharge` 100、`ChargeRate` 20/秒、`DrainRate` 5/秒，初始 0；耗尽或脱下自动关闭。\n- 快捷栏右侧新增充能 HUD 图标，并带独眼巨人号同款护盾特效与循环音效。\n\n### 触发方式\n\n- 装备到身体槽后按 **F**（`ShieldSuitKey`，可改 `BepInEx/config/ShieldSuit/config.json`，立即生效）。\n- 需未驾驶载具、`Player.Mode.Normal`、PDA 未打开、鼠标光标未显示。\n- 再按一次 F、能量降到 0 或脱下护盾服时关闭；无冷却。",

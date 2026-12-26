@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "2.0.0.1",
   "tags": [
-    "Vehicles and Upgrades"
+    "载具与升级"
   ],
   "shortDescription": "海蛾号热能反应堆：高温区域自动充电",
   "description": "## 海蛾号热能反应堆\n\n给海蛾号加一个可制作的热能反应堆模块：在高温区域（岩浆区）为动力电池自动充电（不可叠加），同时把海蛾号的温度伤害调整为「只在岩浆里掉血」。作者 MrPurple6411，需要 Nautilus。\n\n### 增加了哪些物品\n\n- **海蛾号热能反应堆**（**Seamoth thermal reactor**，TechType `SeamothThermalModule`）：海蛾号升级模块（`EquipmentType.SeamothModule`、`QuickSlotType.Passive`）；克隆原版海蛾号电防模块（`TechType.SeamothElectricalDefense`）的预制体，图标复用海虾号热能反应堆模块（`TechType.ExosuitThermalReactorModule`）的图标。物品提示：「在高温区域为动力电池充电。不可叠加。」\n\n### 解锁条件\n\n- 解锁载具升级控制台（`TechType.BaseUpgradeConsole`）蓝图后一并解锁；PDA 蓝图位置排在海蛾号太阳能充电器（`TechType.SeamothSolarCharge`）之后。\n\n### 蓝图材料\n\n- 载具升级控制台（`CraftTree.Type.SeamothUpgrades`）→「海蛾号模块（SeamothModules）」标签页制作，产出 1 个（`craftAmount = 1`）：\n  - 钛锭（TitaniumIngot）×2\n  - 动力电池（PowerCell）×2\n  - 磁铁矿（Magnetite）×2\n  - 氧化铝晶体（AluminumOxide）×2\n  - 铅（Lead）×3\n  - 硅胶（Silicone）×5\n\n### 对应参数\n\n- 装备后驾驶海蛾号：在高温区域按原版海虾号热能反应堆的充电曲线 `ExosuitThermalReactorCharge.Evaluate(温度)` 取充电量，以 `energyToAdd × Time.deltaTime` 加入 `EnergyInterface` 的电量，为动力电池自动充电。不可叠加（`modules.GetCount(SeamothThermalModule) > 0` 时只按一份计算）。\n- 海蛾号温度伤害被改为只在岩浆里掉血：`baseDamagePerSecond = 0.2`、`onlyLavaDamage = true`、`minDamageTemperature = 50`。\n- 无 Mods 选项、无 cfg 配置项，数值不可调。与 `com.ahk1221.smlhelper`（旧版 MoreSeamothUpgrades 的 SMLHelper 版）互斥。\n\n### 改变的内容\n\n- 新增海蛾号升级模块「海蛾号热能反应堆」：在高温区域自动为动力电池充电（不可叠加）。\n- 海蛾号的温度伤害调整为只在岩浆里掉血（`baseDamagePerSecond` 0.2、`onlyLavaDamage` true、`minDamageTemperature` 50）。\n\n### 触发方式\n\n- 载具升级控制台制造 → 插入海蛾号模块槽 → 在高温区域驾驶海蛾号时自动充电，无需按键。",

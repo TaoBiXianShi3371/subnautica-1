@@ -6,8 +6,8 @@
   "author": "wenyicoder",
   "version": "1.0.0",
   "tags": [
-    "Items",
-    "Gameplay"
+    "物品",
+    "玩法"
   ],
   "shortDescription": "间谍手表：芯片槽隐身手表（按 Z 隐身，依赖 EquippableItemIcons）",
   "description": "## 间谍手表\n\n为《深海迷航》添加一枚可装备在芯片槽的「间谍手表」：装备后按可配置按键（默认 `Z`）切换隐身，隐身期间玩家身体材质替换为隐身材质且不会被生物攻击；再次按键、卸下手表或离开世界后恢复原材质。需要 Nautilus 与 Equippable Item Icons（≥ 1.4.1）。\n\n### 增加了哪些物品\n\n- 间谍手表（`SpyWatchItem`，英文显示名 `Spy Watch`）：装备品，装备槽 **芯片（`EquipmentType.Chip`）**。物品描述：`Allows short length invisibility using membrain dna` /「利用脑膜树 DNA 实现短时间隐身。」；图标 `SpyWatchItem.png`；克隆模板 `TechType.UltraGlideFins`（TechType 805，动力脚蹼）。\n\n### 解锁条件\n\n- 前置科技：高级接线盒（`TechType.AdvancedWiringKit`，TechType 34）——首次获得/拾取一次高级接线盒时解锁蓝图（`SetUnlock(TechType.AdvancedWiringKit, 1)`），不是扫描碎片。老存档若 `KnownTech.analyzedTech` 已包含 `AdvancedWiringKit` 且尚未解锁，读档时自动补解锁。\n- PDA 蓝图分类：`TechGroup.Personal` → `TechCategory.Equipment`。\n\n### 蓝图材料\n\n制造机（Fabricator）→ Personal → Equipment，产出 1 个：\n\n- 玻璃（`Glass`，TechType 15）× 1\n- 脑膜树种子（`MembrainTreeSeed`，TechType 3527）× 1\n- 高级接线盒（`AdvancedWiringKit`，TechType 34）× 1\n- 电池（`Battery`，TechType 504）× 1\n\n### 对应参数\n\n- 使用按键：默认 `Z`（`SpyWatchKey`，KeyCode）；配置文件为 `BepInEx/config/SpyWatch/config.json`（当前 Nautilus 的 Mods 页不显示该键位控件，需直接改 config.json；改完重启/重载存档生效）。\n- 隐身：按一下开启、再按一下关闭。开启后 `Player.CanBeAttacked()` 前缀返回 `false`，生物无法攻击；把玩家 `body` 下所有 Renderer 的材质槽替换为 `Cloak_Material_mtl`（着色器 `Invisibility`），跳过 `PlayerTool` 下的渲染器和父物体名含 `PDA` 的渲染器；再次按键、卸下手表或离开世界后恢复原始材质。\n- 音效：开启 `event:/sub/cyclops/install_mod`，关闭 `event:/tools/builder/remove`。\n- 无其它可调项。",
