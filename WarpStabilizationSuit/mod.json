@@ -6,7 +6,8 @@
   "author": "wenyicoder",
   "version": "1.5.0",
   "tags": [
-    "玩法与平衡"
+    "Items",
+    "Gameplay"
   ],
   "shortDescription": "折跃稳定套装：防折跃传送（依赖 SuitLib）",
   "description": "## 折跃稳定套装\n\n为《深海迷航》添加「折跃稳定套装（Warp Stabilization Suit）」与配套「折跃稳定手套（Warp Stabilization Gloves）」：同时装备在身体槽与手套槽后，裂空者（Warper）的折跃弹无法再把玩家传送位移。需要 Nautilus 与 SuitLib。\n\n### 增加了哪些物品\n\n- 折跃稳定套装（Warp Stabilization Suit，TechType `WarpStabilizationSuit`）：身体槽（EquipmentType.Body）装备，背包 2×2，克隆强化潜水服（ReinforcedDiveSuit，522）模板。\n- 折跃稳定手套（Warp Stabilization Gloves，TechType `WarpStabilizationGloves`）：手套槽（EquipmentType.Gloves）装备，背包 2×2，克隆强化手套（ReinforcedGloves，529）模板。\n- 每次制作产出 1 件折跃稳定套装 + 1 副折跃稳定手套；手套不能单独制作。\n\n### 解锁条件\n\n- 扫描裂空者（Warper，TechType `Warper`，2549）一次：同时解锁折跃稳定套装与折跃稳定手套蓝图，并解锁 PDA 资料库条目（key `WarpStabilizationSuit`，路径 Tech/Equipment）。\n- 击杀裂空者：解锁折跃稳定套装蓝图及百科（不含手套）。\n- 已经扫描过裂空者的老存档读档时会自动补解锁。\n\n### 蓝图材料\n\n在**高级工作台（Modification Station）**根节点制作（PDA 蓝图分类 TechGroup.Workbench → TechCategory.Workbench），制作时间 6 秒。\n\n**默认（较易）配方 EasySuitRecipe**：\n- 强化潜水服（ReinforcedDiveSuit，522）×1\n- 强化手套（ReinforcedGloves，529）×1\n- 聚苯胺（Polyaniline，56）×2\n- 接线盒（WiringKit，33）×1\n- 气凝胶（Aerogel，59）×2\n- 离子晶体（PrecursorIonCrystal，66）×1\n\n**较难配方 HardSuitRecipe**（开启 Mods 选项「使用较难的配方 / Use harder recipe」后使用）：\n- 强化潜水服（ReinforcedDiveSuit，522）×1\n- 强化手套（ReinforcedGloves，529）×1\n- 人造纤维（AramidFibers，57）×4\n- 锂（Lithium，40）×4\n- 高级接线盒（AdvancedWiringKit，34）×2\n- 离子晶体（PrecursorIonCrystal，66）×2\n\n### 对应参数\n\n- 防折跃：同一时刻身体槽装备折跃稳定套装且手套槽装备折跃稳定手套才生效——裂空者的折跃弹（WarpBall.Warp）被销毁，不传送、不播放折跃滤镜、不弹出载具、不吃该次折跃伤害；只穿其中一件不生效。\n- SuitLib 属性：套装 tempValue = 15，手套 tempValue = 6；均为 VanillaModel.Reinforced（3）、Modifications.Reinforced（1），与强化潜水服同等的温度保护与减伤。\n- Deathrun Remade 兼容（软依赖）：套装耐压深度 1700 米 / 1600 米。\n- 无耐久、无充能、无快捷键。\n- Mods 选项「使用较难的配方」（Use harder recipe）：默认 false，开启后立即切换到较难配方，无需重启。",

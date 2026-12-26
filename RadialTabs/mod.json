@@ -6,7 +6,8 @@
   "author": "wenyicoder",
   "version": "2.0.1",
   "tags": [
-    "玩法与平衡"
+    "User Interface",
+    "Crafting"
   ],
   "shortDescription": "制作配方页从网格改为环形展示，每层缩小比例可调",
   "description": "## 圈形蓝图配方\n\n把制作界面（制造机 / 工作台 / 建造器的配方页）从原版的**网格**换成**环形**展示：第一层配方围成外圈，点开一个后它的子配方在里一圈展开，像齿轮一样。图标带飞入动画。\n\n### 改变的内容\n\n- 制作界面（制造机 / 工作台 / 建造器的配方页）从原版网格改为环形展示：第一层配方围成外圈，点开一个后它的子配方在里一圈展开；图标带飞入动画。\n- 新增「每层缩小比例 (%)」`IconSizeShrinkPercent`（1~50，默认 1）：每往里一层图标缩小的百分比。每层图标尺寸 = max((上一层 × (1 − 缩小比例) − 固定减少) × 倍数, 最小尺寸)；默认 1% 时 100 → 87 → 74 → 61 → 48 → 40。\n- **选项 → Mods → 环形制作页**（中文界面显示中文）：首层图标大小 64~256，默认 100；最小图标大小 0~200，默认 40；每层缩小比例 (%) 1~50，默认 1；动画速度倍数 0.1~10，默认 1.5。\n- 配置文件 `BepInEx/config/com.mrpurple6411.RadialTabs.cfg` 里另有细调参数：`IconSizeReductionDelta`（每层固定减少的像素，默认 12）、`MaxRootIconCount`（外圈超过几个开始缩，默认 10）、`IconForegroundSizeMult`、`IconSizeReductionMult`、`AnimationFadeDistanceMult`、`AnimationFadePower`。\n- 本版将上游失效的静态属性配置改为 BepInEx ConfigFile（自动读写 cfg），并新增 `IconSizeShrinkPercent` 参数；依赖 Nautilus（硬依赖）。\n\n### 触发方式\n\n- 打开任意制作界面（制造机 / 工作台 / 建造器的配方页）即按环形布局显示；点开一个配方，子配方在里一圈展开，图标飞入。\n- 在 选项 → Mods → 环形制作页 调整首层图标大小、最小图标大小、每层缩小比例、动画速度倍数（或直接编辑 cfg 的细调参数）。",

@@ -6,7 +6,8 @@
   "author": "wenyicoder",
   "version": "1.2.1",
   "tags": [
-    "载具与装备"
+    "Items",
+    "Visuals and Graphics"
   ],
   "shortDescription": "夜视芯片：装备后按 Z 切换夜视",
   "description": "## 夜视芯片\n\n为潜水 HUD 增加夜视功能：装备「夜视芯片」后按 `Z` 切换，开启时把环境光调成高亮度绿色，关闭或卸下芯片后恢复原本的环境光。需要 Nautilus。\n\n### 增加了哪些物品\n\n- 夜视芯片（`NightVisionChip`，英文名 Night Vision HUD）：装备槽位 **芯片（`EquipmentType.Chip`）**；克隆模板 `TechType.Compass`；物品提示「为你的潜水 HUD 增加夜视功能」。\n- 对应输入动作 `Night Vision Toggle Button`（中文「夜视开关」）。\n\n### 解锁条件\n\n- 开局即解锁蓝图（`KnownTechHandler.UnlockOnStart`），无需扫描。\n\n### 蓝图材料\n\n制造机（Fabricator）→ 个人（Personal）→ 装备（Equipment），产出 1 个：\n\n- 高级接线套件（`AdvancedWiringKit`）× 1\n- 磁铁矿（`Magnetite`）× 1\n\n### 对应参数\n\n- 夜视开关：Nautilus 自定义按键 `Night Vision Toggle Button`，默认绑定键盘 `Z`，可改键。\n- 夜视效果：开启时 `RenderSettings.ambientIntensity = 100`、`RenderSettings.ambientLight = Color.green`；关闭或卸下芯片后恢复开启前捕获的原值；离开世界时清空状态。\n- 无其它可调项 / 无 cfg 键。",

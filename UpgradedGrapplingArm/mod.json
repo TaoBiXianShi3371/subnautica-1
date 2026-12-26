@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "1.1.4",
   "tags": [
-    "载具与装备"
+    "Vehicles and Upgrades"
   ],
   "shortDescription": "强化抓钩手臂模块：海虾号抓钩射程 / 速度 / 冷却 / 加速度可调",
   "description": "## 强化抓钩手臂模块\n\n为海虾号新增一个强化版抓钩手臂升级模块：装备到海虾号左 / 右手臂槽后，该手臂成为强化抓钩手臂——抓钩射程更远、飞行初速更快、牵引海虾号与被勾物体的力更大、使用冷却更短，全部数值可在 Mods 选项里实时调节。\n\n### 增加了哪些物品\n\n- **海虾号强化抓钩手臂（Prawn suit upgraded grappling arm，TechType `GrapplingArmUpgradeModule`）**：海虾号手臂槽升级模块（`EquipmentType.ExosuitArm`，`QuickSlotType.Selectable`，左键发射 / 松开收回）。装备后该侧手臂使用强化数值，左右臂槽都装则两侧同时生效；未装备或其他手臂保持原版数值。\n\n### 解锁条件\n\n- 前置 TechType 为原版抓钩手臂模块（`TechType.ExosuitGrapplingArmModule`）：扫描原版抓钩手臂模块的碎片解锁其蓝图时，一并解锁本模块。\n- 已解锁原版抓钩手臂模块的老存档，读档时自动补齐本模块蓝图。\n\n### 蓝图材料\n\n制造台：**高级工作台（Modification Station）根级列表**（无标签页）；制作时间 5 秒，产出 1 个。\n\n- 海虾号强化抓钩手臂（`GrapplingArmUpgradeModule`）×1：抓钩手臂模块（`ExosuitGrapplingArmModule`）×1、聚苯胺（`Polyaniline`）×2、锂（`Lithium`）×2、芳纶纤维（`AramidFibers`）×1、氧化铝晶体（`AluminumOxide`）×1\n\n### 对应参数\n\n- 抓钩使用冷却（`Grappling Use Cooldown`）：原版 2 秒，默认 0.5 秒，可调 0–5 秒（步长 0.1）。\n- 抓钩最大距离（`Grappling Hook Max Distance`）：原版 35 米，默认 50 米，可调 35–100 米。\n- 抓钩初始速度（`Initial Grappling Hook Speed`）：原版 25，默认 50，可调 25–100。\n- 海虾号牵引加速度（`Prawn Grappling Acceleration`）：原版 15，默认 20，可调 15–30。\n- 被勾物体牵引加速度（`Attached Object Acceleration`）：原版 400，默认 600，可调 400–1000。\n- `Enable`（启用）：默认开；关闭后所有数值与冷却立即回退原版。\n- 以上选项位于「选项 → Mods → 抓钩手臂升级选项」，拖动滑块 / 切换开关后立即生效，无需重启。\n\n### 改变的内容\n\n- 装备后，海虾号该侧手臂的抓钩各项数值改为强化值（抓钩使用冷却 0.5 秒、最大距离 50 米、初始速度 50、海虾号牵引加速度 20、被勾物体牵引加速度 600），使用冷却更短。\n- 只有带 `UpgradedArm_Identifier` 标记的手臂使用强化数值；未装备或其他手臂保持原版数值；`Enable` 关闭后全部回退原版。\n\n### 触发方式\n\n- 装备到海虾号左 / 右手臂槽（`EquipmentType.ExosuitArm`）即生效；左键发射，松开收回。\n- 关闭 `Enable` 立即生效；其余数值改动在 Mods 选项里拖动后立即生效，无需重启。",

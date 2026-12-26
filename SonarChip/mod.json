@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "1.0.0",
   "tags": [
-    "载具与装备"
+    "Items"
   ],
   "shortDescription": "声纳芯片：按 J 声纳脉冲（依赖 EquippableItemIcons）",
   "description": "## 声纳芯片\n\n为《深海迷航》增加可制造、装备在芯片槽的「声纳芯片（Sonar Chip）」：装备后快捷栏旁出现旋转的声纳图标，按热键即可从玩家位置发出一次声纳脉冲（与海蛾号声纳同款的声纳屏显特效）。\n\n### 增加了哪些物品\n\n- **声纳芯片（Sonar Chip）**：TechType / ClassID `SonarChip`；装备槽：芯片槽（`EquipmentType.Chip`，7）；物品图标 `SonarChipIcon.png`，HUD 图标 `SonarChipIconRotate.png`。\n- 克隆原版扫描室 HUD 芯片（`MapRoomHUDChip`，TechType 525）的模型；PDA 蓝图分类：`TechGroup.Personal` → `TechCategory.Equipment`。\n- 物品提示：允许使用声纳脉冲：装备后按声纳按键即可发出一次声纳脉冲。\n\n### 解锁条件\n\n- 解锁原版**扫描室（Map Room）**蓝图（`TechType.BaseMapRoom`）时自动解锁（扫描室碎片 `BaseMapRoomFragment` → `BaseMapRoom`）；无需额外扫描。\n- 老存档：若已扫描过扫描室碎片或已解锁扫描室（`PDAScanner` 含 `BaseMapRoomFragment` / `BaseMapRoom`，或 `KnownTech` 含 `BaseMapRoom` / `BaseMapRoomBlueprint`），读档时静默补解锁。\n\n### 蓝图材料\n\n- 制造机（`CraftTree.Type.Fabricator`）→ 个人（Personal）→ 装备（Equipment），产出 1 个。\n- 磁铁矿（`Magnetite`，54）×2\n- 虎皮草种子（`SpikePlantSeed`，3519）×1\n- 铜线（`CopperWire`，32）×1\n\n### 对应参数\n\n- 充能 `MaxCharge` 5 次；每次发射消耗 `DrainRate` 1 点；`ChargeRate` 1 点/秒；`RechargeDelay` 1 秒（发射后 1 秒才开始回充）；初始 `charge` 0（装备后约 1 秒可发第一发，最多连发 5 次，之后每秒回 1 发）；`activationType = OnceOff`。\n- 触发：装备到芯片槽后，在正常游玩状态（`Player.Mode.Normal`、未驾驶载具、PDA 关闭、鼠标指针未显示）按 `ControlKey`（默认 `KeyCode.J` / 106）→ `SNCameraRoot.main.SonarPing()` → `SonarScreenFX.Ping()`。\n- 改键：`BepInEx/config/SonarChip/config.json` 的 `ControlKey`（JSON 字符串，默认 `\"J\"`），改后重启游戏；当前 Nautilus 1.0.0-pre.56 已无 ModKeybindOption，Mods 页只有「声纳芯片」分类标题、没有可点的按键项。\n- 音效：发射 `event:/sub/seamoth/sonar_loop`；充能不足失败音效 `event:/tools/transfuser/fail`（受前置模组 `SoundsActive` 开关控制）。\n- HUD 图标名 `SonarChipIcon`，`AutomaticSetup = true`。",

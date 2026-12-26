@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "1.0.2",
   "tags": [
-    "界面与便利"
+    "User Interface"
   ],
   "shortDescription": "蓝图界面优化：压缩配方图标，一屏更多蓝图",
   "description": "## 蓝图界面优化\n\n把 PDA「蓝图」标签页的配方图标压缩到 1×1 背包格大小，并缩小进度条与图钉，让一屏显示更多蓝图、少滚动。纯 UI 模组，装上即生效，无配置、无选项、无依赖（仅 BepInEx + Harmony）。\n\n### 改变的内容\n\n- **配方条目**：图标缩到 66×66 像素（1×1 背包格物品图标大小）；标题字号 20 → 15；条目最小宽度 ÷1.7；条目布局的 `padding.right` / `padding.top` 归零、`padding.bottom` ÷2、`spacing` 归零（左侧留白不变）。\n- **进度条**：进度条框缩到 0.75 倍并下移 10 像素（水平 +2.5 像素）；进度文字字号 15，位置 (4, -10)。\n- **图钉**：缩放 0.62×0.62（z = 1），偏移 (0.5, -6)。\n- 三处 Harmony 后置补丁（`uGUI_BlueprintEntry` / `uGUI_BlueprintProgress` / `uGUI_BlueprintsTab`）的尺寸 / 偏移参数与逻辑原样保留；`Main.Awake` 的 `harmony.PatchAll()` 包了 try/catch，单个补丁失败时让原版接手。\n- 无 Nautilus 依赖、无配置、无玩家可见文本，没有语言包。\n\n### 触发方式\n\n- 装上即生效：打开 PDA → 蓝图 标签页即可看到更紧凑的配方列表。无按键、无配置项。",

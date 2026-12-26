@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "1.7",
   "tags": [
-    "载具与装备"
+    "Vehicles and Upgrades"
   ],
   "shortDescription": "海蛾号能量护盾模块",
   "description": "## 海蛾号能量护盾\n\n给海蛾号增加一个**能量护盾模块**：插进海蛾号模块槽后，驾驶时用快捷槽开关护盾，吸收来袭伤害；护盾消耗海蛾号能量，电量不足时自动关闭。\n\n### 增加了哪些物品\n\n- **海蛾号能量护盾**（Seamoth Energy Shield，TechType `SeamothEnergyShield`）：海蛾号模块（`EquipmentType.SeamothModule`、`QuickSlotType.Toggleable`），物品栏 1×1，克隆原版海蛾号电击防御模块（SeamothElectricalDefense）的预制体。物品说明：「允许海蛾号使用小型化的独眼巨人号能量护盾。」\n\n### 解锁条件\n\n- 解锁**海蛾号**（Seamoth）时同时解锁（`KnownTechHandler.SetAnalysisTechEntry(TechType.Seamoth, ...)`）。\n- 老存档已解锁海蛾号（已扫完海蛾号碎片 / 已有海蛾号蓝图 / 已知海蛾号）但还没有该蓝图时，读档自动静默补解锁。\n\n### 蓝图材料\n\n- **海蛾号能量护盾 ×1**：计算机芯片（ComputerChip）×1 + 高级接线盒（AdvancedWiringKit）×1 + 锂（Lithium）×1 + 磁铁矿（Magnetite）×1 + 钻石（Diamond）×5。\n- 制造台：**载具升级控制台**（`CraftTree.Type.SeamothUpgrades`）→ `SeamothModules` 标签。\n\n### 对应参数\n\n- 开启：驾驶海蛾号时在快捷槽选中该模块并切换（`QuickSlotType.Toggleable`）；`liveMixin.shielded = true`，期间 `LiveMixin.TakeDamage` 的伤害被清零。\n- 耗电：开启后立即并每 **5 秒**消耗 **10** 点海蛾号能量；电量低于最大容量的 **20%** 时提示「Warning! Low Power! Energy Shield Disabled!」并自动关闭（同时把模块槽切回关闭）。\n- 关闭：再切换一次、电量降到 0、或卸下模块（自动关闭）。无冷却。\n- 开启时对海蛾号身上附着的所有**熔岩幼虫**（LavaLarva）造成 1 点电击伤害。\n- 音效：循环 `event:/sub/cyclops/shield_on_loop`。\n- 护盾特效：克隆独眼巨人号 `SubRoot.shieldFX`，局部旋转 (0, 180, 0)；`_Intensity` / `_ImpactIntensity` 约 2 秒淡入/淡出，冲击强度以 4 秒速度衰减。\n- 无配置文件、无 Mods 选项、无快捷键设置（用原版快捷槽开关）。\n\n### 改变的内容\n\n- 海蛾号新增能量护盾：开启时 `liveMixin.shielded = true`，`LiveMixin.TakeDamage` 的伤害被清零。\n- 护盾消耗海蛾号自身能量：每 5 秒 10 点；电量低于 20% 时自动停用。\n- 开启时清除海蛾号身上附着的熔岩幼虫（每只 1 点电击伤害）。\n- 无配置项、无新增按键。\n\n### 触发方式\n\n- 载具升级控制台 → `SeamothModules` → 制造海蛾号能量护盾 → 插入海蛾号模块槽 → 驾驶时用快捷槽选中并切换开 / 关。\n- 再切换一次、电量耗尽或卸下模块即关闭；无冷却。",

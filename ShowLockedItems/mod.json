@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "2.0.1",
   "tags": [
-    "界面与便利"
+    "User Interface"
   ],
   "shortDescription": "显示未解锁物品：未解锁蓝图也显示并提示解锁条件",
   "description": "## 显示未解锁物品\n\n在合成、建造与 PDA 蓝图菜单里**显示尚未解锁物品的解锁条件**：把游戏标记为“隐藏”的节点变成“未知”显示出来，提示需要通过扫描 / 分析什么物品解锁、或是复合科技的前置依赖，以及碎片扫描进度；未解锁的合成节点会调暗以便区分。\n\n### 改变的内容\n\n- 打开合成菜单（制造机、工作台、载具建造机等）、建造菜单（栖息地建造器）或 PDA 蓝图标签页时，原本因 `TechUnlockState.Hidden` 被隐藏的配方会以「未知（Locked）」状态出现，可预览配方与提示。\n- 锁定提示会列出解锁条件：分析 / 拾取解锁 → `解锁条件：<物品>`（上游文本 `Unlocks with: <物品>`）；复合科技 → 列出全部前置科技，例如 `解锁条件：<A>, <B>`；扫描碎片 → `解锁条件：<物品>（已扫描/总数）`。\n- 未解锁的合成节点会叠加灰色（默认 40%），已解锁节点保持白色，菜单刷新时按当前解锁状态重新着色。可跳过 23 个剧情 / 开发者 / 未发行物品（`Centrifuge`、`Starship*`、各类纪念船体板、`Terraformer`、`PowerGlide`、`LithiumIonBattery`、`Transfuser`），它们不会被强制显示为未知。\n- 选项（Nautilus Mods 页「显示未解锁物品」，配置存于 `BepInEx/config/ShowUnlockRequirements/config.json`）：`ShowAllUnknownNodes` 将隐藏节点标记为未知（默认 true，核心开关，需重启）；`DarkenNodePercent` 调暗未知合成节点 (%)（滑块 0–100，步长 5，默认 40；100 全黑、0 不着色）；`RemoveIngredientsUnknown` 隐藏“配料未知”文本（默认 false）；`AffectCraftingUI` 在合成菜单中显示（默认 true）；`AffectBuildingUI` 在建造菜单中显示（默认 true）；`AffectPDAUI` 在 PDA 菜单中显示（默认 true）；`EnableThisMod` 启用本模组（默认 true，改完需重启）；另有纯视觉分隔用开关 `DividerConfiguration`、`DividerVanilla`、`DividerAffects`、`DividerMisc`（默认均 false）。\n\n### 触发方式\n\n- 打开合成菜单（制造机、工作台、载具建造机等）、建造菜单（栖息地建造器）或 PDA 蓝图标签页时自动显示；三个菜单分别由 `AffectCraftingUI` / `AffectBuildingUI` / `AffectPDAUI` 开关控制（默认全开）。\n- 在 选项 → Mods → 显示未解锁物品 中调整选项；`ShowAllUnknownNodes` 与 `EnableThisMod` 改动需重启游戏生效。\n- 关闭 `EnableThisMod` 后下次启动不加载任何补丁（不卸载插件，需重启）。",

@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "1.2.7",
   "tags": [
-    "载具与装备"
+    "Vehicles and Upgrades"
   ],
   "shortDescription": "船体加固修复：让加固模块真正降低碰撞自伤",
   "description": "## 船体加固修复\n\n修复**船体加固模块失效**的问题：让加固模块真正按比例降低碰撞自伤，并新增 **船体加固模块 MK2 / MK3**。\n\n### 增加了哪些物品\n\n- **船体加固模块 MK2（Hull Reinforcement MK2，TechType `HullReinforcementMK2`）**：载具升级模块（`EquipmentType.VehicleModule`，`QuickSlotType.Passive`）。\n- **船体加固模块 MK3（Hull Reinforcement MK3，TechType `HullReinforcementMK3`）**：载具升级模块（`EquipmentType.VehicleModule`，`QuickSlotType.Passive`）。\n\n### 解锁条件\n\n- MK2 / MK3 随海蛾号（`TechType.Seamoth`）的蓝图一起解锁。\n- 已解锁海蛾号的老存档，读档时自动补解锁 MK2 / MK3。\n\n### 蓝图材料\n\n制造台：**载具升级控制台（Vehicle Upgrade Console）→ 通用模块（CommonModules）**；制作时间 5 秒，产出 1 个（`Enable Mk 2 and 3 modules` 默认开启，关闭后两个模块不显示配方）。\n\n- 船体加固模块 MK2（`HullReinforcementMK2`）×1：原版船体加固模块（`VehicleArmorPlating`）×1、镍（`Nickel`）×2、氧化铝晶体（`AluminumOxide`）×3、锂（`Lithium`）×2\n- 船体加固模块 MK3（`HullReinforcementMK3`）×1：船体加固模块 MK2（`HullReinforcementMK2`）×1、蓝晶石（`Kyanite`）×1、`EnameledGlass`×3、钻石（`Diamond`）×2\n\n### 对应参数\n\n- 非碰撞伤害：按 Mk1 / Mk2 / Mk3 的实际装备数量重算减伤。单块基础伤害保留率：Mk1 90%、Mk2 85%、Mk3 80%；每档按 `1/倍率 × 保留率^数量 − 20%` 计算，多档按数量加权平均，最终伤害 = 原伤害 × 保留率合计 / 模块总数（下限 0）。\n- 碰撞自伤系数：无模块 0.5；Mk1 0.5×0.5^数量；Mk2 0.4×0.55^数量；Mk3 0.3×0.3^数量（多个档位取最小值）。\n- 减伤倍率 `MK1 / MK2 / MK3 Damage Reduction Multiplier`：默认 1.0，可调 1–2.5（步长 0.1）。\n- `Enable Mk 2 and 3 modules`：默认开启（需重启游戏）；`Write Logs`：默认关闭。\n\n### 改变的内容\n\n- 修复原版只按 Mk1（`VehicleArmorPlating`）计算、叠加后减伤可能变成负数的问题：现在 Mk1 / Mk2 / Mk3 三档都参与统一重算。\n- 修复碰撞自伤：在碰撞发生前按当前安装的模块重算 `mirroredSelfDamageFraction`（不再依赖装备顺序、读档后不会残留 0.5），三档取最强数值。\n- 新增 MK2 / MK3 两个船体加固模块（克隆原版船体加固模块）。\n\n### 触发方式\n\n- 被动生效、无需按键：把船体加固模块装到载具的载具模块槽后，受到伤害或发生碰撞时自动按上述规则计算减伤。",

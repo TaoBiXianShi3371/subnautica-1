@@ -6,7 +6,7 @@
   "author": "wenyicoder",
   "version": "1.6.0",
   "tags": [
-    "载具与装备"
+    "Items"
   ],
   "shortDescription": "肩部手电：芯片槽肩灯，按键 L 开关",
   "description": "## 肩部手电\n\n装备在**芯片槽**里的肩挂式手电：默认按 **L**（手柄北键）开关，光束跟随视角，解放双手。新增 1 个可制作物品，不改原版 Flashlight 本身。需要 Nautilus。\n\n### 增加了哪些物品\n\n- 肩部手电（`ShoulderFlashlight`，英文名 `Shoulder flashlight`）：装备槽 **芯片（`EquipmentType.Chip`，枚举值 7）**；1×1 物品栏；PDA 蓝图分类 `TechGroup.Personal` → `TechCategory.Tools`；克隆原版 `TechType.Flashlight`（手电，TechType 507）的预制体，图标用原版手电图标。物品提示：英文 `A shoulder-mounted flashlight that frees your hands while equipped in a chip slot.` / 中文「装备在芯片槽中的肩挂式手电，解放你的双手。」\n\n### 解锁条件\n\n- **开局即解锁**（`KnownTechHandler.UnlockOnStart`）；老存档加载时也会并入默认解锁列表。\n- 另挂 `AddRequirementForUnlock(type, TechType.Flashlight)` 与 `SetAnalysisTechEntry(TechType.Flashlight, { type })`：解锁原版手电时同时解锁（因开局已解锁，是冗余保险）。\n\n### 蓝图材料\n\n在制造机 **Fabricator → Personal → Tools** 制造，产出 1 个：\n\n- 手电（`TechType.Flashlight`，TechType 507）× 1\n- 计算机芯片（`TechType.ComputerChip`，TechType 44）× 1\n\n### 对应参数\n\n- 开关键：默认键盘 **L**（`GameInputHandler.Paths.Keyboard.L`）/ 手柄 `ButtonNorth`；输入动作 `ShoulderFlashlightToggle`，`InputActionType.Button`；在 选项 → Mod Input →「肩部手电 → 开关肩部手电」改键。\n- 光源：`LightType.Spot` 聚光灯；颜色 RGBA `(0.9, 0.96, 1.0, 1.0)`，强度 `1.35`，范围 `65`，聚光角 `54°`，`LightShadows.None`（无阴影）。\n- 挂点：玩家视角相机（`Player.main.viewModelCamera.transform`，回退 `Camera.main`）局部坐标 `(0.18, -0.12, 0.35)`、旋转 identity，随视角移动旋转。\n- 每 `0.25` 秒检查一次装备/开关状态；每次进入游戏默认关闭（`lightToggleEnabled = false`），需按一次键才点亮；卸下立即熄灭；不耗电、不需要电池；无其它可调项 / 无 cfg。",
