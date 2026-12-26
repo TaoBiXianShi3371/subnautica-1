@@ -23,5 +23,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/AlterraBinoculars"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/AlterraBinoculars",
+  "cover": "screenshots/AlterraBinoculars-1.jpg",
+  "screenshots": [
+    "screenshots/AlterraBinoculars-1.jpg",
+    "screenshots/AlterraBinoculars-2.jpg",
+    "screenshots/AlterraBinoculars-3.jpg"
+  ]
 }
