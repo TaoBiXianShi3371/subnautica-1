@@ -13,7 +13,7 @@ BUILD = SRC / "bin" / "Build"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "2.0.0"
+VERSION = "2.0.1"
 PLUGIN = "CustomInventoryColors"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"物品栏颜色自定义_Nautilus_v{VERSION}.zip"

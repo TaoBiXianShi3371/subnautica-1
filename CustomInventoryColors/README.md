@@ -2,6 +2,7 @@
 
 给**物品栏 / 快捷栏里物品的图标背景**按类别换色或换成自定义图标：16 个物品类别（普通物品、海虾号手臂、水生/陆生植物与种子、生物、先驱者物品、工具、装备、载具、升级模块、建造物、机器、食物、饮品）各自可在 Mods 选项里选择 11 种内置纯色或 `Assets/Custom/` 下的任意自定义 PNG。
 
+> 本地版 2.0.1：Mods 选项默认值与用户 2026-12-26 设置一致；汉化 Assets/Custom 选项值。
 > 来源：反编译自 Nexus 成品 DLL **v2.0.0**（`CustomInventoryColors.dll`），按真实游戏程序集重新编译。作者 **CustomInventoryColors**（插件 GUID `CustomInventoryColors`）。
 > 依赖 **BepInEx 5.4.23.x** + **Nautilus**（`com.snmodding.nautilus`，最低 `1.0.0.57`）。仅适用于初代《深海迷航》。
 
@@ -55,7 +56,7 @@ BepInEx/plugins/CustomInventoryColors/
 ### 选项列表（Mods 页：物品栏颜色自定义）
 
 16 个可选下拉框，全部由 Nautilus `ModChoiceOption<string>` 生成，菜单名 `Inventory Color Customization`，
-每个下拉框带同一句提示。选项 ID 即保存到配置里的键（`BackgroundColorChoices` 字典的 key），默认值均为 `0`（Default）。
+每个下拉框带同一句提示。选项 ID 即保存到配置里的键（`BackgroundColorChoices` 字典的 key），默认值已按 2026-12-26 用户当前设置调整（见下表所列 4/3/5/…/17，不是全部 0）。
 
 | 选项 ID（配置键） | 界面标签（英 / 中） | 作用的物品类别 |
 |---|---|---|
@@ -86,22 +87,22 @@ BepInEx/plugins/CustomInventoryColors/
 ```json
 {
   "BackgroundColorChoices": {
-    "NormalColor": 0,
-    "ExosuitArmColor": 0,
-    "PlantWaterColor": 0,
-    "PlantWaterSeedColor": 0,
-    "PlantAirColor": 0,
-    "PlantAirSeedColor": 0,
-    "CreaturesColor": 0,
-    "PrecursorColor": 0,
-    "ToolsColor": 0,
-    "EquipmentColor": 0,
-    "VehiclesColor": 0,
-    "Upgrade ModulesColor": 0,
-    "BuildableColor": 0,
-    "MachinesColor": 0,
-    "FoodColor": 0,
-    "DrinksColor": 0
+    "NormalColor": 4,
+    "ExosuitArmColor": 3,
+    "PlantWaterColor": 5,
+    "PlantWaterSeedColor": 6,
+    "PlantAirColor": 7,
+    "PlantAirSeedColor": 8,
+    "CreaturesColor": 8,
+    "PrecursorColor": 9,
+    "ToolsColor": 10,
+    "EquipmentColor": 11,
+    "VehiclesColor": 12,
+    "Upgrade ModulesColor": 13,
+    "BuildableColor": 14,
+    "MachinesColor": 15,
+    "FoodColor": 16,
+    "DrinksColor": 17
   }
 }
 ```

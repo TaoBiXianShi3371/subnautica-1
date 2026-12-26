@@ -31,5 +31,16 @@
   "Purple": "紫色",
   "Pink": "粉色",
   "White": "白色",
-  "Gray": "灰色"
+  "Gray": "灰色",
+  "BloodOrange.png (Custom)": "血橙（BloodOrange.png，自定义）",
+  "Blueprint.png (Custom)": "蓝图（Blueprint.png，自定义）",
+  "DeepBlue.png (Custom)": "深蓝（DeepBlue.png，自定义）",
+  "ExoArm.png (Custom)": "海虾号手臂（ExoArm.png，自定义）",
+  "PlantAir.png (Custom)": "陆生植物（PlantAir.png，自定义）",
+  "PlantWater.png (Custom)": "水生植物（PlantWater.png，自定义）",
+  "PrecursorTech.png (Custom)": "先驱者科技（PrecursorTech.png，自定义）",
+  "Rainbow.png (Custom)": "彩虹（Rainbow.png，自定义）",
+  "Seafoam.png (Custom)": "海沫（Seafoam.png，自定义）",
+  "TheRedPlague.png (Custom)": "红色瘟疫（TheRedPlague.png，自定义）",
+  "Transparent.png (Custom)": "透明（Transparent.png，自定义）"
 }
