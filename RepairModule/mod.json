@@ -9,7 +9,7 @@
     "载具与装备"
   ],
   "shortDescription": "载具维修模块：驾驶时自动修复船体",
-  "description": "## 维修模块\n\n载具维修模块：驾驶时自动修复船体",
+  "description": "## 维修模块\n\n给海蛾号 / 海虾号增加**维修模块**：插进载具升级槽并开启后，驾驶时自动修复船体。需要 Nautilus。\n\n### 增加了哪些物品\n\n- **维修模块**（Repair Module，TechType `RepairModule`）：载具升级模块（`EquipmentType.VehicleModule`），`QuickSlotType.Toggleable`，背包 1×1，`TechGroup.VehicleUpgrades` / `TechCategory.VehicleUpgrades`，可装入海蛾号（SeaMoth）与海虾号（Exosuit）的升级槽。\n\n### 解锁条件\n\n- 前置 `TechType.BaseUpgradeConsole`（载具升级控制台）：解锁载具升级控制台蓝图时一并解锁维修模块蓝图。\n- 不需要扫描碎片，无其它前置。\n\n### 蓝图材料\n\n制造台：**载具升级控制台**（`CraftTree.Type.SeamothUpgrades`）→ `CommonModules`（通用模块）标签，产出 1 个：\n\n- 焊接枪（`Welder`）×1\n- 高级接线盒（`AdvancedWiringKit`）×1\n\n### 对应参数\n\n- 触发：驾驶海蛾号 / 海虾号时，在升级槽中选中维修模块并切换开关（`QuickSlotType.Toggleable`）；只有玩家正在驾驶该载具时生效。\n- 修复：每秒回复最大耐久的 10%（`RepairFractionPerSecond = 0.1`，`repairPerSec = maxHealth × 0.1 / 秒`）；耗电 5/秒（`PowerConsumption = 5`，按 `5 × Time.deltaTime` 扣除）。\n- 电量低于最大容量的 10%（`LowPowerThreshold = 0.1`）时显示「警告！电量不足！」「维修模块已停用！」，3 秒（`LowPowerWarningTime = 3`）后自动关闭；船体修满后自动关闭该模块槽。\n- 维修时显示「修复中……」，进度条颜色随耐久比例：<50% 红、<75% 黄、其余绿。\n- 无 Mods 选项、无配置文件，数值固定。\n\n### 改变的内容\n\n- 新增维修模块：装在载具上并开启后，驾驶时持续消耗载具电量、按最大耐久 10%/秒 自动修船，满血自动停。\n- 给 SeaMoth / Exosuit 的 `Start` 添加 `RepairModuleControl` 组件（仅这两类载具可生效）。\n\n### 触发方式\n\n- 载具升级控制台 → 通用模块（CommonModules）→ 制造维修模块 → 装入海蛾号 / 海虾号升级槽 → 驾驶时用升级槽开关启用。\n- 船体未满且电量 >10% 时持续修复；电量 ≤10% 时警告 3 秒后自动停用；船体修满自动停用。",
   "updatedAt": "2026-12-26",
   "dependencies": [
     {

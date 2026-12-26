@@ -9,7 +9,7 @@
     "载具与装备"
   ],
   "shortDescription": "气囊升级：容量 / 推力各 3 级（依赖 UpgradesLIB）",
-  "description": "## 气囊升级\n\n为**气囊（Air Bladder）**添加 3 级容量升级与 3 级推力升级，共 6 个可安装到气囊升级槽位的模块。",
+  "description": "## 气囊升级\n\n为**气囊（Air Bladder）**添加 3 级容量升级与 3 级推力升级，共 6 个可安装到气囊升级槽位的模块。需要 Nautilus 与前置库 UpgradesLIB（Nexus mod 2430）。\n\n### 增加了哪些物品\n\n6 种物品均属 UpgradesLIB 的 `Air Bladder Upgrades` 分类（中文「气囊升级」）：\n\n- 气囊容量升级 MK1（`AirBladderCapacityUpgradeMk1`）：氧气容量 ×2。\n- 气囊容量升级 MK2（`AirBladderCapacityUpgradeMk2`）：氧气容量 ×4。\n- 气囊容量升级 MK3（`AirBladderCapacityUpgradeMk3`）：氧气容量 ×7。\n- 气囊推力升级 MK1（`AirBladderForceUpgradeMk1`）：浮力（上升推力）×2，耗氧 ×2。\n- 气囊推力升级 MK2（`AirBladderForceUpgradeMk2`）：浮力 ×4，耗氧 ×4。\n- 气囊推力升级 MK3（`AirBladderForceUpgradeMk3`）：浮力 ×7，耗氧 ×7。\n\n### 解锁条件\n\n- 扫描 1 个气囊碎片（与气囊蓝图同步解锁）即可解锁全部 6 种升级模块的蓝图。\n- 未解锁前也可在 PDA 蓝图页看到「气囊升级」分类。\n\n### 蓝图材料\n\n在 **UpgradesLIB 的手持制造机 → Tools → Air Bladder（中文「气囊升级」）** 标签页制作，每次产出 1 个、制作时间 5 秒：\n\n- 气囊容量升级 MK1：电池 ×1 + 硅橡胶（Silicone）×1\n- 气囊容量升级 MK2：硅橡胶 ×2 + 气囊容量升级 MK1 ×1\n- 气囊容量升级 MK3：金 ×1 + 钛 ×1 + 气囊容量升级 MK2 ×1\n- 气囊推力升级 MK1：钛 ×1 + 锂 ×1\n- 气囊推力升级 MK2：锂 ×1 + 气囊推力升级 MK1 ×1\n- 气囊推力升级 MK3：宝石盘碎片（JeweledDiskPiece）×2 + 气囊推力升级 MK2 ×1\n\n### 对应参数\n\n- 容量升级：`oxygenCapacity` = 气囊初始容量 × 最高容量倍率（MK1 ×2 / MK2 ×4 / MK3 ×7）。\n- 推力升级：`buoyancyForce` = 气囊初始浮力 × 最高推力倍率（MK1 ×2 / MK2 ×4 / MK3 ×7）；放气上升时氧气消耗 = 原版 2/秒 × 最高推力倍率（MK1 ×2 / MK2 ×4 / MK3 ×7）。\n- 同时安装多个同类升级时取最高倍率，不是相乘。\n- 气囊升级面板有 2 个槽位；手持气囊按 **V**（默认，可在 Mods → Mod 输入 → Tools Upgrades 分类改键）打开。\n- 漂白剂彩蛋：面板里放入漂白剂（`Bleach`）会把气囊氧气容量变成 0 并弹一次提示；取走漂白剂后恢复正常。\n- 无其它可调配置项（Mods 的 Air Bladder Upgrades 页为空）。\n\n### 使用方式\n\n1. 先安装前置 UpgradesLIB（自带手持制造机，位于 Fabricator → Personal → Tools）。\n2. 在手持制造机 → Tools → Air Bladder 标签页制作所需升级模块。\n3. 手持气囊按 V 打开升级面板，把模块放入 2 个槽位之一即可生效。",
   "updatedAt": "2026-12-26",
   "dependencies": [
     {

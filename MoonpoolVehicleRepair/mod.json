@@ -9,7 +9,7 @@
     "载具与装备"
   ],
   "shortDescription": "月池载具维修：月池停靠自动修复并加速充电",
-  "description": "## 月池载具维修\n\n让**月池（Moonpool）里的载具自动修复**，并提高停靠时的充电速度。作者 AHK1221。",
+  "description": "## 月池载具维修\n\n让**月池（Moonpool）里的载具自动修复**，并提高停靠时的充电速度。\n\n### 改变的内容\n\n- 载具停进月池后，每 5 秒自动修复一次，默认每次回复 25 点生命值（`RepairAmount`）。\n- 停靠时的充电速度乘以 `ChargeSpeedMultiplier` 倍率（默认 1，即原速）。\n- 可调选项（Mods 选项页的两个滑块）：`RepairAmount` 修复量 0.1～100，默认 25；`ChargeSpeedMultiplier` 充电速度倍率 0.1～100，默认 1。\n- 三个补丁行为与上游一致：`VehicleDockingBay.Start` 给月池开启修复并每 5 秒调用 `RepairVehicle`；`VehicleDockingBay.RepairVehicle` 用 `RepairAmount` 替代原版 25；`Vehicle.UpdateEnergyRecharge` 把 `Mathf.Min(a, b)` 改为 `Mathf.Min(a, b × ChargeSpeedMultiplier)`。\n- 依赖 Nautilus。\n\n### 触发方式\n\n- 把载具停进月池后自动生效：每 5 秒修复一次、停靠充电按倍率加速，无需按键或物品。",
   "updatedAt": "2026-12-26",
   "dependencies": [
     {

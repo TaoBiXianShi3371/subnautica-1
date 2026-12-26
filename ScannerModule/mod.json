@@ -9,7 +9,7 @@
     "载具与装备"
   ],
   "shortDescription": "载具扫描模块：海蛾号 / 海虾号自动扫描残骸解锁蓝图",
-  "description": "## 扫描模块\n\n载具扫描模块：海蛾号 / 海虾号自动扫描残骸解锁蓝图",
+  "description": "## 扫描模块\n\n给海蛾号 / 海虾号加装车载扫描模块：驾驶时自动扫描附近可扫描的残骸 / 碎片并解锁蓝图（消耗能量）。\n\n### 增加了哪些物品\n\n- **扫描模块**（**Scanner Module**，TechType：`ScannerModule`）——载具升级模块（`EquipmentType.VehicleModule`、`QuickSlotType.Passive`），背包尺寸 1 × 1，可装入海蛾号 / 海虾号升级槽；克隆自海蛾号声呐模块（`SeamothSonarModule`），图标 `Assets/ScannerModule.png`。\n\n### 解锁条件\n\n- 前置 TechType 为 `TechType.BaseUpgradeConsole`（载具升级控制台）：解锁载具升级控制台蓝图后，扫描模块蓝图一并解锁。\n\n### 蓝图材料\n\n- 制作站：载具升级控制台（`CraftTree.Type.SeamothUpgrades`）→ `CommonModules` 标签页。\n- 配方：扫描仪（`Scanner`）×1、高级接线盒（`AdvancedWiringKit`）×1 → 扫描模块（`ScannerModule`）×1。\n\n### 对应参数\n\n- 扫描距离：海虾号 50 米，海蛾号 30 米。\n- 扫描耗电：`powerConsumption = 0.5`，扫描时按 `0.5 × Time.deltaTime` 消耗载具能量；`energyMixin.charge > 0` 才可扫描。\n- 扫描完成 / 已研究后 `idleTimer = 0.5` 秒冷却。\n- 海蛾号：按住鼠标左键（`GameInput.Button.LeftHand`）扫描，松开即停；海虾号：激活后自动每帧扫描，无需按键，准星显示 `AutoScan` / `Active`（中文：自动扫描 / 已激活）。\n- 需 `moduleCount > 0`；无 Mods 选项，无可调配置项。\n\n### 改变的内容\n\n- 驾驶海蛾号 / 海虾号并选中该模块槽后，可扫描附近可扫描的残骸 / 碎片并解锁蓝图（`PDAScanner.Scan()`），扫描时全屏显示扫描进度 / 音效 / 扫描光束。\n- 海虾号：自动扫描，触发距离 50 米；海蛾号：按住左键扫描，触发距离 30 米，并显示准星进度环。\n- 本版修复：海蛾号扫描进度环不显示（准星设置改到 `Update`）、`OnDisable` 对异步依赖判空避免两辆载具一起失灵、`AutoScan` / `Active` 汉化。\n\n### 触发方式\n\n- 将扫描模块装入海蛾号 / 海虾号升级槽，驾驶该载具时选中（开启）装有扫描模块的模块槽（`isToggle`）生效。\n- 海虾号：激活后每帧自动扫描；海蛾号：按住鼠标左键（`GameInput.Button.LeftHand`）扫描，松开停止。\n- 扫描会消耗载具能量（0.5 / 秒），充能耗尽即停止；扫描结束 / 已研究后进入 0.5 秒冷却。\n",
   "updatedAt": "2026-12-26",
   "dependencies": [
     {

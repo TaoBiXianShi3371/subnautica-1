@@ -9,7 +9,7 @@
     "玩法与平衡"
   ],
   "shortDescription": "更多掉落物：可破坏矿块额外掉落数量可调（默认 0）",
-  "description": "## 更多掉落物\n\n《深海迷航》模组：敲碎石灰岩、砂岩、页岩等可破坏资源块时，在原版掉落之外额外掉落指定数量的矿物 / 资源。",
+  "description": "## 更多掉落物\n\n《深海迷航》模组（需 Nautilus）：敲碎石灰岩、砂岩、页岩等可破坏资源块时，在原版掉落之外额外掉落指定数量的矿物 / 资源。不新增物品、蓝图或解锁条件。\n\n### 改变的内容\n\n- 作用对象：所有走 `BreakableResource.BreakIntoResources()` 的可破坏资源块，包括石灰岩（LimestoneOutcrop）、砂岩（SandstoneOutcrop）、页岩（ShaleOutcrop）、玄武岩 / 黑曜石矿块，以及使用该组件的模组矿块。\n- 每次敲碎资源块，在 [`ExtraCount`, `ExtraCountMax`] 的闭区间内随机取一个整数 N（`Random.Range(min, max + 1)`），额外生成 N 个物品。默认 `ExtraCount = 0`、`ExtraCountMax = 0` → **默认不增加任何掉落**，需自行在 Mods 选项调大。\n- 额外掉落物品使用该资源块自己的原版掉落表与概率：每个额外物品最多尝试 `numChances` 次 `BreakableResource.ChooseRandomResource()`（内部 `PlayerEntropy.CheckChance` 公平随机），全部未命中时回退 `defaultPrefabReference`（原版保底掉落），不会带入其它资源。\n- 生成：矿块位置 + 矿块局部上方向 × `verticalSpawnOffset`（原版默认 0.2 米），Addressables 异步实例化；完成后 `LargeWorldEntity.Register`、`SetActive(true)`，刚体 `isKinematic = false`、`maxDepenetrationVelocity = 0.5`、`maxAngularVelocity = 1`，随机扭矩 `Vector3.right × Random.Range(6f, 12f)`，沿矿块局部上方施加 `0.2` 的力。\n- 每次敲碎时读取当前配置，改动立即生效，无需重启。\n- 手改配置的兜底：下限先夹到 [0, 100]，上限夹到 [下限, 100]。\n\n### 触发方式\n\n- **选项 → Mods → 掉落物数量设置**（`BepInEx/config/IncreasedChunkDrops/config.json`）：\n  - **额外掉落数量下限**（`Extra items min` / `ExtraCount`）：整数滑块 0–100，步长 1，默认 0。\n  - **额外掉落数量上限**（`Extra items Max` / `ExtraCountMax`）：整数滑块 0–100，步长 1，默认 0（闭区间上限）。\n- 触发时机：敲碎任一可破坏资源块，在 `BreakableResource.BreakIntoResources` 的原版掉落逻辑执行完后（Harmony 后缀 `[HarmonyPriority(Priority.Last)]`，`__runOriginal == false` 不执行）按配置追加额外掉落。",
   "updatedAt": "2026-12-26",
   "dependencies": [
     {

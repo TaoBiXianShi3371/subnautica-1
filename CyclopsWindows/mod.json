@@ -9,7 +9,7 @@
     "载具与装备"
   ],
   "shortDescription": "独眼巨人号窗户：终端按钮翻转储物柜",
-  "description": "## 独眼巨人号窗户\n\n在独眼巨人号的载具存储终端界面上新增一个按钮：点一下把所有储物柜翻到另一侧（露出挡在柜子后面的舷窗），再点一下翻回去。",
+  "description": "## 独眼巨人号窗户\n\n在独眼巨人号的载具存储终端界面上新增一个图标按钮：点一下把所有储物柜翻到另一侧（露出挡在柜子后面的舷窗），再点一下翻回去。\n\n### 改变的内容\n\n- 在独眼巨人号**载具存储终端**的 `GUIScreen` 上新增图标按钮 `WindowButton`：克隆自 `Seamoth/Modules` 的终端按钮，图标为 `Assets/window_toggle_full_alt.png`；位置偏移 +12.265 × right、−6.3 × up、−0.127 × forward。原 `CyclopsVehicleStorageTerminalButton` 与根 `Image` 被销毁。\n- 点击后调用 `SubRootMarker.FlipLockers()`：把潜艇内全部 `CyclopsLocker` 的挂载节点（`locker.transform.parent.parent`）绕 Z 轴旋转 180°，再沿柜子的 right 平移 2.65（第 2 个柜子为 2.0）、沿 up 平移 1.0。\n- 旋转后 right / up 反向，再点一次沿原路翻回；每次点击播放 `event:/sub/cyclops/load_decoy` 音效（最大距离 20）。\n- 把终端 UI 的 Canvas 加入 `CyclopsCullManager.canvasesToExcludeFromCulling`，防止被上下层剔除。\n- 无快捷键、无配置文件、无 Mods 选项、无解锁条件、无配方、无新增物品 ID；行为固定。\n\n### 触发方式\n\n- 在独眼巨人号内打开载具存储终端界面（停靠终端那块触控屏），点击新增的窗户图标按钮。\n- 点一下翻转、再点一下翻回；每次点击播放音效。",
   "updatedAt": "2026-12-26",
   "dependencies": [
     {

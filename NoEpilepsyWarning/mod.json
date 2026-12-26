@@ -9,7 +9,7 @@
     "界面与便利"
   ],
   "shortDescription": "去除癫痫警告：跳过启动画面的光敏性癫痫提示",
-  "description": "## 去除癫痫警告\n\n跳过游戏启动时的**闪光 / 光敏性癫痫警告**（StartScreen 上的 `FlashingLightsDisclaimer`），同时省掉警告强制停留的 4 秒等待。不改 UI 布局、不加物品、无解锁条件。",
+  "description": "## 去除癫痫警告\n\n跳过游戏启动时的**闪光 / 光敏性癫痫警告**（StartScreen 上的 `FlashingLightsDisclaimer`），同时省掉警告强制停留的 4 秒等待；不改 UI 布局、不加物品、无解锁条件。作者 Ramune。需要 Nautilus（用于 Mods 配置页）。\n\n### 改变的内容\n\n- 每次进入主菜单（`StartScreen.Awake`）时，前缀拦截 `StartScreen.TryToShowDisclaimer()` 并直接返回，**不调用** `FlashingLightsDisclaimer.TryToShow()`，警告面板不会显示。\n- 因为警告面板未被激活（`IsShown()` 为 false），`StartScreen.HideDisclaimerAfterMinShowTimeReached()` 里的 4 秒强制停留也会跳过，进入游戏更快。\n- 启动时把警告组件置为「已展示过」状态（`isFirstRun = false`、`IsShownSafe = false`），与正常点掉警告后的游戏状态一致；场景里的警告对象若意外处于激活状态，也会被立即隐藏。\n- 无解锁条件、无物品、无按键、无资源文件。\n- 选项（选项 → Mods → 去除癫痫警告，`BepInEx/config/NoEpilepsyWarning/config.json`）：`EnableThisMod`（「启用本模组」）默认 `true`，关闭后下次启动不加载补丁（不卸载插件），需重启游戏生效；`DividerCfg`、`DividerMisc` 默认 `false`，是纯视觉分隔 Toggle。\n\n### 触发方式\n\n- 进入主菜单（`StartScreen.Awake`）时自动生效，无需按键或物品。\n- 在选项 → Mods → 去除癫痫警告 里关闭 `EnableThisMod` 后，重启游戏生效。\n",
   "updatedAt": "2026-12-26",
   "dependencies": [
     {

@@ -10,7 +10,7 @@
     "载具与装备"
   ],
   "shortDescription": "鱼雷改进：海蛾号 4 槽鱼雷舱 + HUD，冷却 / 储物尺寸可调",
-  "description": "## 鱼雷改进\n\n把海蛾号（Seamoth）的鱼雷舱从 2 个扩成 4 个（对应 4 个升级模块槽），新增 4 个鱼雷舱的 HUD 指示、主用鱼雷切换、每个鱼雷舱的储物区大小与鱼雷发射冷却调节。",
+  "description": "## 鱼雷改进\n\n把海蛾号（Seamoth）的鱼雷舱从 2 个扩成 4 个（对应 4 个升级模块槽），新增 4 个鱼雷舱的 HUD 指示、主用鱼雷切换、每个鱼雷舱的储物区大小与鱼雷发射冷却调节。\n\n### 改变的内容\n\n- 海蛾号 4 个升级模块槽均可装入原版**海蛾号鱼雷系统**（`SeamothTorpedoModule`，TechType 2109）；第 3、4 槽补上模块外观（`TorpedoSiloUpperLeft` / `TorpedoSiloUpperRight`），4 个槽各自对应一个鱼雷发射口。\n- 4 个鱼雷舱各自有独立储物区，默认 **6 × 2**（可调）；只允许存放该载具 `torpedoTypes` 中的鱼雷（漩涡鱼雷、毒气鱼雷以及其它模组登记的鱼雷类型）。\n- 驾驶海蛾号时 HUD 显示 4 个鱼雷舱：编号、当前激活标记、舱内各鱼雷图标与数量，以及当前主用鱼雷的图标 / 数量。\n- 鱼雷舱非空时无法拆下鱼雷系统模块（提示 `Torpedo silo is not empty`）。\n- 不新增物品、配方或解锁条件：仍使用原版海蛾号鱼雷系统，在载具升级控制台（Vehicle Upgrade Console）按原版配方制造；发射的鱼雷沿用原版 `WhirlpoolTorpedo` / `GasTorpedo` 以及其它模组追加的类型。\n- 可调选项（`BepInEx/config/TorpedoImprovements.cfg` 的 `[General]` 节，也是 Mods 选项页的 9 个滑块）：`TorpedoShotCooldown` 3 秒（0.5～30，步进 0.5；原版固定 5 秒）；`TorpedoStorageWidth` 6（1～10，步进 1；原版类默认 4）；`TorpedoStorageHeight` 2（1～10，步进 1；原版类默认 4）；`HudXOffset` 200（0～800，步进 10）；`HudXSpacing` -30（-100～100，步进 5）；`HudYOffset` -480（-1000～0，步进 10）；`HudYSpacing` 70（0～200，步进 5）；`HudBackgroundAlpha` 0.9（0～1，步进 0.05）；`HudIconYOffset` -60（-200～200，步进 5）。\n- HUD 偏移 / 不透明度在 HUD 创建时读取；冷却与储物尺寸在下次使用时生效。\n\n### 触发方式\n\n- 驾驶海蛾号时，按屏幕显示的 **Deconstruct 绑定键**（`Change Torpedo`）切换主用鱼雷（排在 `torpedoTypes` 最前，发射时优先消耗）。\n- 按屏幕显示的 **AltTool 绑定键**（`Access Torpedo Storage`）打开当前激活鱼雷舱的储物界面；也可在独眼巨人号载具储物终端中点击对应鱼雷舱打开（会打开所选槽位）。\n- 鱼雷发射冷却由 `TorpedoShotCooldown` 控制（默认 3 秒）。",
   "updatedAt": "2026-12-26",
   "dependencies": [
     {

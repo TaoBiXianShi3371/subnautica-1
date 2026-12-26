@@ -9,7 +9,7 @@
     "载具与装备"
   ],
   "shortDescription": "折跃护盾：载具内免疫裂空者折跃弹（相位稳定模块）",
-  "description": "## 折跃护盾\n\n为海蛾号（Seamoth）与海虾号（Prawn Suit）增加一个载具升级模块——**相位稳定模块（Phasic Stabilization Module）**：装在载具上后，裂空者（Warper）的折跃弹无法把驾驶员从载具里强行传送出去。作者 Oldark。",
+  "description": "## 折跃护盾\n\n为海蛾号（Seamoth）与海虾号（Prawn Suit）增加一个载具升级模块——**相位稳定模块（Phasic Stabilization Module，TechType `WarpShieldModule`）**：装在载具上后，裂空者（Warper）的折跃弹无法把驾驶员从载具里强行传送出去。\n\n### 增加了哪些物品\n\n- **相位稳定模块（Phasic Stabilization Module，TechType `WarpShieldModule`）**：载具升级模块，装备槽 `EquipmentType.VehicleModule`（海蛾号 / 海虾号通用），数据库分类 `TechGroup.VehicleUpgrades` / `TechCategory.VehicleUpgrades`；图标 `Assets/WarpShieldModule.png`，外观克隆原版载具加固模块（`TechType.HullReinforcementModule`）。\n\n### 解锁条件\n\n- 扫描裂空者（`TechType.Warper`）的 PDA 条目解锁。\n- 击杀任意裂空者时解锁（`Warper.OnKill` 前缀）。\n- 选项「需要击杀」（`[General] Require Kill`，默认 `true`）：开启时只能通过扫描或击杀裂空者解锁；关闭后，首次被裂空者的折跃攻击命中（`WarpBall.Warp` 目标为玩家）时解锁。\n- 分析绑定：`KnownTechHandler.SetAnalysisTechEntry(TechType.Warper, { WarpShieldModule })`——解锁 / 分析裂空者条目时连带解锁。\n\n### 蓝图材料\n\n制造台：**载具升级控制台（Vehicle Upgrade Console）→ CommonModules（通用模块）**；产出 1 个。\n\n- 钻石（`Diamond`）×3\n- 高级接线盒（`AdvancedWiringKit`）×1\n- 聚苯胺（`Polyaniline`）×1\n\n### 对应参数\n\n- 触发条件：折跃弹（`WarpBall.Warp`）命中玩家，且玩家处于锁定驾驶模式（`Player.Mode.LockedPiloting`，即坐在载具内）、所驾载具的模块槽中至少有 1 个相位稳定模块时，跳过原版 `Warp`：不会把驾驶员弹出载具、不传送、不吃伤害、不播折跃滤镜。\n- 只在载具里生效，玩家步行被命中不受保护；海蛾号与海虾号均可装备。\n\n### 改变的内容\n\n- 新增相位稳定模块：装在载具上后，裂空者（Warper）的折跃弹无法把驾驶员从载具里强行传送出去。\n- 新增「需要击杀」选项：默认开启（只能通过扫描或击杀裂空者解锁）；关闭后首次被裂空者的折跃攻击命中玩家时解锁模块。\n- 修复上游解锁刷屏：只有 `Warp` 的目标是玩家时才解锁（不再被鱼或杂物触发）。\n\n### 触发方式\n\n- 被动生效，无需按键：玩家坐在装有相位稳定模块的海蛾号 / 海虾号里，被裂空者的折跃弹命中时自动挡下。\n- 「需要击杀」选项改动立即生效，无需重启。",
   "updatedAt": "2026-12-26",
   "dependencies": [
     {
