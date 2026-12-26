@@ -24,5 +24,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BuilderModule"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BuilderModule",
+  "cover": "screenshots/BuilderModule-1.jpg",
+  "screenshots": [
+    "screenshots/BuilderModule-1.jpg",
+    "screenshots/BuilderModule-2.jpg",
+    "screenshots/BuilderModule-3.jpg"
+  ]
 }
