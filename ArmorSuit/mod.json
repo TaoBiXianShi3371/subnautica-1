@@ -27,5 +27,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ArmorSuit"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ArmorSuit",
+  "cover": "screenshots/ArmorSuit-1.jpg",
+  "screenshots": [
+    "screenshots/ArmorSuit-1.jpg",
+    "screenshots/ArmorSuit-2.jpg",
+    "screenshots/ArmorSuit-3.jpg"
+  ]
 }
