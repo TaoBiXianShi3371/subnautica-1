@@ -27,5 +27,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CrabsquidModule"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CrabsquidModule",
+  "cover": "screenshots/CrabsquidModule-1.jpg",
+  "screenshots": [
+    "screenshots/CrabsquidModule-1.jpg",
+    "screenshots/CrabsquidModule-2.jpg"
+  ]
 }
