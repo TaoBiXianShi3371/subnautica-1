@@ -23,5 +23,12 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BiggerAquariums"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BiggerAquariums",
+  "cover": "screenshots/BiggerAquariums-1.jpg",
+  "screenshots": [
+    "screenshots/BiggerAquariums-1.jpg",
+    "screenshots/BiggerAquariums-2.jpg",
+    "screenshots/BiggerAquariums-3.jpg",
+    "screenshots/BiggerAquariums-4.jpg"
+  ]
 }
