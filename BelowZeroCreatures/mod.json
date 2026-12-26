@@ -27,5 +27,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BelowZeroCreatures"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/BelowZeroCreatures",
+  "cover": "screenshots/BelowZeroCreatures-1.jpg",
+  "screenshots": [
+    "screenshots/BelowZeroCreatures-1.jpg",
+    "screenshots/BelowZeroCreatures-2.jpg",
+    "screenshots/BelowZeroCreatures-3.jpg"
+  ]
 }
