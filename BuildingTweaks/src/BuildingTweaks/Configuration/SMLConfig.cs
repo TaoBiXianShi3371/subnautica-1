@@ -7,8 +7,10 @@ namespace BuildingTweaks.Configuration;
 [Menu("BuildingTweaks")]
 public class SMLConfig : ConfigFile
 {
+	[Toggle("AttachToTarget")]
 	public bool AttachToTarget = false;
 
+	[Toggle("FullOverride")]
 	public bool FullOverride = false;
 
 	[Keybind("Attach to Target Toggle Key")]

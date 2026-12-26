@@ -4,8 +4,8 @@
   "FullOverride": "完全覆盖",
   "Attach to Target Toggle Key": "贴附到目标切换键",
   "Full Override Toggle Key": "完全覆盖切换键",
-  "Attach as target override = {0}": "贴附到目标覆盖 = {0}",
-  "Full Override = {0}": "完全覆盖 = {0}",
+  "Attach as target override = {0}": "贴附到目标覆盖 = {0}（按 {1} 切换）",
+  "Full Override = {0}": "完全覆盖 = {0}（按 {1} 切换）",
   "Unknown Wall Situation": "未知的墙面情况",
   "Press {0} to exit waterpark if you cant reach the exit.": "按 {0} 离开水族箱（如果无法到达出口）",
   "Error in Player_Update_Patch : {0}": "玩家更新补丁出错：{0}"

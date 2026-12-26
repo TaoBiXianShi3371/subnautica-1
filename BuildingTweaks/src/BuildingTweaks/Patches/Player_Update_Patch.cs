@@ -223,20 +223,20 @@ public static class Player_Update_Patch
 	{
 		if (value)
 		{
-			return attachTrueText ?? (attachTrueText = Localization.Format(AttachMessageKey, value));
+			return attachTrueText ?? (attachTrueText = Localization.Format(AttachMessageKey, value, Main.Config.AttachToTargetToggle));
 		}
 
-		return attachFalseText ?? (attachFalseText = Localization.Format(AttachMessageKey, value));
+		return attachFalseText ?? (attachFalseText = Localization.Format(AttachMessageKey, value, Main.Config.AttachToTargetToggle));
 	}
 
 	private static string FullText(bool value)
 	{
 		if (value)
 		{
-			return fullTrueText ?? (fullTrueText = Localization.Format(FullOverrideMessageKey, value));
+			return fullTrueText ?? (fullTrueText = Localization.Format(FullOverrideMessageKey, value, Main.Config.FullOverrideToggle));
 		}
 
-		return fullFalseText ?? (fullFalseText = Localization.Format(FullOverrideMessageKey, value));
+		return fullFalseText ?? (fullFalseText = Localization.Format(FullOverrideMessageKey, value, Main.Config.FullOverrideToggle));
 	}
 
 	private static void ProcessMSG(string msg, bool active)

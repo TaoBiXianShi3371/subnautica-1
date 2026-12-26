@@ -4,8 +4,8 @@
   "FullOverride": "FullOverride",
   "Attach to Target Toggle Key": "Attach to Target Toggle Key",
   "Full Override Toggle Key": "Full Override Toggle Key",
-  "Attach as target override = {0}": "Attach as target override = {0}",
-  "Full Override = {0}": "Full Override = {0}",
+  "Attach as target override = {0}": "Attach as target override = {0} (press {1} to toggle)",
+  "Full Override = {0}": "Full Override = {0} (press {1} to toggle)",
   "Unknown Wall Situation": "Unknown Wall Situation",
   "Press {0} to exit waterpark if you cant reach the exit.": "Press {0} to exit waterpark if you cant reach the exit.",
   "Error in Player_Update_Patch : {0}": "Error in Player_Update_Patch : {0}"

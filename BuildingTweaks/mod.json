@@ -4,7 +4,7 @@
   "name": "建造微调",
   "nameEn": "BuildingTweaks",
   "author": "wenyicoder",
-  "version": "2.0.1.1",
+  "version": "2.0.1.2",
   "tags": [
     "实用工具",
     "玩法"
@@ -18,6 +18,11 @@
     }
   ],
   "changelog": [
+    {
+      "version": "2.0.1.2",
+      "date": "2026-12-26",
+      "notes": "修复：汉化 Vehicle Framework 兼容性警告；HUD 模式提示补充切换按键；补回 Mods 选项页两个开关。"
+    },
     {
       "version": "2.0.1.1",
       "date": "2026-12-26",

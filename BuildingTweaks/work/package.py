@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "BuildingTweaks"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 PLUGIN = "BuildingTweaks"
-VERSION = "2.0.1.1"
+VERSION = "2.0.1.2"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"建造微调_Nautilus_v{VERSION}.zip"
 
