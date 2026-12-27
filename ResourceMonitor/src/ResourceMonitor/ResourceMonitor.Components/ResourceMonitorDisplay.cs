@@ -91,39 +91,19 @@ public class ResourceMonitorDisplay : MonoBehaviour, IPointerClickHandler, IEven
 
 	private IEnumerator FinalSetup()
 	{
-		((Behaviour)animator).enabled = true;
+		// Show the resource page immediately. The bundled intro animation relies on several
+		// inactive UI children being toggled by animation events; when that fails the screen
+		// stays blank. Keeping the main page active makes the monitor work reliably.
+		if ((Object)(object)animator != (Object)null)
+		{
+			((Behaviour)animator).enabled = false;
+		}
 		welcomeScreen.SetActive(false);
 		blackCover.SetActive(false);
-		mainScreen.SetActive(false);
-		animator.Play("Reset");
-		yield return (object)new WaitForEndOfFrame();
-		if (ResourceMonitorLogic.IsBeingDeleted)
-		{
-			yield break;
-		}
-		animator.Play("Welcome");
-		if (ResourceMonitorLogic.IsBeingDeleted)
-		{
-			yield break;
-		}
-		yield return (object)new WaitForSeconds(WELCOME_ANIMATION_TIME);
-		if (ResourceMonitorLogic.IsBeingDeleted)
-		{
-			yield break;
-		}
-		animator.Play("ShowMainScreen");
+		idleScreen.SetActive(false);
+		mainScreen.SetActive(true);
 		DrawPage(1);
-		if (!ResourceMonitorLogic.IsBeingDeleted)
-		{
-			yield return (object)new WaitForSeconds(MAIN_SCREEN_ANIMATION_TIME);
-			if (!ResourceMonitorLogic.IsBeingDeleted)
-			{
-				welcomeScreen.SetActive(false);
-				blackCover.SetActive(false);
-				mainScreen.SetActive(true);
-				((Behaviour)animator).enabled = false;
-			}
-		}
+		yield break;
 	}
 
 	public void TurnDisplayOff()

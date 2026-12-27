@@ -14,7 +14,7 @@ ORIGINAL = SERIES / "work" / "original" / "SeamothAirBladder"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 PLUGIN = "SeamothAirBladder"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"海蛾号气囊_Nautilus_v{VERSION}.zip"

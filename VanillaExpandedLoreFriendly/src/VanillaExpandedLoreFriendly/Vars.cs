@@ -20,7 +20,7 @@ public static class Vars
 
 	public static KeyCode key_onlineHUD = KeyCode.O;
 
-	public static string modFolder = Path.GetDirectoryName(Assembly.Location);
+	public static string modFolder = Path.GetDirectoryName(typeof(Vars).Assembly.Location);
 
 	public static string assetsFolder = modFolder + "\\Assets";
 

@@ -201,7 +201,7 @@ internal class PetConsole : MonoBehaviour
 
 	private void UpdateVersionText()
 	{
-		versionText.text = "v2.13.0";
+		versionText.text = "v2.13.1";
 	}
 
 	private void ConstructedOrPowerStateChanged()

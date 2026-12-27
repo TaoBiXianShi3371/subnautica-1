@@ -8,8 +8,6 @@
   "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.": "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.",
   "Saber Sound Volume": "Saber Sound Volume",
   "Saber Brightness": "Saber Brightness",
-  "Volume of the light saber's sounds. Default 0.3 (original 0.75-0.8).": "Volume of the light saber's sounds. Default 0.3 (original 0.75-0.8).",
-  "Brightness multiplier for the light saber's light and blade glow. Default 0.25 = 25% of original brightness (1 = original).": "Brightness multiplier for the light saber's light and blade glow. Default 0.25 = 25% of original brightness (1 = original).",
-  "Volume level for the light saber's sounds. 1-10 (10 = original max volume 0.75). Default 1.": "Volume level for the light saber's sounds. 1-10 (10 = original max volume 0.75). Default 1.",
-  "Brightness level for the light saber's light and blade glow. 1-10 (10 = original brightness). Default 8.": "Brightness level for the light saber's light and blade glow. 1-10 (10 = original brightness). Default 8."
+  "Volume level for the light saber's sounds. 1-10 (10 = max volume 0.3). Default 1.": "Volume level for the light saber's sounds. 1-10 (10 = max volume 0.3). Default 1.",
+  "Brightness level for the light saber's light and blade glow. 1-10 (10 = original brightness). Default 1.": "Brightness level for the light saber's light and blade glow. 1-10 (10 = original brightness). Default 1."
 }

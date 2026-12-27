@@ -40,6 +40,18 @@ public class LightSaber : Knife
 			component.isTrigger = true;
 		}
 		damageType = DamageType.Heat;
+		// Silence the inherited HeatBlade FMOD sounds (attack/miss/draw/holster); they bypass
+		// saberAudio.volume and were the main reason the saber stayed too loud at low settings.
+		attackSound = null;
+		underwaterMissSound = null;
+		surfaceMissSound = null;
+		drawSound = null;
+		drawSoundUnderwater = null;
+		holsterSoundAboveWater = null;
+		holsterSoundUnderwater = null;
+		reloadSound = null;
+		hitBleederSound = null;
+		firstUseSound = null;
 		saberAudio = gameObject.GetComponent<AudioSource>();
 		if (saberAudio == null)
 		{

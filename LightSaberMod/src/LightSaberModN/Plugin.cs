@@ -31,10 +31,10 @@ public class Plugin : BaseUnityPlugin
 	internal const float DefaultSoundVolume = 1f;
 	internal const float MinSoundVolume = 1f;
 	internal const float MaxSoundVolume = 10f;
-	internal const float DefaultBrightness = 8f;
+	internal const float DefaultBrightness = 1f;
 	internal const float MinBrightness = 1f;
 	internal const float MaxBrightness = 10f;
-	internal const float VanillaSoundVolume = 0.75f;
+	internal const float VanillaSoundVolume = 0.3f;
 
 	public static ConfigEntry<float> fSaberDamageMultiplier;
 	public static ConfigEntry<float> fSaberDistanceMultiplier;
@@ -66,16 +66,26 @@ public class Plugin : BaseUnityPlugin
 			"Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.",
 			new AcceptableValueRange<float>(MinMultiplier, MaxMultiplier));
 		ConfigDescription soundVolumeDescription = new ConfigDescription(
-			"Volume level for the light saber's sounds. 1-10 (10 = original max volume 0.75). Default 1.",
+			"Volume level for the light saber's sounds. 1-10 (10 = max volume 0.3). Default 1.",
 			new AcceptableValueRange<float>(MinSoundVolume, MaxSoundVolume));
 		ConfigDescription brightnessDescription = new ConfigDescription(
-			"Brightness level for the light saber's light and blade glow. 1-10 (10 = original brightness). Default 8.",
+			"Brightness level for the light saber's light and blade glow. 1-10 (10 = original brightness). Default 1.",
 			new AcceptableValueRange<float>(MinBrightness, MaxBrightness));
 
 		fSaberDamageMultiplier = Config.Bind(Section, SaberDamageKey, DefaultMultiplier, damageDescription);
 		fSaberDistanceMultiplier = Config.Bind(Section, SaberDistanceKey, DefaultMultiplier, distanceDescription);
 		fSaberSoundVolume = Config.Bind(Section, SaberSoundVolumeKey, DefaultSoundVolume, soundVolumeDescription);
 		fSaberBrightness = Config.Bind(Section, SaberBrightnessKey, DefaultBrightness, brightnessDescription);
+
+		ConfigEntry<int> configVersion = Config.Bind(Section, "Config Version", 1,
+			"Internal version used to migrate old defaults. Do not edit.");
+		if (configVersion.Value < 2)
+		{
+			fSaberBrightness.Value = DefaultBrightness;
+			fSaberSoundVolume.Value = DefaultSoundVolume;
+			configVersion.Value = 2;
+			Config.Save();
+		}
 
 		Localization.Register(ModFolder);
 		if (!LoadAssets())

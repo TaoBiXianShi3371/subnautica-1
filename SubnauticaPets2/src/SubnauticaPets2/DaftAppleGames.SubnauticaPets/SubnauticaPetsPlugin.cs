@@ -14,7 +14,7 @@ using UnityEngine;
 namespace DaftAppleGames.SubnauticaPets;
 
 [BepInDependency("com.snmodding.nautilus")]
-[BepInPlugin("com.daftapplegames.subnauticapets2", "SubnauticaPets2", "2.13.0")]
+[BepInPlugin("com.daftapplegames.subnauticapets2", "SubnauticaPets2", "2.13.1")]
 public class SubnauticaPetsPlugin : BaseUnityPlugin
 {
 	private const string MyGuid = "com.daftapplegames.subnauticapets2";

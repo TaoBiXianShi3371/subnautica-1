@@ -17,7 +17,7 @@ public class Plugin : BaseUnityPlugin
 
 	internal const string Name = "Seamoth Air Bladder";
 
-	internal const string Version = "1.1.1";
+	internal const string Version = "1.1.2";
 
 	public static ManualLogSource? Log;
 

@@ -27,7 +27,7 @@ public class AboutCanvas : MonoBehaviour
 	{
 		_audioSource = ((Component)this).GetComponent<AudioSource>();
 		_counter = 0f;
-		versionText.text = "v2.13.0";
+		versionText.text = "v2.13.1";
 		Hide();
 	}
 

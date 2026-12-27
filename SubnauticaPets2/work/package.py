@@ -15,7 +15,7 @@ ORIGINAL = SERIES / "work" / "original" / "plugins" / "SubnauticaPets2_SN"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "2.13.0"
+VERSION = "2.13.1"
 PLUGIN = "SubnauticaPets2_SN"          # plugin folder name, matches upstream layout
 DLL_NAME = "SubnauticaPets2.dll"
 LICENSE = ROOT / "LICENSE"

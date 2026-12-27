@@ -14,7 +14,7 @@ OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 ORIGINAL = SERIES / "work" / "original" / "ResourceMonitor"
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 PLUGIN = "ResourceMonitor"
 LICENSE = ROOT / "LICENSE"
 

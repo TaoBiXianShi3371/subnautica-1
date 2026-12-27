@@ -19,8 +19,8 @@ internal static class Localization
 	public const string OptionsTitle = "Light Saber Mod Options";
 	public const string DamageTooltip = "Multiplier applied to the light saber's base damage (80). Default 2 = 160 damage.";
 	public const string DistanceTooltip = "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.";
-	public const string SoundVolumeTooltip = "Volume level for the light saber's sounds. 1-10 (10 = original max volume 0.75). Default 1.";
-	public const string BrightnessTooltip = "Brightness level for the light saber's light and blade glow. 1-10 (10 = original brightness). Default 8.";
+	public const string SoundVolumeTooltip = "Volume level for the light saber's sounds. 1-10 (10 = max volume 0.3). Default 1.";
+	public const string BrightnessTooltip = "Brightness level for the light saber's light and blade glow. 1-10 (10 = original brightness). Default 1.";
 
 	public static void Register(string modFolder)
 	{

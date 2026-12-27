@@ -15,7 +15,7 @@ ORIGINAL = SERIES / "work" / "original" / "VanillaExpandedLoreFriendly"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 PLUGIN = "VanillaExpandedLoreFriendly"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"原版扩展（背景友好）_Nautilus_v{VERSION}.zip"

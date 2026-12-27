@@ -10,7 +10,7 @@ public class SeamothAirBladderBehavior : MonoBehaviour
 {
 	private const int MaxFramesWithoutModule = 10;
 
-	private const float RechargeSurfaceLevel = -0.5f;
+	private const float RechargeSurfaceLevel = Constants.SurfaceLevel - 0.5f;
 
 	private SeamothAirBladderBar? bar;
 
@@ -195,18 +195,10 @@ public class SeamothAirBladderBehavior : MonoBehaviour
 			return;
 		}
 
-		if (IsAboveSurface())
+		float surfaceDistance = RechargeSurfaceLevel - transform.position.y;
+		if (surfaceDistance <= 0f)
 		{
-			if (seamothRigidbody != null)
-			{
-				float verticalSpeed = seamothRigidbody.velocity.y;
-				if (verticalSpeed > 0f)
-				{
-					float damping = verticalSpeed * seamothRigidbody.mass * 0.8f;
-					seamothRigidbody.AddForce(Vector3.down * damping, ForceMode.Acceleration);
-				}
-			}
-
+			StopUpwardVelocity(seamothRigidbody);
 			Deflate();
 			return;
 		}
@@ -222,7 +214,7 @@ public class SeamothAirBladderBehavior : MonoBehaviour
 		if (seamothRigidbody != null)
 		{
 			float buoyancyForce = Mathf.Clamp(Plugin.Options.BuoyancyForce, Constants.MinBuoyancyForce, Constants.MaxBuoyancyForce);
-			VehicleHandler.ApplyBuoyancy(seamothRigidbody, buoyancyForce);
+			ApplySafeBuoyancy(seamothRigidbody, buoyancyForce, surfaceDistance);
 			return;
 		}
 
@@ -230,6 +222,43 @@ public class SeamothAirBladderBehavior : MonoBehaviour
 		{
 			warnedMissingRigidbody = true;
 			Plugin.Log?.LogWarning("Seamoth Rigidbody not found, cannot apply buoyancy.");
+		}
+	}
+
+	private static void ApplySafeBuoyancy(Rigidbody rigidBody, float buoyancyForce, float surfaceDistance)
+	{
+		// Taper the maximum upward speed to zero before reaching the recharge depth.
+		// This keeps the Seamoth from breaching the surface at high speed while still
+		// allowing a brisk ascent from deeper water.
+		float speedLimit = Constants.MaxAscentSpeed * Mathf.Clamp01(surfaceDistance / Constants.SurfaceBrakeDistance);
+		float verticalSpeed = rigidBody.velocity.y;
+		if (verticalSpeed >= speedLimit)
+		{
+			if (verticalSpeed > speedLimit)
+			{
+				Vector3 velocity = rigidBody.velocity;
+				velocity.y = speedLimit;
+				rigidBody.velocity = velocity;
+			}
+
+			return;
+		}
+
+		float acceleration = Mathf.Min(buoyancyForce / Mathf.Max(rigidBody.mass, 0.01f), 8f);
+		float deltaSpeed = Mathf.Min(acceleration * Time.deltaTime, speedLimit - verticalSpeed);
+		if (deltaSpeed > 0f)
+		{
+			rigidBody.AddForce(Vector3.up * deltaSpeed, ForceMode.VelocityChange);
+		}
+	}
+
+	private static void StopUpwardVelocity(Rigidbody? rigidBody)
+	{
+		if (rigidBody != null && rigidBody.velocity.y > 0f)
+		{
+			Vector3 velocity = rigidBody.velocity;
+			velocity.y = 0f;
+			rigidBody.velocity = velocity;
 		}
 	}
 

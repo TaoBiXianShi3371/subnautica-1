@@ -14,7 +14,7 @@ using Object = UnityEngine.Object;
 
 namespace ResourceMonitor;
 
-[BepInPlugin("Cookie_ResourceMonitor", "ResourceMonitor", "1.0.1")]
+[BepInPlugin("Cookie_ResourceMonitor", "ResourceMonitor", "1.0.2")]
 [BepInDependency("com.snmodding.nautilus", BepInDependency.DependencyFlags.HardDependency)]
 public class EntryPoint : BaseUnityPlugin
 {
@@ -24,13 +24,13 @@ public class EntryPoint : BaseUnityPlugin
 
 	public const string GUID = "Cookie_ResourceMonitor";
 
-	public const string VERSION = "1.0.1";
+	public const string VERSION = "1.0.2";
 
 	private const string myGUID = "com.mvc.resourcemonitor100";
 
 	private const string pluginName = "Resource Monitor";
 
-	private const string versionString = "1.0.1";
+	private const string versionString = "1.0.2";
 
 	private static readonly Harmony harmony = new Harmony("com.mvc.resourcemonitor100");
 

@@ -22,6 +22,12 @@ public class ResourceMonitorLogic : MonoBehaviour, IConstructable, IObstacle
 
 	private bool runStartUpOnEnable = false;
 
+	private Coroutine startupCoroutine;
+
+	private bool startupFinished;
+
+	private readonly HashSet<StorageContainer> trackedContainers = new HashSet<StorageContainer>();
+
 	public static List<string> DONT_TRACK_GAMEOBJECTS { get; private set; } = new List<string>();
 
 
@@ -61,7 +67,17 @@ public class ResourceMonitorLogic : MonoBehaviour, IConstructable, IObstacle
 				gameObject2 = (((Object)(object)parent != (Object)null) ? ((Component)parent).gameObject : null);
 			}
 		}
-		seaBase = gameObject2;
+		Base parentBase = ((Component)this).GetComponentInParent<Base>();
+		seaBase = (((Object)(object)parentBase != (Object)null) ? ((Component)parentBase).gameObject : gameObject2);
+		// The module can be parented to the base's ModulesRoot rather than the Base itself.
+		// Prefer the Base component so storage containers anywhere in the base are found.
+		for (int waitFrames = 0; (Object)(object)seaBase == (Object)null && waitFrames < 10; waitFrames++)
+		{
+			yield return null;
+			parentBase = ((Component)this).GetComponentInParent<Base>();
+			Transform parent = ((Component)this).transform.parent;
+			seaBase = (((Object)(object)parentBase != (Object)null) ? ((Component)parentBase).gameObject : (((Object)(object)parent != (Object)null) ? ((Component)parent).gameObject : null));
+		}
 		if ((Object)(object)seaBase == (Object)null)
 		{
 			ErrorMessage.AddMessage("[ResourceMonitor] ERROR: Can not work out what base it was placed inside.");
@@ -71,14 +87,19 @@ public class ResourceMonitorLogic : MonoBehaviour, IConstructable, IObstacle
 		TrackExistingStorageContainers();
 		StorageContainerAwakePatcher.RegisterForNewStorageContainerUpdates(this);
 		InGameMenuQuitPatcher.AddEventHandlerIfMissing(CleanUp);
-		TurnDisplayOn();
+		startupFinished = true;
+		EntryPoint.logger?.LogInfo($"[ResourceMonitor] Startup complete: base={seaBase.name}, tracked containers={trackedContainers.Count}, resource types={TrackedResources.Count}");
+		if ((Object)(object)rmd == (Object)null)
+		{
+			TurnDisplayOn();
+		}
 	}
 
 	public void OnEnable()
 	{
 		if (runStartUpOnEnable)
 		{
-			((MonoBehaviour)this).StartCoroutine(Startup());
+			StartStartup();
 			runStartUpOnEnable = false;
 		}
 	}
@@ -87,27 +108,30 @@ public class ResourceMonitorLogic : MonoBehaviour, IConstructable, IObstacle
 	{
 		if (constructed)
 		{
-			if (!isEnabled)
+			isEnabled = true;
+			if (((Behaviour)this).isActiveAndEnabled)
 			{
-				isEnabled = true;
-				if (((Behaviour)this).isActiveAndEnabled)
-				{
-					((MonoBehaviour)this).StartCoroutine(Startup());
-				}
-				else
-				{
-					runStartUpOnEnable = true;
-				}
+				StartStartup();
 			}
 			else
 			{
-				TurnDisplayOn();
+				runStartUpOnEnable = true;
 			}
 		}
 		else if (isEnabled)
 		{
 			TurnDisplayOff();
 		}
+	}
+
+	private void StartStartup()
+	{
+		if (startupCoroutine != null)
+		{
+			((MonoBehaviour)this).StopCoroutine(startupCoroutine);
+		}
+		startupFinished = false;
+		startupCoroutine = ((MonoBehaviour)this).StartCoroutine(Startup());
 	}
 
 	public bool CanDeconstruct(out string reason)
@@ -203,6 +227,10 @@ public class ResourceMonitorLogic : MonoBehaviour, IConstructable, IObstacle
 		//IL_0139: Expected O, but got Unknown
 		StorageContainer sc2 = sc;
 		if ((Object)(object)sc2 == (Object)null || sc2.container == null)
+		{
+			return;
+		}
+		if (!trackedContainers.Add(sc2))
 		{
 			return;
 		}

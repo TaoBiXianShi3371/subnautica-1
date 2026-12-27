@@ -30,7 +30,20 @@ internal static class PetPrefabConfigUtils
 		val.data = ScriptableObject.CreateInstance<LiveMixinData>();
 		val.data.maxHealth = 50f;
 		val.health = 50f;
-		((Creature)Radical.EnsureComponent<CustomPet>(targetGameObject)).babyScaleSize = 1f;
+		CustomPet customPet = Radical.EnsureComponent<CustomPet>(targetGameObject);
+		customPet.babyScaleSize = 1f;
+		customPet.liveMixin = val;
+		// Creature is normally deserialized from a vanilla creature prefab, which supplies these
+		// serialized objects and curves. Adding CustomPet at runtime leaves them null, and the
+		// scheduled Creature.UpdateBehaviour then throws every frame (or crashes the game).
+		customPet.Curiosity = new CreatureTrait(1f, 0f);
+		customPet.Friendliness = new CreatureTrait(1f, 0f);
+		customPet.Hunger = new CreatureTrait(1f, 0f);
+		customPet.Aggression = new CreatureTrait(0f, 0f);
+		customPet.Scared = new CreatureTrait(0f, 0f);
+		customPet.Tired = new CreatureTrait(0f, 0f);
+		customPet.Happy = new CreatureTrait(1f, 0f);
+		customPet.activity = AnimationCurve.Constant(0f, 1f, 1f);
 		Radical.EnsureComponent<PetAnimator>(targetGameObject);
 		CreatureDeath obj = Radical.EnsureComponent<CreatureDeath>(targetGameObject);
 		obj.liveMixin = val;
@@ -332,7 +345,7 @@ internal static class PetPrefabConfigUtils
 	public static void RegisterCustomPet(PrefabInfo prefabInfo, string classId, string bundlePrefabName, string audioClipName, TechType techType, TechType dnaTechType)
 	{
 		CustomPrefab val = new CustomPrefab(prefabInfo);
-		Object objectFromAssetBundle = SubnauticaPetsPlugin.ModAssetUtils.GetObjectFromAssetBundle<GameObject>(bundlePrefabName, activeState: true);
+		Object objectFromAssetBundle = SubnauticaPetsPlugin.ModAssetUtils.GetObjectFromAssetBundle<GameObject>(bundlePrefabName, activeState: false);
 		GameObject val2 = (GameObject)((objectFromAssetBundle is GameObject) ? objectFromAssetBundle : null);
 		if ((object)val2 == null)
 		{
@@ -341,7 +354,6 @@ internal static class PetPrefabConfigUtils
 		}
 		GameObject gameObject = ((Component)val2.transform.Find("model")).gameObject;
 		val2.transform.Find("Eyes");
-		val2.AddComponent<SimpleMovement>();
 		PrefabUtils.AddBasicComponents(val2, classId, prefabInfo.TechType, CellLevel.Medium);
 		PrefabUtils.AddConstructable(val2, prefabInfo.TechType, (ConstructableFlags)8, gameObject);
 		PrefabUtils.AddVFXFabricating(val2, "model", -0.2f, 0.9f, new Vector3(0f, 0f, 0f), 0.7f, new Vector3(0f, 0f, 0f));
@@ -351,6 +363,7 @@ internal static class PetPrefabConfigUtils
 		AddCustomPetComponents(val2, audioClipName, "bus:/master/SFX_for_pause/PDA_pause/all/SFX/creatures surface", 10f);
 		AddPetHandTarget(val2);
 		val.SetGameObject(val2);
+		val2.SetActive(false);
 		RecipeData val3 = null;
 		val3 = ((SubnauticaPetsPlugin.ConfigFile.ModMode != 0) ? new RecipeData((Ingredient[])(object)new Ingredient[1]
 		{
