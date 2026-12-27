@@ -25,5 +25,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/RamunesWorkbench"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/RamunesWorkbench",
+  "cover": "screenshots/RamunesWorkbench-1.jpg",
+  "screenshots": [
+    "screenshots/RamunesWorkbench-1.jpg",
+    "screenshots/RamunesWorkbench-2.jpg",
+    "screenshots/RamunesWorkbench-3.jpg"
+  ]
 }
