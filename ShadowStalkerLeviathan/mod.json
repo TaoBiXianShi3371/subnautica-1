@@ -25,5 +25,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ShadowStalkerLeviathan"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ShadowStalkerLeviathan",
+  "cover": "screenshots/ShadowStalkerLeviathan-1.jpg",
+  "screenshots": [
+    "screenshots/ShadowStalkerLeviathan-1.jpg",
+    "screenshots/ShadowStalkerLeviathan-2.jpg"
+  ]
 }
