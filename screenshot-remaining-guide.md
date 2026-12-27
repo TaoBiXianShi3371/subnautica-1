@@ -1,6 +1,6 @@
 # 模组截图剩余指南
 
-> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 90 个，待整理 17 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个，第 4 批已整理 9 个（ResourceMonitor 暂时跳过），第 5 批已整理 10 个，第 6 批已整理 10 个，第 7 批已整理 9 个（SuitLib 缺截图））
+> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 97 个，待整理 10 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个，第 4 批已整理 9 个（ResourceMonitor 暂时跳过），第 5 批已整理 10 个，第 6 批已整理 10 个，第 7 批已整理 9 个（SuitLib 缺截图，第 8 批已整理 7 个（FCS_AlterraHub、FCS_EnergySolutions 跳过；VanillaExpandedLoreFriendly 缺截图））
 
 ## 怎么用
 
@@ -23,7 +23,7 @@
 | 第8批 | #71–80 | UpgradesLIB、VanillaExpandedLoreFriendly、VehicleFramework、VentGardenSpawns、VoidmawLeviathan、WarpChip、WarpShield、WarpStabilizationSuit、FCS/FCS_AlterraHub、FCS/FCS_EnergySolutions |
 | 第9批 | #81–84 | FCS/FCS_HomeSolutions、FCS/FCS_LifeSupportSolutions、FCS/FCS_ProductionSolutions、FCS/FCS_StorageSolutions |
 
-## 已整理（90） — 状态：已整理
+## 已整理（97） — 状态：已整理
 
 | 模组 | 状态 | 已有截图 |
 |---|---|---|
@@ -117,6 +117,13 @@
 | UITweaks | 已整理 | screenshots/UITweaks-1.jpg、screenshots/UITweaks-2.jpg |
 | UpgradedGrapplingArm | 已整理 | screenshots/UpgradedGrapplingArm-1.jpg、screenshots/UpgradedGrapplingArm-2.jpg、screenshots/UpgradedGrapplingArm-3.jpg |
 | UpgradedJumpJetModule | 已整理 | screenshots/UpgradedJumpJetModule-1.jpg、screenshots/UpgradedJumpJetModule-2.jpg、screenshots/UpgradedJumpJetModule-3.jpg |
+| UpgradesLIB | 已整理 | screenshots/UpgradesLIB-1.jpg、screenshots/UpgradesLIB-2.jpg |
+| VehicleFramework | 已整理 | screenshots/VehicleFramework-1.jpg、screenshots/VehicleFramework-2.jpg |
+| VentGardenSpawns | 已整理 | screenshots/VentGardenSpawns-1.jpg、screenshots/VentGardenSpawns-2.jpg |
+| VoidmawLeviathan | 已整理 | screenshots/VoidmawLeviathan-1.jpg、screenshots/VoidmawLeviathan-2.jpg |
+| WarpChip | 已整理 | screenshots/WarpChip-1.jpg、screenshots/WarpChip-2.jpg |
+| WarpShield | 已整理 | screenshots/WarpShield-1.jpg、screenshots/WarpShield-2.jpg |
+| WarpStabilizationSuit | 已整理 | screenshots/WarpStabilizationSuit-1.jpg、screenshots/WarpStabilizationSuit-2.jpg |
 
 ## 按原排期批次（第 1 批已整理；第 2 批已整理 9 个，FCS 暂时跳过；第 3 批已整理 10 个；第 4 批已整理 9 个，ResourceMonitor 暂时跳过；第 5 批已整理 10 个）
 
