@@ -26,5 +26,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/VoidmawLeviathan"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/VoidmawLeviathan",
+  "cover": "screenshots/VoidmawLeviathan-1.jpg",
+  "screenshots": [
+    "screenshots/VoidmawLeviathan-1.jpg",
+    "screenshots/VoidmawLeviathan-2.jpg"
+  ]
 }
