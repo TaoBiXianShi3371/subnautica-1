@@ -1,6 +1,6 @@
 # 模组截图剩余指南
 
-> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 61 个，待整理 46 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个，第 4 批已整理 9 个（ResourceMonitor 暂时跳过））
+> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 71 个，待整理 36 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个，第 4 批已整理 9 个（ResourceMonitor 暂时跳过），第 5 批已整理 10 个）
 
 ## 怎么用
 
@@ -23,7 +23,7 @@
 | 第8批 | #71–80 | UpgradesLIB、VanillaExpandedLoreFriendly、VehicleFramework、VentGardenSpawns、VoidmawLeviathan、WarpChip、WarpShield、WarpStabilizationSuit、FCS/FCS_AlterraHub、FCS/FCS_EnergySolutions |
 | 第9批 | #81–84 | FCS/FCS_HomeSolutions、FCS/FCS_LifeSupportSolutions、FCS/FCS_ProductionSolutions、FCS/FCS_StorageSolutions |
 
-## 已整理（61） — 状态：已整理
+## 已整理（71） — 状态：已整理
 
 | 模组 | 状态 | 已有截图 |
 |---|---|---|
@@ -88,8 +88,18 @@
 | RamunesWorkbench | 已整理 | screenshots/RamunesWorkbench-1.jpg、screenshots/RamunesWorkbench-2.jpg、screenshots/RamunesWorkbench-3.jpg |
 | RepairModule | 已整理 | screenshots/RepairModule-1.jpg、screenshots/RepairModule-2.jpg |
 | RmHudTweaks | 已整理 | screenshots/RmHudTweaks-1.jpg |
+| ScannerModule | 已整理 | screenshots/ScannerModule-1.jpg、screenshots/ScannerModule-2.jpg、screenshots/ScannerModule-3.jpg |
+| SeaglideBoosting | 已整理 | screenshots/SeaglideBoosting-1.jpg |
+| SeaglideUpgrades | 已整理 | screenshots/SeaglideUpgrades-1.jpg、screenshots/SeaglideUpgrades-2.jpg |
+| SeamothAirBladder | 已整理 | screenshots/SeamothAirBladder-1.jpg |
+| SeamothArms | 已整理 | screenshots/SeamothArms-1.jpg、screenshots/SeamothArms-2.jpg |
+| SeamothEnergyShield | 已整理 | screenshots/SeamothEnergyShield-1.jpg、screenshots/SeamothEnergyShield-2.jpg |
+| SeamothThermal | 已整理 | screenshots/SeamothThermal-1.jpg、screenshots/SeamothThermal-2.jpg |
+| SeaStraw | 已整理 | screenshots/SeaStraw-1.jpg、screenshots/SeaStraw-2.jpg、screenshots/SeaStraw-3.jpg |
+| ShadowStalkerLeviathan | 已整理 | screenshots/ShadowStalkerLeviathan-1.jpg、screenshots/ShadowStalkerLeviathan-2.jpg |
+| ShieldSuit | 已整理 | screenshots/ShieldSuit-1.jpg、screenshots/ShieldSuit-2.jpg |
 
-## 按原排期批次（第 1 批已整理；第 2 批已整理 9 个，FCS 暂时跳过；第 3 批已整理 10 个）
+## 按原排期批次（第 1 批已整理；第 2 批已整理 9 个，FCS 暂时跳过；第 3 批已整理 10 个；第 4 批已整理 9 个，ResourceMonitor 暂时跳过；第 5 批已整理 10 个）
 
 > 第 1 批（#1–10）已整理完成。第 2 批已整理 9 个：FadeQuickSlots、ForcefieldHatches、HabitatPlatform、HullReinforcementFix、IceDragon、IncreasedChunkDrops、KalliesPropPack、LargeRoomPanoramicWindows、LaserCannon；FCS 暂时跳过。
 
