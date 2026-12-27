@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "lightsabermod",
+  "game": "Subnautica_1",
   "name": "光剑",
   "nameEn": "LightSaberMod",
   "author": "wenyicoder",
