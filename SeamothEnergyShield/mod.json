@@ -23,5 +23,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeamothEnergyShield"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeamothEnergyShield",
+  "cover": "screenshots/SeamothEnergyShield-1.jpg",
+  "screenshots": [
+    "screenshots/SeamothEnergyShield-1.jpg",
+    "screenshots/SeamothEnergyShield-2.jpg"
+  ]
 }
