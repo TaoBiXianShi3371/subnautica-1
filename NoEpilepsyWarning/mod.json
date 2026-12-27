@@ -23,5 +23,9 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/NoEpilepsyWarning"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/NoEpilepsyWarning",
+  "cover": "screenshots/NoEpilepsyWarning-1.jpg",
+  "screenshots": [
+    "screenshots/NoEpilepsyWarning-1.jpg"
+  ]
 }
