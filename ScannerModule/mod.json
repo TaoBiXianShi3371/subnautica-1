@@ -23,5 +23,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ScannerModule"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ScannerModule",
+  "cover": "screenshots/ScannerModule-1.jpg",
+  "screenshots": [
+    "screenshots/ScannerModule-1.jpg",
+    "screenshots/ScannerModule-2.jpg",
+    "screenshots/ScannerModule-3.jpg"
+  ]
 }
