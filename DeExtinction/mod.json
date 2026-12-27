@@ -26,5 +26,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/DeExtinction"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/DeExtinction",
+  "cover": "screenshots/DeExtinction-1.jpg",
+  "screenshots": [
+    "screenshots/DeExtinction-1.jpg",
+    "screenshots/DeExtinction-2.jpg"
+  ]
 }
