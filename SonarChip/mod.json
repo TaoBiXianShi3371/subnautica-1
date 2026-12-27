@@ -26,5 +26,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SonarChip"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SonarChip",
+  "cover": "screenshots/SonarChip-1.jpg",
+  "screenshots": [
+    "screenshots/SonarChip-1.jpg",
+    "screenshots/SonarChip-2.jpg"
+  ]
 }
