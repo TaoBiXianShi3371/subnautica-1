@@ -30,5 +30,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/IceDragon"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/IceDragon",
+  "cover": "screenshots/IceDragon-1.jpg",
+  "screenshots": [
+    "screenshots/IceDragon-1.jpg",
+    "screenshots/IceDragon-2.jpg"
+  ]
 }
