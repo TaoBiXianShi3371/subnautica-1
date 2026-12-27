@@ -23,5 +23,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/IncreasedChunkDrops"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/IncreasedChunkDrops",
+  "cover": "screenshots/IncreasedChunkDrops-1.jpg",
+  "screenshots": [
+    "screenshots/IncreasedChunkDrops-1.jpg",
+    "screenshots/IncreasedChunkDrops-2.jpg"
+  ]
 }
