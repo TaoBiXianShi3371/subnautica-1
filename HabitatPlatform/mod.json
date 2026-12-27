@@ -23,5 +23,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/HabitatPlatform"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/HabitatPlatform",
+  "cover": "screenshots/HabitatPlatform-1.jpg",
+  "screenshots": [
+    "screenshots/HabitatPlatform-1.jpg",
+    "screenshots/HabitatPlatform-2.jpg",
+    "screenshots/HabitatPlatform-3.jpg"
+  ]
 }
