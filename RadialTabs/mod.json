@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "radialtabs",
+  "game": "Subnautica_1",
   "name": "圈形蓝图配方",
   "nameEn": "RadialTabs",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.0.1",
   "tags": [
     "用户界面",

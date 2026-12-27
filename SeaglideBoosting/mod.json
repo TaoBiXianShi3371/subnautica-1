@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "seaglideboosting",
+  "game": "Subnautica_1",
   "name": "水下推进器加速",
   "nameEn": "SeaglideBoosting",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.1",
   "tags": [
     "玩法"

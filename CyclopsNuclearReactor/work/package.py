@@ -7,10 +7,16 @@ ROOT = Path(r"D:/CODE/deepseek workspace/subnautica/subnautica-1")
 OUT = ROOT / "out"
 NAME = "CyclopsNuclearReactor_Nautilus_v4.2.5"
 STAGE = OUT / NAME
-DLL = ROOT / "src/CyclopsNuclearReactor/bin/Build/CyclopsNuclearReactor.dll"
-OLD_ASSETS = ROOT / "work/cnr_old/CyclopsNuclearReactor/Assets"
-MCU = ROOT / "work/mcu_purple/plugins/MoreCyclopsUpgrades"
-SRC = ROOT / "src/CyclopsNuclearReactor"
+SERIES = ROOT / "CyclopsNuclearReactor"
+GAME_PLUGINS = Path(r"D:/GAME/steam/steamapps/common/Subnautica/BepInEx/plugins")
+DLL = SERIES / "src/CyclopsNuclearReactor/bin/Build/CyclopsNuclearReactor.dll"
+OLD_ASSETS = SERIES / "work/cnr_old/CyclopsNuclearReactor/Assets"
+if not OLD_ASSETS.is_dir():
+    OLD_ASSETS = GAME_PLUGINS / "CyclopsNuclearReactor/Assets"
+MCU = SERIES / "work/mcu_purple/plugins/MoreCyclopsUpgrades"
+if not MCU.is_dir():
+    MCU = GAME_PLUGINS / "MoreCyclopsUpgrades"
+SRC = SERIES / "src/CyclopsNuclearReactor"
 SRC_LANG = SRC / "language"
 
 if STAGE.exists():

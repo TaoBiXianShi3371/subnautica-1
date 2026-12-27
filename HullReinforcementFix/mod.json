@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "hullreinforcementfix",
+  "game": "Subnautica_1",
   "name": "船体加固修复",
   "nameEn": "HullReinforcementFix",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.2.7",
   "tags": [
     "载具与升级"

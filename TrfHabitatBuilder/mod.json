@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "trfhabitatbuilder",
+  "game": "Subnautica_1",
   "name": "栖息地建造器",
   "nameEn": "TrfHabitatBuilder",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.2.2",
   "tags": [
     "物品",

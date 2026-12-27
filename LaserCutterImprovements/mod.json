@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "lasercutterimprovements",
+  "game": "Subnautica_1",
   "name": "激光切割器改进",
   "nameEn": "LaserCutterImprovements",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "0.1.3",
   "tags": [
     "物品",

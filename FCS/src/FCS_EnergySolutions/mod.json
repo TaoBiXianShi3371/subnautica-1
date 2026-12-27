@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "fcsenergysolutions",
+  "game": "Subnautica_1",
   "name": "FCS 能源（EnergySolutions）",
   "nameEn": "FCS Energy Solutions (Nautilus Edition)",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.2.1",
   "tags": [
     "可建造物"

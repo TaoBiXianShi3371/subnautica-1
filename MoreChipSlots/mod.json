@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "morechipslots",
+  "game": "Subnautica_1",
   "name": "装备插槽扩展",
   "nameEn": "MoreChipSlots",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.1",
   "tags": [
     "玩法"

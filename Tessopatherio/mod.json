@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "tessopatherio",
+  "game": "Subnautica_1",
   "name": "泰索帕瑟里奥",
   "nameEn": "Tessopatherio",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.1",
   "tags": [
     "生物"

@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "bztosnloader",
+  "game": "Subnautica_1",
   "name": "零度之下内容加载器",
   "nameEn": "BZtoSNLoader",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.2.0",
   "tags": [
     "库"

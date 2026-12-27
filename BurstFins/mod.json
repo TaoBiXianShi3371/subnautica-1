@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "burstfins",
+  "game": "Subnautica_1",
   "name": "爆发脚蹼",
   "nameEn": "BurstFins",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.1",
   "tags": [
     "物品"

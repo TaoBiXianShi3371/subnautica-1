@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "quickslotsplus",
+  "game": "Subnautica_1",
   "name": "快捷栏扩展",
   "nameEn": "QuickSlotsPlus",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "3.2.3",
   "tags": [
     "用户界面"

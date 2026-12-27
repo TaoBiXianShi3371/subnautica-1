@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "seamoththermal",
+  "game": "Subnautica_1",
   "name": "海蛾号热能反应堆",
   "nameEn": "SeamothThermal",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.0.0.1",
   "tags": [
     "载具与升级"

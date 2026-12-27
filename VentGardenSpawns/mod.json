@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "ventgardenspawns",
+  "game": "Subnautica_1",
   "name": "大型花园水母生成",
   "nameEn": "VentGardenSpawns",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1",
   "tags": [
     "生物"

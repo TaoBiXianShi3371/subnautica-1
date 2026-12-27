@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "fcsproductionsolutions",
+  "game": "Subnautica_1",
   "name": "FCS 生产（ProductionSolutions）",
   "nameEn": "FCS Production Solutions (Nautilus Edition)",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.1.117",
   "tags": [
     "可建造物",

@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "biggeraquariums",
+  "game": "Subnautica_1",
   "name": "更大水族馆",
   "nameEn": "BiggerAquariums",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.6.3",
   "tags": [
     "可建造物"

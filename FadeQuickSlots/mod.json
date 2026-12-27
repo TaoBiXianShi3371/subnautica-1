@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "fadequickslots",
+  "game": "Subnautica_1",
   "name": "快捷栏淡出",
   "nameEn": "FadeQuickSlots",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.0.0",
   "tags": [
     "用户界面"

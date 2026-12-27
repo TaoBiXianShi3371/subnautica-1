@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "stealthmodule",
+  "game": "Subnautica_1",
   "name": "隐身模块",
   "nameEn": "StealthModule",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "4.0.0",
   "tags": [
     "载具与升级",

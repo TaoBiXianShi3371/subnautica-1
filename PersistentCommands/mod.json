@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "persistentcommands",
+  "game": "Subnautica_1",
   "name": "持久化命令",
   "nameEn": "PersistentCommands",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.0.0.1",
   "tags": [
     "实用工具"

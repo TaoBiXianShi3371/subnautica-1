@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "neonstarwormleviathan",
+  "game": "Subnautica_1",
   "name": "霓虹星虫利维坦",
   "nameEn": "NeonStarwormLeviathan",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.4.25",
   "tags": [
     "生物"

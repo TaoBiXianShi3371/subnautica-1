@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "blueprintsimprovedui",
+  "game": "Subnautica_1",
   "name": "蓝图界面优化",
   "nameEn": "BlueprintsImprovedUI",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.2",
   "tags": [
     "用户界面"

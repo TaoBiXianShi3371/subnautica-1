@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "buildermodule",
+  "game": "Subnautica_1",
   "name": "建造模块",
   "nameEn": "BuilderModule",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.1.0",
   "tags": [
     "载具与升级",

@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "ramunesworkbench",
+  "game": "Subnautica_1",
   "name": "拉穆恩工作台",
   "nameEn": "RamunesWorkbench",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "5.0.1",
   "tags": [
     "制作",

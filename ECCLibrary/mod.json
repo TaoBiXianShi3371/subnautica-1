@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "ecclibrary",
+  "game": "Subnautica_1",
   "name": "ECC 生物库",
   "nameEn": "ECCLibrary",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.2.9",
   "tags": [
     "库"

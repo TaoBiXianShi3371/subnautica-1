@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "resourcemonitor",
+  "game": "Subnautica_1",
   "name": "资源监视器",
   "nameEn": "ResourceMonitor",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.2",
   "tags": [
     "可建造物",

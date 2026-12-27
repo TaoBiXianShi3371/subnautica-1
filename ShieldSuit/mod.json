@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "shieldsuit",
+  "game": "Subnautica_1",
   "name": "护盾服",
   "nameEn": "ShieldSuit",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.0",
   "tags": [
     "物品",

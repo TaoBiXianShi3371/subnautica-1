@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "upgradedgrapplingarm",
+  "game": "Subnautica_1",
   "name": "强化抓钩手臂模块",
   "nameEn": "UpgradedGrapplingArm",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.1.4",
   "tags": [
     "载具与升级"

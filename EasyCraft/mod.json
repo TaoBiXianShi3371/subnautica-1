@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "easycraft",
+  "game": "Subnautica_1",
   "name": "简易合成",
   "nameEn": "EasyCraft",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.2.0",
   "tags": [
     "实用工具",

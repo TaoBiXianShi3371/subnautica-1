@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "subnauticamap",
+  "game": "Subnautica_1",
   "name": "地图",
   "nameEn": "SubnauticaMap",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.5.13",
   "tags": [
     "用户界面",

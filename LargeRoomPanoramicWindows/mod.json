@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "largeroompanoramicwindows",
+  "game": "Subnautica_1",
   "name": "大房间全景窗",
   "nameEn": "LargeRoomPanoramicWindows",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.0",
   "tags": [
     "可建造物",

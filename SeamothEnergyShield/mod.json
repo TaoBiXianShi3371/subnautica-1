@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "seamothenergyshield",
+  "game": "Subnautica_1",
   "name": "海蛾号能量护盾",
   "nameEn": "SeamothEnergyShield",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.7",
   "tags": [
     "载具与升级"

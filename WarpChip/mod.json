@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "warpchip",
+  "game": "Subnautica_1",
   "name": "折跃芯片",
   "nameEn": "WarpChip",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.0",
   "tags": [
     "物品",

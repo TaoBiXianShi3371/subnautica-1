@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "equippableitemicons",
+  "game": "Subnautica_1",
   "name": "可装备物品图标",
   "nameEn": "EquippableItemIcons",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.4.1",
   "tags": [
     "库",

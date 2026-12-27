@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "rmhudtweaks",
+  "game": "Subnautica_1",
   "name": "HUD 微调",
   "nameEn": "RmHudTweaks",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.1.0",
   "tags": [
     "用户界面"

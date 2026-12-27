@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "slotextender",
+  "game": "Subnautica_1",
   "name": "载具插槽扩展",
   "nameEn": "SlotExtender",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "3.1.0",
   "tags": [
     "载具与升级",

@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "vehicleframework",
+  "game": "Subnautica_1",
   "name": "载具框架",
   "nameEn": "VehicleFramework",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.1.1.82",
   "tags": [
     "库",

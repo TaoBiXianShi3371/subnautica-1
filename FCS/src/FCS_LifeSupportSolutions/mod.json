@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "fcslifesupportsolutions",
+  "game": "Subnautica_1",
   "name": "FCS 生命维持（LifeSupportSolutions）",
   "nameEn": "FCS Life Support Solutions (Nautilus Edition)",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.1.13",
   "tags": [
     "可建造物",

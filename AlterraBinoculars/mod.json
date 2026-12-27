@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "alterrabinoculars",
+  "game": "Subnautica_1",
   "name": "阿尔特拉望远镜",
   "nameEn": "AlterraBinoculars",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.2.1",
   "tags": [
     "物品"

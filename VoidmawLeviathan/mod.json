@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "voidmawleviathan",
+  "game": "Subnautica_1",
   "name": "虚空巨口利维坦",
   "nameEn": "VoidmawLeviathan",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.3",
   "tags": [
     "生物"

@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "moonharvestleviathan",
+  "game": "Subnautica_1",
   "name": "月华利维坦",
   "nameEn": "MoonHarvestLeviathan",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.1.0",
   "tags": [
     "生物"

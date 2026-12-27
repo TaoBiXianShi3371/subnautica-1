@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "cyclone",
+  "game": "Subnautica_1",
   "name": "气旋",
   "nameEn": "Cyclone",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "0.1.7",
   "tags": [
     "环境"

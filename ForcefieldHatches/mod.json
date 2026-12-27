@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "forcefieldhatches",
+  "game": "Subnautica_1",
   "name": "力场舱门",
   "nameEn": "ForcefieldHatches",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.2",
   "tags": [
     "可建造物"

@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "seaglideupgrades",
+  "game": "Subnautica_1",
   "name": "水下推进器升级",
   "nameEn": "SeaglideUpgrades",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "5.0.2",
   "tags": [
     "载具与升级"

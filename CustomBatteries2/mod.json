@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "custombatteries2",
+  "game": "Subnautica_1",
   "name": "自定义电池（紫版）",
   "nameEn": "CustomBatteries2",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.3",
   "tags": [
     "物品",

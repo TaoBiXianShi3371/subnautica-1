@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "suitlib",
+  "game": "Subnautica_1",
   "name": "潜水服库（前置库）",
   "nameEn": "SuitLib",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.1.0",
   "tags": [
     "库"

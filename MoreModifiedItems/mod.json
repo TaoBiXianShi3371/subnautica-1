@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "moremodifieditems",
+  "game": "Subnautica_1",
   "name": "更多改装物品",
   "nameEn": "MoreModifiedItems",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.0.5.1",
   "tags": [
     "物品"

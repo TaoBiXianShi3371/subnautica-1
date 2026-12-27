@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "subnauticapets2",
+  "game": "Subnautica_1",
   "name": "深海宠物",
   "nameEn": "SubnauticaPets2",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.13.1",
   "tags": [
     "生物",

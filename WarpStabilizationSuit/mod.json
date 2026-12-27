@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "warpstabilizationsuit",
+  "game": "Subnautica_1",
   "name": "折跃稳定套装",
   "nameEn": "WarpStabilizationSuit",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.5.0",
   "tags": [
     "物品",

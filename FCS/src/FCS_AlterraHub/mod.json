@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "fcsalterrahub",
+  "game": "Subnautica_1",
   "name": "FCS 核心框架（AlterraHub）",
   "nameEn": "FCS Alterra Hub (Nautilus Edition)",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.0.1.91",
   "tags": [
     "库",

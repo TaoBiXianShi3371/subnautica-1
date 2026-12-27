@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "uitweaks",
+  "game": "Subnautica_1",
   "name": "界面微调",
   "nameEn": "UITweaks",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.1.0",
   "tags": [
     "用户界面",

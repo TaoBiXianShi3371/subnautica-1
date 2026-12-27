@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "noepilepsywarning",
+  "game": "Subnautica_1",
   "name": "去除癫痫警告",
   "nameEn": "NoEpilepsyWarning",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "5.0.1",
   "tags": [
     "实用工具"

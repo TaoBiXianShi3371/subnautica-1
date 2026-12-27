@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "plasmacannonarm",
+  "game": "Subnautica_1",
   "name": "海虾号等离子炮机械臂",
   "nameEn": "PlasmaCannonArm",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.8",
   "tags": [
     "载具与升级"

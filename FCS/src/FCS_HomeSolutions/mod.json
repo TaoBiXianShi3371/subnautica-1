@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "fcshomesolutions",
+  "game": "Subnautica_1",
   "name": "FCS 家居（HomeSolutions）",
   "nameEn": "FCS Home Solutions (Nautilus Edition)",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.1.1.96",
   "tags": [
     "可建造物",

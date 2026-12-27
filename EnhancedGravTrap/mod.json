@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "enhancedgravtrap",
+  "game": "Subnautica_1",
   "name": "强化重力陷阱",
   "nameEn": "EnhancedGravTrap",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.4.4",
   "tags": [
     "物品",

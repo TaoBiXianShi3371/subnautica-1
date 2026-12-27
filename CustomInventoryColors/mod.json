@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "custominventorycolors",
+  "game": "Subnautica_1",
   "name": "物品栏颜色自定义",
   "nameEn": "CustomInventoryColors",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.0.1",
   "tags": [
     "用户界面"

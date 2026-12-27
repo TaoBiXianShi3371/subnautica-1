@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "upgradeslib",
+  "game": "Subnautica_1",
   "name": "升级库（前置库）",
   "nameEn": "UpgradesLIB",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "1.4.0.2",
   "tags": [
     "库",

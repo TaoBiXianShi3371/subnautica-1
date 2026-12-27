@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "deextinction",
+  "game": "Subnautica_1",
   "name": "灭绝重生（增加生物）",
   "nameEn": "DeExtinction",
-  "author": "wenyicoder",
+  "author": "逃避现实の幻想乡",
   "version": "2.4.0",
   "tags": [
     "生物"
