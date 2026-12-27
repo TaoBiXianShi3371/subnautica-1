@@ -5,7 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>LaserCutterImprovements</AssemblyName>
     <RootNamespace>LaserCutterImprovements</RootNamespace>
-    <Version>0.1.2</Version>
+    <Version>0.1.3</Version>
     <DefineConstants>$(DefineConstants);SUBNAUTICA</DefineConstants>
     <OutputPath>bin\Build\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

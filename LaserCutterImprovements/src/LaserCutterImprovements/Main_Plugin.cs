@@ -6,14 +6,14 @@ using HarmonyLib;
 namespace LaserCutterImprovements;
 
 [BepInDependency("com.snmodding.nautilus")]
-[BepInPlugin("FalseLight.LaserCutterImprovements", "Laser Cutter Improvements", "0.1.2b")]
+[BepInPlugin("FalseLight.LaserCutterImprovements", "Laser Cutter Improvements", "0.1.3")]
 public class Main_Plugin : BaseUnityPlugin
 {
 	private const string myGUID = "FalseLight.LaserCutterImprovements";
 
 	private const string pluginName = "Laser Cutter Improvements";
 
-	private const string versionString = "0.1.2b";
+	private const string versionString = "0.1.3";
 
 	private static readonly Harmony harmony = new Harmony("FalseLight.LaserCutterImprovements");
 
@@ -45,7 +45,7 @@ public class Main_Plugin : BaseUnityPlugin
 
 		PatchEachClass();
 
-		Logger.LogInfo("Laser Cutter Improvements 0.1.2b Loaded.");
+		Logger.LogInfo("Laser Cutter Improvements 0.1.3 Loaded.");
 	}
 
 	private void PatchEachClass()

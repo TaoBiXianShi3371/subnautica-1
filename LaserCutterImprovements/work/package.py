@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "LaserCutterImprovements"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 PLUGIN = "LaserCutterImprovements"
-VERSION = "0.1.2b"
+VERSION = "0.1.3"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"激光切割器改进_Nautilus_v{VERSION}.zip"
 
