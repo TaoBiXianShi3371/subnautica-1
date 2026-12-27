@@ -1,6 +1,6 @@
 # 模组截图剩余指南
 
-> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 33 个，待整理 74 个**；第 1 批已整理）
+> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 41 个，待整理 66 个**；第 1 批已整理，第 2 批已整理 8 个）
 
 ## 怎么用
 
@@ -23,7 +23,7 @@
 | 第8批 | #71–80 | UpgradesLIB、VanillaExpandedLoreFriendly、VehicleFramework、VentGardenSpawns、VoidmawLeviathan、WarpChip、WarpShield、WarpStabilizationSuit、FCS/FCS_AlterraHub、FCS/FCS_EnergySolutions |
 | 第9批 | #81–84 | FCS/FCS_HomeSolutions、FCS/FCS_LifeSupportSolutions、FCS/FCS_ProductionSolutions、FCS/FCS_StorageSolutions |
 
-## 已整理（33） — 状态：已整理
+## 已整理（41） — 状态：已整理
 
 | 模组 | 状态 | 已有截图 |
 |---|---|---|
@@ -60,10 +60,18 @@
 | Echelon | 已整理 | screenshots/Echelon-1.jpg、screenshots/Echelon-2.jpg、screenshots/Echelon-3.jpg |
 | EnhancedGravTrap | 已整理 | screenshots/EnhancedGravTrap-1.jpg、screenshots/EnhancedGravTrap-2.jpg、screenshots/EnhancedGravTrap-3.jpg、screenshots/EnhancedGravTrap-4.jpg |
 | EquippableItemIcons | 已整理 | screenshots/EquippableItemIcons-1.jpg |
+| ForcefieldHatches | 已整理 | screenshots/ForcefieldHatches-1.jpg、screenshots/ForcefieldHatches-2.jpg、screenshots/ForcefieldHatches-3.jpg |
+| HabitatPlatform | 已整理 | screenshots/HabitatPlatform-1.jpg、screenshots/HabitatPlatform-2.jpg、screenshots/HabitatPlatform-3.jpg |
+| HullReinforcementFix | 已整理 | screenshots/HullReinforcementFix-1.jpg |
+| IceDragon | 已整理 | screenshots/IceDragon-1.jpg、screenshots/IceDragon-2.jpg |
+| IncreasedChunkDrops | 已整理 | screenshots/IncreasedChunkDrops-1.jpg、screenshots/IncreasedChunkDrops-2.jpg |
+| KalliesPropPack | 已整理 | screenshots/KalliesPropPack-1.jpg、screenshots/KalliesPropPack-2.jpg、screenshots/KalliesPropPack-3.jpg |
+| LargeRoomPanoramicWindows | 已整理 | screenshots/LargeRoomPanoramicWindows-1.jpg |
+| LaserCannon | 已整理 | screenshots/LaserCannon-1.jpg、screenshots/LaserCannon-2.jpg |
 
 ## 按原排期批次（第 1 批已整理；下一批从第 2 批开始）
 
-> 第 1 批（#1–10）已整理完成。以下保留原排期的逐项说明。
+> 第 1 批（#1–10）已整理完成。第 2 批已整理 8 个：ForcefieldHatches、HabitatPlatform、HullReinforcementFix、IceDragon、IncreasedChunkDrops、KalliesPropPack、LargeRoomPanoramicWindows、LaserCannon；FadeQuickSlots 待修复后重测，FCS 暂时跳过。
 
 ### 第 1 批（#1–10）
 
