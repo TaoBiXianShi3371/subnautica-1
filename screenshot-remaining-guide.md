@@ -1,6 +1,6 @@
 # 模组截图剩余指南
 
-> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 51 个，待整理 56 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 9 个（LaserCutterImprovements 待重测））
+> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 52 个，待整理 55 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个）
 
 ## 怎么用
 
@@ -23,7 +23,7 @@
 | 第8批 | #71–80 | UpgradesLIB、VanillaExpandedLoreFriendly、VehicleFramework、VentGardenSpawns、VoidmawLeviathan、WarpChip、WarpShield、WarpStabilizationSuit、FCS/FCS_AlterraHub、FCS/FCS_EnergySolutions |
 | 第9批 | #81–84 | FCS/FCS_HomeSolutions、FCS/FCS_LifeSupportSolutions、FCS/FCS_ProductionSolutions、FCS/FCS_StorageSolutions |
 
-## 已整理（51） — 状态：已整理
+## 已整理（52） — 状态：已整理
 
 | 模组 | 状态 | 已有截图 |
 |---|---|---|
@@ -78,8 +78,9 @@
 | MoreEngineEfficiencyModules | 已整理 | screenshots/MoreEngineEfficiencyModules-1.jpg |
 | MoreModifiedItems | 已整理 | screenshots/MoreModifiedItems-1.jpg、screenshots/MoreModifiedItems-2.jpg、screenshots/MoreModifiedItems-3.jpg |
 | NeonStarwormLeviathan | 已整理 | screenshots/NeonStarwormLeviathan-1.jpg、screenshots/NeonStarwormLeviathan-2.jpg、screenshots/NeonStarwormLeviathan-3.jpg |
+| LaserCutterImprovements | 已整理 | screenshots/LaserCutterImprovements-1.jpg |
 
-## 按原排期批次（第 1 批已整理；第 2 批已整理 9 个，FCS 暂时跳过；第 3 批已整理 9 个，LaserCutterImprovements 待重测）
+## 按原排期批次（第 1 批已整理；第 2 批已整理 9 个，FCS 暂时跳过；第 3 批已整理 10 个）
 
 > 第 1 批（#1–10）已整理完成。第 2 批已整理 9 个：FadeQuickSlots、ForcefieldHatches、HabitatPlatform、HullReinforcementFix、IceDragon、IncreasedChunkDrops、KalliesPropPack、LargeRoomPanoramicWindows、LaserCannon；FCS 暂时跳过。
 
@@ -189,7 +190,7 @@
 
 ### 第 3 批（#21–30）
 
-#### 21. LaserCutterImprovements — lasercutterimprovements
+#### 21. LaserCutterImprovements — lasercutterimprovements — 已整理
 
 - 截图命名：`LaserCutterImprovements-1.jpg` 起，`LaserCutterImprovements-2.jpg`、`LaserCutterImprovements-3.jpg`…（连续编号）
 - 怎么测试：扫2个原版激光切割器碎片解锁原版蓝图（Mk2/Mk3 同解锁）→ 改造站→Personal→Tools 制造 Mk2/Mk3 → 手持按住左键使用。
