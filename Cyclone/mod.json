@@ -23,5 +23,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/Cyclone"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/Cyclone",
+  "cover": "screenshots/Cyclone-1.jpg",
+  "screenshots": [
+    "screenshots/Cyclone-1.jpg",
+    "screenshots/Cyclone-2.jpg"
+  ]
 }
