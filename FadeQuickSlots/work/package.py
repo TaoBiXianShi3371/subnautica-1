@@ -9,7 +9,7 @@ SRC = SERIES / "src" / "FadeQuickSlots"
 OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 
-VERSION = "2"
+VERSION = "2.0.0"
 PLUGIN = "FadeQuickSlots"
 LICENSE = ROOT / "LICENSE"
 RELEASE_NAME = f"快捷栏淡出_v{VERSION}.zip"

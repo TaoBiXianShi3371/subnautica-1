@@ -1,5 +1,7 @@
 # FadeQuickSlots（快捷栏淡出）
 
+> 2.0.0 修复：原 `BepInPlugin` 版本字符串是非法单段 `2`，BepInEx 的 `System.Version` 解析失败会把插件整个跳过（无加载日志、无效果）；现改为合法 `2.0.0`。
+
 快捷栏闲置后自动淡出，切换槽位或打开 PDA 时重新显示。纯客户端 HUD 效果，不改物品、不改存档、无按键、无配置项。
 
 > 来源：反编译自 Nexus 成品 DLL **v2**（`FadeQuickSlots.dll`，包内 `BepInPlugin` 版本号仍写着 `1.0.0`，按上传包版本记作 2），按真实游戏程序集重新编译。作者 **austin**（插件 GUID `com.austin.fadeslots`）。
