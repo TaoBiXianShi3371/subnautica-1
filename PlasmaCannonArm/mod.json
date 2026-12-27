@@ -26,5 +26,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/PlasmaCannonArm"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/PlasmaCannonArm",
+  "cover": "screenshots/PlasmaCannonArm-1.jpg",
+  "screenshots": [
+    "screenshots/PlasmaCannonArm-1.jpg",
+    "screenshots/PlasmaCannonArm-2.jpg"
+  ]
 }
