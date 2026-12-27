@@ -1,4 +1,4 @@
-"""Stage and zip Light Saber Mod: DLL + Assets (bundle + icon) + language + LICENSE.
+"""Stage and zip Light Saber Mod: DLL + Assets (bundle + icon) + language + LICENSE + mod.json + screenshots.
 
 The 3.2 MB 'lightsaber' asset bundle is never copied into src/; it is taken from work/original/.
 Idempotent: rebuilds work/out from the current bin/Build and overwrites the release zip.
@@ -40,6 +40,10 @@ def stage():
     for js in sorted((BUILD / "language").glob("*.json")):
         shutil.copy2(js, plugin_dir / "language" / js.name)
     shutil.copy2(LICENSE, plugin_dir / "LICENSE.txt")
+    shutil.copy2(SERIES / "mod.json", plugin_dir / "mod.json")
+    shots = SERIES / "screenshots"
+    if shots.is_dir():
+        shutil.copytree(shots, plugin_dir / "screenshots")
 
     zip_path = OUT / f"{PLUGIN_FOLDER}_v{VERSION}.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
