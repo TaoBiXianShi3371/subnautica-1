@@ -28,5 +28,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CustomInventoryColors"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CustomInventoryColors",
+  "cover": "screenshots/CustomInventoryColors-1.jpg",
+  "screenshots": [
+    "screenshots/CustomInventoryColors-1.jpg",
+    "screenshots/CustomInventoryColors-2.jpg"
+  ]
 }
