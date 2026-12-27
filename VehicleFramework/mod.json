@@ -29,5 +29,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/VehicleFramework"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/VehicleFramework",
+  "cover": "screenshots/VehicleFramework-1.jpg",
+  "screenshots": [
+    "screenshots/VehicleFramework-1.jpg",
+    "screenshots/VehicleFramework-2.jpg"
+  ]
 }
