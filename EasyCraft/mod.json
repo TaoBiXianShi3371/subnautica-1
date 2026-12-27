@@ -20,5 +20,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/EasyCraft"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/EasyCraft",
+  "cover": "screenshots/EasyCraft-1.jpg",
+  "screenshots": [
+    "screenshots/EasyCraft-1.jpg",
+    "screenshots/EasyCraft-2.jpg"
+  ]
 }
