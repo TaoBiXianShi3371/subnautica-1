@@ -23,5 +23,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/MoreModifiedItems"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/MoreModifiedItems",
+  "cover": "screenshots/MoreModifiedItems-1.jpg",
+  "screenshots": [
+    "screenshots/MoreModifiedItems-1.jpg",
+    "screenshots/MoreModifiedItems-2.jpg",
+    "screenshots/MoreModifiedItems-3.jpg"
+  ]
 }
