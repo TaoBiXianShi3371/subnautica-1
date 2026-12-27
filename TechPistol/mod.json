@@ -23,5 +23,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/TechPistol"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/TechPistol",
+  "cover": "screenshots/TechPistol-1.jpg",
+  "screenshots": [
+    "screenshots/TechPistol-1.jpg",
+    "screenshots/TechPistol-2.jpg",
+    "screenshots/TechPistol-3.jpg"
+  ]
 }
