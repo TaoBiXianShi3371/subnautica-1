@@ -16,7 +16,7 @@ OUT = SERIES / "work" / "out"
 RELEASE = ROOT / "release"
 LICENSE = ROOT / "LICENSE"
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 PLUGIN_FOLDER = "LightSaberMod"
 DLL_NAME = "LightSaberModN.dll"
 RELEASE_NAME = f"光剑_Nautilus_v{VERSION}.zip"

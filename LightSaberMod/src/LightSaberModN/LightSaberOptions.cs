@@ -33,11 +33,11 @@ internal sealed class LightSaberOptions : ModOptions
 			Localization.Translate(Localization.DistanceTooltip)));
 		AddItem(ModSliderOption.Create(Plugin.SaberSoundVolumeKey,
 			Localization.Translate(Plugin.SaberSoundVolumeKey), Plugin.MinSoundVolume, Plugin.MaxSoundVolume,
-			Plugin.fSaberSoundVolume.Value, Plugin.DefaultSoundVolume, "{0:F2}", 0.05f,
+			Plugin.fSaberSoundVolume.Value, Plugin.DefaultSoundVolume, "{0:F0}", 1f,
 			Localization.Translate(Localization.SoundVolumeTooltip)));
 		AddItem(ModSliderOption.Create(Plugin.SaberBrightnessKey,
 			Localization.Translate(Plugin.SaberBrightnessKey), Plugin.MinBrightness, Plugin.MaxBrightness,
-			Plugin.fSaberBrightness.Value, Plugin.DefaultBrightness, "{0:F2}", 0.05f,
+			Plugin.fSaberBrightness.Value, Plugin.DefaultBrightness, "{0:F0}", 1f,
 			Localization.Translate(Localization.BrightnessTooltip)));
 		base.BuildModOptions(panel, modsTabIndex, options);
 	}

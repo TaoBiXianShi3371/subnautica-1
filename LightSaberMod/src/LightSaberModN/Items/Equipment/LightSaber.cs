@@ -53,13 +53,13 @@ public class LightSaber : Knife
 			saberAudio.clip = Plugin.lightsaberconstant;
 			saberAudio.loop = true;
 		}
-		saberAudio.volume = Plugin.fSaberSoundVolume.Value;
+		saberAudio.volume = Plugin.VanillaSoundVolume * Plugin.fSaberSoundVolume.Value / 10f;
 		ApplyBrightness();
 	}
 
 	private void ApplyBrightness()
 	{
-		float brightness = Plugin.fSaberBrightness.Value;
+		float brightness = Plugin.fSaberBrightness.Value / 10f;
 		Light[] lights = GetComponentsInChildren<Light>(true);
 		for (int i = 0; i < lights.Length; i++)
 		{
