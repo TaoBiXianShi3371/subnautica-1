@@ -26,5 +26,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeaglideUpgrades"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeaglideUpgrades",
+  "cover": "screenshots/SeaglideUpgrades-1.jpg",
+  "screenshots": [
+    "screenshots/SeaglideUpgrades-1.jpg",
+    "screenshots/SeaglideUpgrades-2.jpg"
+  ]
 }
