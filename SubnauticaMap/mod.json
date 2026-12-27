@@ -20,5 +20,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SubnauticaMap"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SubnauticaMap",
+  "cover": "screenshots/SubnauticaMap-1.jpg",
+  "screenshots": [
+    "screenshots/SubnauticaMap-1.jpg",
+    "screenshots/SubnauticaMap-2.jpg"
+  ]
 }
