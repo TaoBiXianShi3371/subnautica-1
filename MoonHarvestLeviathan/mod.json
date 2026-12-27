@@ -26,5 +26,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/MoonHarvestLeviathan"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/MoonHarvestLeviathan",
+  "cover": "screenshots/MoonHarvestLeviathan-1.jpg",
+  "screenshots": [
+    "screenshots/MoonHarvestLeviathan-1.jpg",
+    "screenshots/MoonHarvestLeviathan-2.jpg",
+    "screenshots/MoonHarvestLeviathan-3.jpg"
+  ]
 }
