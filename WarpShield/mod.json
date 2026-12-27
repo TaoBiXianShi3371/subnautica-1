@@ -23,5 +23,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/WarpShield"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/WarpShield",
+  "cover": "screenshots/WarpShield-1.jpg",
+  "screenshots": [
+    "screenshots/WarpShield-1.jpg",
+    "screenshots/WarpShield-2.jpg"
+  ]
 }
