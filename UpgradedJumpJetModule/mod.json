@@ -23,5 +23,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/UpgradedJumpJetModule"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/UpgradedJumpJetModule",
+  "cover": "screenshots/UpgradedJumpJetModule-1.jpg",
+  "screenshots": [
+    "screenshots/UpgradedJumpJetModule-1.jpg",
+    "screenshots/UpgradedJumpJetModule-2.jpg",
+    "screenshots/UpgradedJumpJetModule-3.jpg"
+  ]
 }
