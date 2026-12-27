@@ -23,5 +23,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/UpgradedGrapplingArm"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/UpgradedGrapplingArm",
+  "cover": "screenshots/UpgradedGrapplingArm-1.jpg",
+  "screenshots": [
+    "screenshots/UpgradedGrapplingArm-1.jpg",
+    "screenshots/UpgradedGrapplingArm-2.jpg",
+    "screenshots/UpgradedGrapplingArm-3.jpg"
+  ]
 }
