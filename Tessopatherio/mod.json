@@ -26,5 +26,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/Tessopatherio"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/Tessopatherio",
+  "cover": "screenshots/Tessopatherio-1.jpg",
+  "screenshots": [
+    "screenshots/Tessopatherio-1.jpg",
+    "screenshots/Tessopatherio-2.jpg"
+  ]
 }
