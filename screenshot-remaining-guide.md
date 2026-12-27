@@ -1,6 +1,6 @@
 # 模组截图剩余指南
 
-> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 71 个，待整理 36 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个，第 4 批已整理 9 个（ResourceMonitor 暂时跳过），第 5 批已整理 10 个）
+> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 81 个，待整理 26 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个，第 4 批已整理 9 个（ResourceMonitor 暂时跳过），第 5 批已整理 10 个，第 6 批已整理 10 个）
 
 ## 怎么用
 
@@ -23,7 +23,7 @@
 | 第8批 | #71–80 | UpgradesLIB、VanillaExpandedLoreFriendly、VehicleFramework、VentGardenSpawns、VoidmawLeviathan、WarpChip、WarpShield、WarpStabilizationSuit、FCS/FCS_AlterraHub、FCS/FCS_EnergySolutions |
 | 第9批 | #81–84 | FCS/FCS_HomeSolutions、FCS/FCS_LifeSupportSolutions、FCS/FCS_ProductionSolutions、FCS/FCS_StorageSolutions |
 
-## 已整理（71） — 状态：已整理
+## 已整理（81） — 状态：已整理
 
 | 模组 | 状态 | 已有截图 |
 |---|---|---|
@@ -98,6 +98,16 @@
 | SeaStraw | 已整理 | screenshots/SeaStraw-1.jpg、screenshots/SeaStraw-2.jpg、screenshots/SeaStraw-3.jpg |
 | ShadowStalkerLeviathan | 已整理 | screenshots/ShadowStalkerLeviathan-1.jpg、screenshots/ShadowStalkerLeviathan-2.jpg |
 | ShieldSuit | 已整理 | screenshots/ShieldSuit-1.jpg、screenshots/ShieldSuit-2.jpg |
+| ShoulderFlashlight | 已整理 | screenshots/ShoulderFlashlight-1.jpg、screenshots/ShoulderFlashlight-2.jpg、screenshots/ShoulderFlashlight-3.jpg |
+| ShowLockedItems | 已整理 | screenshots/ShowLockedItems-1.jpg、screenshots/ShowLockedItems-2.jpg |
+| SlotExtender | 已整理 | screenshots/SlotExtender-1.jpg、screenshots/SlotExtender-2.jpg |
+| SnapBuilder | 已整理 | screenshots/SnapBuilder-1.jpg |
+| SonarChip | 已整理 | screenshots/SonarChip-1.jpg、screenshots/SonarChip-2.jpg |
+| SpyWatch | 已整理 | screenshots/SpyWatch-1.jpg、screenshots/SpyWatch-2.jpg |
+| StasisSuit | 已整理 | screenshots/StasisSuit-1.jpg、screenshots/StasisSuit-2.jpg |
+| StealthModule | 已整理 | screenshots/StealthModule-1.jpg、screenshots/StealthModule-2.jpg |
+| Stimulant | 已整理 | screenshots/Stimulant-1.jpg |
+| SubnauticaMap | 已整理 | screenshots/SubnauticaMap-1.jpg、screenshots/SubnauticaMap-2.jpg |
 
 ## 按原排期批次（第 1 批已整理；第 2 批已整理 9 个，FCS 暂时跳过；第 3 批已整理 10 个；第 4 批已整理 9 个，ResourceMonitor 暂时跳过；第 5 批已整理 10 个）
 
