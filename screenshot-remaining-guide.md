@@ -1,6 +1,6 @@
 # 模组截图剩余指南
 
-> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 42 个，待整理 65 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过））
+> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 51 个，待整理 56 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 9 个（LaserCutterImprovements 待重测））
 
 ## 怎么用
 
@@ -23,7 +23,7 @@
 | 第8批 | #71–80 | UpgradesLIB、VanillaExpandedLoreFriendly、VehicleFramework、VentGardenSpawns、VoidmawLeviathan、WarpChip、WarpShield、WarpStabilizationSuit、FCS/FCS_AlterraHub、FCS/FCS_EnergySolutions |
 | 第9批 | #81–84 | FCS/FCS_HomeSolutions、FCS/FCS_LifeSupportSolutions、FCS/FCS_ProductionSolutions、FCS/FCS_StorageSolutions |
 
-## 已整理（42） — 状态：已整理
+## 已整理（51） — 状态：已整理
 
 | 模组 | 状态 | 已有截图 |
 |---|---|---|
@@ -69,8 +69,17 @@
 | LargeRoomPanoramicWindows | 已整理 | screenshots/LargeRoomPanoramicWindows-1.jpg |
 | LaserCannon | 已整理 | screenshots/LaserCannon-1.jpg、screenshots/LaserCannon-2.jpg |
 | FadeQuickSlots | 已整理 | screenshots/FadeQuickSlots-1.jpg |
+| LightSaberMod | 已整理 | screenshots/LightSaberMod-1.jpg、screenshots/LightSaberMod-2.jpg |
+| MiniatureSuit | 已整理 | screenshots/MiniatureSuit-1.jpg |
+| MoonHarvestLeviathan | 已整理 | screenshots/MoonHarvestLeviathan-1.jpg、screenshots/MoonHarvestLeviathan-2.jpg、screenshots/MoonHarvestLeviathan-3.jpg |
+| MoonpoolRotation | 已整理 | screenshots/MoonpoolRotation-1.jpg、screenshots/MoonpoolRotation-2.jpg |
+| MoonpoolVehicleRepair | 已整理 | screenshots/MoonpoolVehicleRepair-1.jpg |
+| MoreChipSlots | 已整理 | screenshots/MoreChipSlots-1.jpg |
+| MoreEngineEfficiencyModules | 已整理 | screenshots/MoreEngineEfficiencyModules-1.jpg |
+| MoreModifiedItems | 已整理 | screenshots/MoreModifiedItems-1.jpg、screenshots/MoreModifiedItems-2.jpg、screenshots/MoreModifiedItems-3.jpg |
+| NeonStarwormLeviathan | 已整理 | screenshots/NeonStarwormLeviathan-1.jpg、screenshots/NeonStarwormLeviathan-2.jpg、screenshots/NeonStarwormLeviathan-3.jpg |
 
-## 按原排期批次（第 1 批已整理；第 2 批已整理 9 个，FCS 暂时跳过）
+## 按原排期批次（第 1 批已整理；第 2 批已整理 9 个，FCS 暂时跳过；第 3 批已整理 9 个，LaserCutterImprovements 待重测）
 
 > 第 1 批（#1–10）已整理完成。第 2 批已整理 9 个：FadeQuickSlots、ForcefieldHatches、HabitatPlatform、HullReinforcementFix、IceDragon、IncreasedChunkDrops、KalliesPropPack、LargeRoomPanoramicWindows、LaserCannon；FCS 暂时跳过。
 
