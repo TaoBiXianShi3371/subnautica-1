@@ -23,5 +23,9 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CyclopsWindows"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CyclopsWindows",
+  "cover": "screenshots/CyclopsWindows-1.jpg",
+  "screenshots": [
+    "screenshots/CyclopsWindows-1.jpg"
+  ]
 }
