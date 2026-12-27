@@ -26,5 +26,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/NeonStarwormLeviathan"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/NeonStarwormLeviathan",
+  "cover": "screenshots/NeonStarwormLeviathan-1.jpg",
+  "screenshots": [
+    "screenshots/NeonStarwormLeviathan-1.jpg",
+    "screenshots/NeonStarwormLeviathan-2.jpg",
+    "screenshots/NeonStarwormLeviathan-3.jpg"
+  ]
 }
