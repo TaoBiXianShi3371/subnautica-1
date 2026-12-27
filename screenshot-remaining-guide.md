@@ -1,6 +1,6 @@
 # 模组截图剩余指南
 
-> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 81 个，待整理 26 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个，第 4 批已整理 9 个（ResourceMonitor 暂时跳过），第 5 批已整理 10 个，第 6 批已整理 10 个）
+> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 90 个，待整理 17 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个，第 4 批已整理 9 个（ResourceMonitor 暂时跳过），第 5 批已整理 10 个，第 6 批已整理 10 个，第 7 批已整理 9 个（SuitLib 缺截图））
 
 ## 怎么用
 
@@ -23,7 +23,7 @@
 | 第8批 | #71–80 | UpgradesLIB、VanillaExpandedLoreFriendly、VehicleFramework、VentGardenSpawns、VoidmawLeviathan、WarpChip、WarpShield、WarpStabilizationSuit、FCS/FCS_AlterraHub、FCS/FCS_EnergySolutions |
 | 第9批 | #81–84 | FCS/FCS_HomeSolutions、FCS/FCS_LifeSupportSolutions、FCS/FCS_ProductionSolutions、FCS/FCS_StorageSolutions |
 
-## 已整理（81） — 状态：已整理
+## 已整理（90） — 状态：已整理
 
 | 模组 | 状态 | 已有截图 |
 |---|---|---|
@@ -108,6 +108,15 @@
 | StealthModule | 已整理 | screenshots/StealthModule-1.jpg、screenshots/StealthModule-2.jpg |
 | Stimulant | 已整理 | screenshots/Stimulant-1.jpg |
 | SubnauticaMap | 已整理 | screenshots/SubnauticaMap-1.jpg、screenshots/SubnauticaMap-2.jpg |
+| SubnauticaPets2 | 已整理 | screenshots/SubnauticaPets2-1.jpg、screenshots/SubnauticaPets2-2.jpg、screenshots/SubnauticaPets2-3.jpg、screenshots/SubnauticaPets2-4.jpg |
+| TechPistol | 已整理 | screenshots/TechPistol-1.jpg、screenshots/TechPistol-2.jpg、screenshots/TechPistol-3.jpg |
+| Tessopatherio | 已整理 | screenshots/Tessopatherio-1.jpg、screenshots/Tessopatherio-2.jpg |
+| TimeControlSuit | 已整理 | screenshots/TimeControlSuit-1.jpg、screenshots/TimeControlSuit-2.jpg |
+| TorpedoImprovements | 已整理 | screenshots/TorpedoImprovements-1.jpg、screenshots/TorpedoImprovements-2.jpg |
+| TrfHabitatBuilder | 已整理 | screenshots/TrfHabitatBuilder-1.jpg、screenshots/TrfHabitatBuilder-2.jpg |
+| UITweaks | 已整理 | screenshots/UITweaks-1.jpg、screenshots/UITweaks-2.jpg |
+| UpgradedGrapplingArm | 已整理 | screenshots/UpgradedGrapplingArm-1.jpg、screenshots/UpgradedGrapplingArm-2.jpg、screenshots/UpgradedGrapplingArm-3.jpg |
+| UpgradedJumpJetModule | 已整理 | screenshots/UpgradedJumpJetModule-1.jpg、screenshots/UpgradedJumpJetModule-2.jpg、screenshots/UpgradedJumpJetModule-3.jpg |
 
 ## 按原排期批次（第 1 批已整理；第 2 批已整理 9 个，FCS 暂时跳过；第 3 批已整理 10 个；第 4 批已整理 9 个，ResourceMonitor 暂时跳过；第 5 批已整理 10 个）
 
