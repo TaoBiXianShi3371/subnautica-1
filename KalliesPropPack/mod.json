@@ -25,5 +25,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/KalliesPropPack"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/KalliesPropPack",
+  "cover": "screenshots/KalliesPropPack-1.jpg",
+  "screenshots": [
+    "screenshots/KalliesPropPack-1.jpg",
+    "screenshots/KalliesPropPack-2.jpg",
+    "screenshots/KalliesPropPack-3.jpg"
+  ]
 }
