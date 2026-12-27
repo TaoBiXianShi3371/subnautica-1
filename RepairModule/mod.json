@@ -23,5 +23,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/RepairModule"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/RepairModule",
+  "cover": "screenshots/RepairModule-1.jpg",
+  "screenshots": [
+    "screenshots/RepairModule-1.jpg",
+    "screenshots/RepairModule-2.jpg"
+  ]
 }
