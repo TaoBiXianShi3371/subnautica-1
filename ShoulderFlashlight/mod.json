@@ -23,5 +23,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ShoulderFlashlight"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/ShoulderFlashlight",
+  "cover": "screenshots/ShoulderFlashlight-1.jpg",
+  "screenshots": [
+    "screenshots/ShoulderFlashlight-1.jpg",
+    "screenshots/ShoulderFlashlight-2.jpg",
+    "screenshots/ShoulderFlashlight-3.jpg"
+  ]
 }
