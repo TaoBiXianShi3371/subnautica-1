@@ -1,6 +1,6 @@
 # 模组截图剩余指南
 
-> 生成：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（当时 107 个模组：**已整理 23 个，待整理 84 个**）
+> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 33 个，待整理 74 个**；第 1 批已整理）
 
 ## 怎么用
 
@@ -23,7 +23,7 @@
 | 第8批 | #71–80 | UpgradesLIB、VanillaExpandedLoreFriendly、VehicleFramework、VentGardenSpawns、VoidmawLeviathan、WarpChip、WarpShield、WarpStabilizationSuit、FCS/FCS_AlterraHub、FCS/FCS_EnergySolutions |
 | 第9批 | #81–84 | FCS/FCS_HomeSolutions、FCS/FCS_LifeSupportSolutions、FCS/FCS_ProductionSolutions、FCS/FCS_StorageSolutions |
 
-## 已整理（23） — 状态：已整理
+## 已整理（33） — 状态：已整理
 
 | 模组 | 状态 | 已有截图 |
 |---|---|---|
@@ -50,57 +50,69 @@
 | CyclopsLaserCannon | 已整理 | screenshots/CyclopsLaserCannon-1.jpg、screenshots/CyclopsLaserCannon-2.jpg、screenshots/CyclopsLaserCannon-3.jpg |
 | CyclopsNuclearReactor | 已整理 | screenshots/CyclopsNuclearReactor-1.jpg、screenshots/CyclopsNuclearReactor-2.jpg、screenshots/CyclopsNuclearReactor-3.jpg |
 | QuickSlotsPlus | 已整理 | `screenshots/01-manager-installed.png`（旧占位，待重拍） |
+| CyclopsWindows | 已整理 | screenshots/CyclopsWindows-1.jpg |
+| DeepEngineMod | 已整理 | screenshots/DeepEngineMod-1.jpg |
+| DeExtinction | 已整理 | screenshots/DeExtinction-1.jpg、screenshots/DeExtinction-2.jpg |
+| DeveloperMenu | 已整理 | screenshots/DeveloperMenu-1.jpg、screenshots/DeveloperMenu-2.jpg |
+| DrillTool | 已整理 | screenshots/DrillTool-1.jpg、screenshots/DrillTool-2.jpg、screenshots/DrillTool-3.jpg |
+| EasyCraft | 已整理 | screenshots/EasyCraft-1.jpg、screenshots/EasyCraft-2.jpg |
+| ECCLibrary | 已整理 | screenshots/ECCLibrary-1.jpg |
+| Echelon | 已整理 | screenshots/Echelon-1.jpg、screenshots/Echelon-2.jpg、screenshots/Echelon-3.jpg |
+| EnhancedGravTrap | 已整理 | screenshots/EnhancedGravTrap-1.jpg、screenshots/EnhancedGravTrap-2.jpg、screenshots/EnhancedGravTrap-3.jpg、screenshots/EnhancedGravTrap-4.jpg |
+| EquippableItemIcons | 已整理 | screenshots/EquippableItemIcons-1.jpg |
 
-## 待整理（84，按批次）
+## 按原排期批次（第 1 批已整理；下一批从第 2 批开始）
+
+> 第 1 批（#1–10）已整理完成。以下保留原排期的逐项说明。
 
 ### 第 1 批（#1–10）
 
-#### 1. CyclopsWindows — cyclopswindows
+#### 1. CyclopsWindows — cyclopswindows — 已整理
 
 - 截图命名：`CyclopsWindows-1.jpg` 起，`CyclopsWindows-2.jpg`、`CyclopsWindows-3.jpg`…（连续编号）
 - 怎么测试：无解锁。独眼巨人号内打开载具存储终端 → 点新增的窗户图标按钮：储物柜翻到另一侧露出舷窗；再点翻回。拍：终端+按钮、翻转前后。
 
-#### 2. DeepEngineMod — deepenginemod
+#### 2. DeepEngineMod — deepenginemod — 已整理
 
 - 截图命名：`DeepEngineMod-1.jpg` 起，`DeepEngineMod-2.jpg`、`DeepEngineMod-3.jpg`…（连续编号）
 - 怎么测试：拾取/分析接线盒（WiringKit）解锁 → 建造器在户外建造（钛×2+润滑油×1+接线盒×1）→ 必须浸没（y≤0），按激活钮开/关，越深发电越多。拍：户外发电机和发电读数/选项。
 
-#### 3. DeExtinction — deextinction
+#### 3. DeExtinction — deextinction — 已整理
 
 - 截图命名：`DeExtinction-1.jpg` 起，`DeExtinction-2.jpg`、`DeExtinction-3.jpg`…（连续编号）
 - 怎么测试：安装即生效：19 种灭绝生物按群系概率/固定点自然生成（见生成区域表）。选项→Mods→De-Extinction 生物生成 可调蛋生成率与生物开关（改后重启）。拍：新生物实景/PDA 百科。
 
-#### 4. DeveloperMenu — developermenu
+#### 4. DeveloperMenu — developermenu — 已整理
 
 - 截图命名：`DeveloperMenu-1.jpg` 起，`DeveloperMenu-2.jpg`、`DeveloperMenu-3.jpg`…（连续编号）
 - 怎么测试：进存档按 Esc → 按住 Space 再按左 Ctrl 切开发者模式 → 暂停菜单出现「开发者」按钮 → 生成物品/命令/Graphics/给予/传送页。默认关闭，也可把 cfg 的 DeveloperModeEnabled 改 true。拍：开发者面板。
 
-#### 5. DrillTool — drilltool
+#### 5. DrillTool — drilltool — 已整理
 
 - 截图命名：`DrillTool-1.jpg` 起，`DrillTool-2.jpg`、`DrillTool-3.jpg`…（连续编号）
 - 怎么测试：解锁海蛾号蓝图（或扫2个钻头碎片）→ Fabricator→Personal→Tools：钻石×3+钛×2+接线盒×1+电池×1 → 手持按住右键钻矿/伤害，自动收集。
 
-#### 6. EasyCraft — easycraft
+#### 6. EasyCraft — easycraft — 已整理
 
 - 截图命名：`EasyCraft-1.jpg` 起，`EasyCraft-2.jpg`、`EasyCraft-3.jpg`…（连续编号）
 - 怎么测试：无解锁。选项→Mods→EasyCraft 设 Auto Craft/储物柜范围 → 制造机、工作台、升级台、建造器选配方时自动用附近储物柜材料并补做子配方。拍：设置页+合成画面。
 
-#### 7. ECCLibrary — ecclibrary
+#### 7. ECCLibrary — ecclibrary — 已整理
 
 - 截图命名：`ECCLibrary-1.jpg` 起，`ECCLibrary-2.jpg`、`ECCLibrary-3.jpg`…（连续编号）
 - 怎么测试：前置库，默认无内容。选项→Mods→ECC 生物库→勾「Load example content」并重启 → 4 个示例生物出现（默认关）。拍：设置页/示例生物。
 
-#### 8. Echelon — echelon
+#### 8. Echelon — echelon — 已整理
 
 - 截图命名：`Echelon-1.jpg` 起，`Echelon-2.jpg`、`Echelon-3.jpg`…（连续编号）
 - 怎么测试：埃施朗号随载具制造机蓝图解锁 → 载具制造机→Vehicles→埃施朗号；14 个升级模块开局解锁，在 VF 制造器→特定模块→Echelon 制造。驾驶按 T 开升级面板；左键鱼雷/长按轨道炮。
 
-#### 9. EnhancedGravTrap — enhancedgravtrap
+#### 9. EnhancedGravTrap — enhancedgravtrap — 已整理
 
 - 截图命名：`EnhancedGravTrap-1.jpg` 起，`EnhancedGravTrap-2.jpg`、`EnhancedGravTrap-3.jpg`…（连续编号）
 - 怎么测试：解锁原版重力陷阱蓝图（扫重力陷阱碎片）→ 改造台：重力陷阱×1+聚苯胺×2+高级接线套件×1+电脑芯片×1 → 手持左键开关、右键部署；AltTool 开储物、Deconstruct 切类型。
 
-#### 10. EquippableItemIcons — equippableitemicons
+#### 10. EquippableItemIcons — equippableitemicons — 已整理
 
 - 截图命名：`EquippableItemIcons-1.jpg` 起，`EquippableItemIcons-2.jpg`、`EquippableItemIcons-3.jpg`…（连续编号）
 - 怎么测试：前置库，无物品、无独立玩法。选项→Mods→可装备物品图标 可开关 SoundsActive；装依赖它的模组（芯片类）后 HUD 自动出现图标。拍：选项页/依赖模组 HUD 图标。
