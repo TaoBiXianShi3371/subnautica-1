@@ -29,5 +29,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/VentGardenSpawns"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/VentGardenSpawns",
+  "cover": "screenshots/VentGardenSpawns-1.jpg",
+  "screenshots": [
+    "screenshots/VentGardenSpawns-1.jpg",
+    "screenshots/VentGardenSpawns-2.jpg"
+  ]
 }
