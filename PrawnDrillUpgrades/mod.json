@@ -23,5 +23,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/PrawnDrillUpgrades"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/PrawnDrillUpgrades",
+  "cover": "screenshots/PrawnDrillUpgrades-1.jpg",
+  "screenshots": [
+    "screenshots/PrawnDrillUpgrades-1.jpg",
+    "screenshots/PrawnDrillUpgrades-2.jpg",
+    "screenshots/PrawnDrillUpgrades-3.jpg"
+  ]
 }
