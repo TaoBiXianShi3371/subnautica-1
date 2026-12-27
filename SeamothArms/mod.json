@@ -26,5 +26,10 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeamothArms"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/SeamothArms",
+  "cover": "screenshots/SeamothArms-1.jpg",
+  "screenshots": [
+    "screenshots/SeamothArms-1.jpg",
+    "screenshots/SeamothArms-2.jpg"
+  ]
 }
