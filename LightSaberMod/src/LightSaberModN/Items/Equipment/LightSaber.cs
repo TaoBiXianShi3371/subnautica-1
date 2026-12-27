@@ -45,7 +45,6 @@ public class LightSaber : Knife
 		{
 			saberAudio = gameObject.AddComponent<AudioSource>();
 			saberAudio.spatialBlend = 1f;
-			saberAudio.volume = 0.8f;
 		}
 		slashes = new AudioClip[3] { Plugin.lightsaberslash1, Plugin.lightsaberslash2, Plugin.lightsaberslash3 };
 		impacts = new AudioClip[3] { Plugin.lightsaberimpact1, Plugin.lightsaberimpact2, Plugin.lightsaberimpact3 };
@@ -53,7 +52,36 @@ public class LightSaber : Knife
 		{
 			saberAudio.clip = Plugin.lightsaberconstant;
 			saberAudio.loop = true;
-			saberAudio.volume = 0.75f;
+		}
+		saberAudio.volume = Plugin.fSaberSoundVolume.Value;
+		ApplyBrightness();
+	}
+
+	private void ApplyBrightness()
+	{
+		float brightness = Plugin.fSaberBrightness.Value;
+		Light[] lights = GetComponentsInChildren<Light>(true);
+		for (int i = 0; i < lights.Length; i++)
+		{
+			lights[i].intensity *= brightness;
+		}
+
+		Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+		for (int i = 0; i < renderers.Length; i++)
+		{
+			Material[] materials = renderers[i].materials;
+			for (int j = 0; j < materials.Length; j++)
+			{
+				Material material = materials[j];
+				if (material.HasProperty("_EmissionColor"))
+				{
+					Color emission = material.GetColor("_EmissionColor");
+					emission.r *= brightness;
+					emission.g *= brightness;
+					emission.b *= brightness;
+					material.SetColor("_EmissionColor", emission);
+				}
+			}
 		}
 	}
 

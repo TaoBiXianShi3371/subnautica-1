@@ -5,5 +5,9 @@
   "Saber Damage Multiplier": "光剑伤害倍率",
   "Saber Distance Multiplier": "光剑攻击距离倍率",
   "Multiplier applied to the light saber's base damage (80). Default 2 = 160 damage.": "光剑基础伤害（80）的倍率。默认 2 即 160 点伤害。",
-  "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.": "光剑基础攻击距离（5 米）的倍率。默认 2 即 10 米。"
+  "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.": "光剑基础攻击距离（5 米）的倍率。默认 2 即 10 米。",
+  "Saber Sound Volume": "光剑音量",
+  "Saber Brightness": "光剑亮度",
+  "Volume of the light saber's sounds. Default 0.3 (original 0.75-0.8).": "光剑音效音量。默认 0.3（原版 0.75–0.8）。",
+  "Brightness multiplier for the light saber's light and blade glow. Default 0.25 = 25% of original brightness (1 = original).": "光剑灯光与刀身辉光的亮度倍率。默认 0.25 即原版亮度的 25%（1 = 原版）。"
 }

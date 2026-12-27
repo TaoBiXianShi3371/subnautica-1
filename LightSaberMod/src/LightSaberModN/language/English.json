@@ -5,5 +5,9 @@
   "Saber Damage Multiplier": "Saber Damage Multiplier",
   "Saber Distance Multiplier": "Saber Distance Multiplier",
   "Multiplier applied to the light saber's base damage (80). Default 2 = 160 damage.": "Multiplier applied to the light saber's base damage (80). Default 2 = 160 damage.",
-  "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.": "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m."
+  "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.": "Multiplier applied to the light saber's base attack range (5 m). Default 2 = 10 m.",
+  "Saber Sound Volume": "Saber Sound Volume",
+  "Saber Brightness": "Saber Brightness",
+  "Volume of the light saber's sounds. Default 0.3 (original 0.75-0.8).": "Volume of the light saber's sounds. Default 0.3 (original 0.75-0.8).",
+  "Brightness multiplier for the light saber's light and blade glow. Default 0.25 = 25% of original brightness (1 = original).": "Brightness multiplier for the light saber's light and blade glow. Default 0.25 = 25% of original brightness (1 = original)."
 }
