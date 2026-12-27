@@ -1,6 +1,6 @@
 # 模组截图剩余指南
 
-> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 52 个，待整理 55 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个）
+> 更新：2026-12-27 · 依据 `.workbuddy/verification/screenshot-checklist.md`（107 个模组：**已整理 61 个，待整理 46 个**；第 1 批已整理，第 2 批已整理 9 个（FCS 暂时跳过），第 3 批已整理 10 个，第 4 批已整理 9 个（ResourceMonitor 暂时跳过））
 
 ## 怎么用
 
@@ -23,7 +23,7 @@
 | 第8批 | #71–80 | UpgradesLIB、VanillaExpandedLoreFriendly、VehicleFramework、VentGardenSpawns、VoidmawLeviathan、WarpChip、WarpShield、WarpStabilizationSuit、FCS/FCS_AlterraHub、FCS/FCS_EnergySolutions |
 | 第9批 | #81–84 | FCS/FCS_HomeSolutions、FCS/FCS_LifeSupportSolutions、FCS/FCS_ProductionSolutions、FCS/FCS_StorageSolutions |
 
-## 已整理（52） — 状态：已整理
+## 已整理（61） — 状态：已整理
 
 | 模组 | 状态 | 已有截图 |
 |---|---|---|
@@ -79,6 +79,15 @@
 | MoreModifiedItems | 已整理 | screenshots/MoreModifiedItems-1.jpg、screenshots/MoreModifiedItems-2.jpg、screenshots/MoreModifiedItems-3.jpg |
 | NeonStarwormLeviathan | 已整理 | screenshots/NeonStarwormLeviathan-1.jpg、screenshots/NeonStarwormLeviathan-2.jpg、screenshots/NeonStarwormLeviathan-3.jpg |
 | LaserCutterImprovements | 已整理 | screenshots/LaserCutterImprovements-1.jpg |
+| NightVision | 已整理 | screenshots/NightVision-1.jpg、screenshots/NightVision-2.jpg |
+| NoEpilepsyWarning | 已整理 | screenshots/NoEpilepsyWarning-1.jpg |
+| PersistentCommands | 已整理 | screenshots/PersistentCommands-1.jpg |
+| PlasmaCannonArm | 已整理 | screenshots/PlasmaCannonArm-1.jpg、screenshots/PlasmaCannonArm-2.jpg |
+| PrawnDrillUpgrades | 已整理 | screenshots/PrawnDrillUpgrades-1.jpg、screenshots/PrawnDrillUpgrades-2.jpg、screenshots/PrawnDrillUpgrades-3.jpg |
+| RadialTabs | 已整理 | screenshots/RadialTabs-1.jpg、screenshots/RadialTabs-2.jpg |
+| RamunesWorkbench | 已整理 | screenshots/RamunesWorkbench-1.jpg、screenshots/RamunesWorkbench-2.jpg、screenshots/RamunesWorkbench-3.jpg |
+| RepairModule | 已整理 | screenshots/RepairModule-1.jpg、screenshots/RepairModule-2.jpg |
+| RmHudTweaks | 已整理 | screenshots/RmHudTweaks-1.jpg |
 
 ## 按原排期批次（第 1 批已整理；第 2 批已整理 9 个，FCS 暂时跳过；第 3 批已整理 10 个）
 
