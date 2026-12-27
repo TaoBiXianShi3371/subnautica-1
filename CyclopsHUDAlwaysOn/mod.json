@@ -23,5 +23,9 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CyclopsHUDAlwaysOn"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CyclopsHUDAlwaysOn",
+  "cover": "screenshots/CyclopsHUDAlwaysOn-1.jpg",
+  "screenshots": [
+    "screenshots/CyclopsHUDAlwaysOn-1.jpg"
+  ]
 }
