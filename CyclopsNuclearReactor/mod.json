@@ -26,5 +26,11 @@
       "notes": "新增包内 mod.json 元数据。"
     }
   ],
-  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CyclopsNuclearReactor"
+  "sourceUrl": "https://gitee.com/wenyicoder/subnautica-1/tree/main/CyclopsNuclearReactor",
+  "cover": "screenshots/CyclopsNuclearReactor-1.jpg",
+  "screenshots": [
+    "screenshots/CyclopsNuclearReactor-1.jpg",
+    "screenshots/CyclopsNuclearReactor-2.jpg",
+    "screenshots/CyclopsNuclearReactor-3.jpg"
+  ]
 }
